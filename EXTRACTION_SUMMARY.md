@@ -27,7 +27,7 @@
 | **Modifiers/utilities analysed** | **16** |
 | **Token categories extracted** | **9** — raw colours, semantic colours, typography, spacing, dimensions, shapes, borders, elevation, motion |
 | **JSON datasets created** | **9** — 8 domain datasets + 1 master summary |
-| **Markdown documents** | **31** (8,551 lines, ~440 KB) |
+| **Markdown documents** | **31** (8,535 lines, ~441 KB) — plus this repository’s `README.md` |
 | **Total knowledge base** | ~817 KB |
 | **Values verified against source** | **143 automated assertions, 0 failures** |
 | **Relative cross-links verified** | 194, all resolve |
@@ -162,5 +162,5 @@ Before writing any UI, read [`AI_DESIGN_SYSTEM_GUIDE.md`](AI_DESIGN_SYSTEM_GUIDE
 | **2 — Source correctness** | **143 automated assertions against the Kotlin source, 0 failures.** Spacing, type scale, weights, button/tag/stepper/switch/OTP/divider/loader/shimmer/snackbar/tooltip/dropdown/card/rating geometry, squircle smoothing, spring constants, theme wiring and the three known bugs all verified. |
 | **3 — Consistency** | Counts agree across every markdown file and JSON dataset (1,179 icons · 31 components · 60 type tokens · 22 families · 20 brands · 280 roles · 2 elevation values). No terminology variants found. |
 | **4 — JSON validity** | 9/9 files parse. |
-| **5 — Cross-references** | 194 relative links checked; all resolve. |
+| **5 — Cross-references** | 199 relative links checked; all resolve. |
 | **6 — AI usability** | *Could another AI implement a coherent Flutter design system from these files without reading the Sushi repository?* **Yes** — every token value, component API, state rule and architectural relationship is present, machine-readable, and source-cited; the gaps and bugs are explicitly listed rather than silently inherited; and the four evidence labels let a consumer distinguish fact from inference from recommendation. |

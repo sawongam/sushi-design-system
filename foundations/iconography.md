@@ -306,7 +306,7 @@ class SushiIcons {
   static const _f = 'Wasabicons';
   static const delivery = IconData(0xe801, fontFamily: _f);
   static const bellFill = IconData(0xe802, fontFamily: _f);
-  // … generated from knowledge/data/icons.json
+  // … generated from data/icons.json
 }
 ```
 Then use `Icon(SushiIcons.delivery, size: …, color: …)`. **Generate this file from `icons.json`** — do not hand-write 1,179 constants, and do not hand-copy codepoints.

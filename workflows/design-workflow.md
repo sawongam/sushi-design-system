@@ -134,7 +134,7 @@ Because the component docs are hand-written, they have diverged. Every case foun
 | `markdown/overview.md` | documents 5 of the 9 processors | `==background==`, `{gradient(...)\|}`, `<u>…<u>` and the `color.` token path are undocumented |
 | nav | 26 components | `SushiStepper`, `SushiScaffold` and the whole calendar package have no page |
 
-**Rule for anyone using this knowledge base or the repository: prefer the implementation.** Every value in `knowledge/data/*.json` was extracted from source, not from documentation.
+**Rule for anyone using this knowledge base or the repository: prefer the implementation.** Every value in `data/*.json` was extracted from source, not from documentation.
 
 ---
 

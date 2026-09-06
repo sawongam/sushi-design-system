@@ -8,7 +8,7 @@ A portable, evidence-traced extraction of **Sushi**, Zomato's Compose Multiplatf
 
 | | |
 |---|---|
-| **Subject** | `Zomato/compose-sushi` — Sushi Design System for Compose Multiplatform (`com.eternal.kits:sushi-core`, `:sushi-compose`) |
+| **Subject** | [`Zomato/compose-sushi`](https://github.com/Zomato/compose-sushi) — Sushi Design System for Compose Multiplatform (`com.eternal.kits:sushi-core`, `:sushi-compose`) |
 | **Extracted from** | branch `dev`, the full repository — ~300 Kotlin files, 39 documentation pages, the sample app, the icon tooling and the CI workflows |
 | **Contains** | 11 foundation areas · 31 components · 16 utilities · 280 semantic colour roles · 60 typography tokens · 1,179 icons · 8 machine-readable datasets |
 | **Method** | source-first. Every numeric value was read from the Kotlin implementation, and most were extracted programmatically rather than transcribed. |
@@ -40,7 +40,7 @@ Every claim carries one of these. **They are not interchangeable.**
 
 Where documentation and implementation disagree, this knowledge base **records the discrepancy and follows the implementation**. Nine such cases exist; they are listed in [`workflows/design-workflow.md §6`](workflows/design-workflow.md) and repeated in the relevant foundation documents.
 
-Where a value could not be verified, this knowledge base says **"not defined"** rather than inventing one. No token in `knowledge/data/` was fabricated to fill a schema.
+Where a value could not be verified, this knowledge base says **"not defined"** rather than inventing one. No token in `data/` was fabricated to fill a schema.
 
 ---
 
@@ -55,6 +55,8 @@ Where a value could not be verified, this knowledge base says **"not defined"** 
 | [`EXTRACTION_SUMMARY.md`](EXTRACTION_SUMMARY.md) | What was analysed, what was found, what remains unresolved. |
 | [`inventory.md`](inventory.md) | Every foundation, component, utility and asset with its source location and maturity. |
 | [`architecture.md`](architecture.md) | How Sushi is put together, and why it works. |
+| [`NOTICE`](NOTICE) | Attribution, the independence statement, and what is deliberately not redistributed. |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to submit a correction, and the citation each evidence label requires. |
 
 ### Foundations
 
@@ -177,6 +179,20 @@ Full detail in [`EXTRACTION_SUMMARY.md`](EXTRACTION_SUMMARY.md).
 
 ---
 
-## 8. Attribution
+## 8. Attribution and licence
 
-Sushi is © 2025 Eternal Ltd. (Zomato), Apache-2.0 licensed. This knowledge base documents the design system's **mechanics** for reimplementation in another stack. It deliberately excludes Zomato's brand identity — the Okra typeface, Wasabicons artwork, product-specific icons, and the brand red as a brand. See [`AI_DESIGN_SYSTEM_GUIDE.md §9`](AI_DESIGN_SYSTEM_GUIDE.md).
+**This is an independent, unofficial documentation project.** It is not produced, endorsed, sponsored or reviewed by Eternal Ltd. (Zomato), and is not affiliated with them.
+
+The subject, [`Zomato/compose-sushi`](https://github.com/Zomato/compose-sushi), is © 2025 Eternal Ltd. (Zomato) and Apache-2.0 licensed. This knowledge base documents that design system's **mechanics** so they can be reimplemented in another stack. It deliberately excludes Zomato's brand identity — the Okra typeface, Wasabicons artwork, product-specific icons, and the brand red *as a brand*. See [`AI_DESIGN_SYSTEM_GUIDE.md §9`](AI_DESIGN_SYSTEM_GUIDE.md) for the full brand boundary, and [`NOTICE`](NOTICE) for the attribution statement.
+
+"Zomato", "Eternal" and "Sushi" are used here only to identify the system being described; those marks belong to their owners.
+
+### Licence
+
+This repository is licensed under the **Apache License 2.0** — see [`LICENSE`](LICENSE). That matches the upstream project, so a derivative work built from these documents stays compatible with it.
+
+Using this to build your own design system is exactly the intended use. Two conditions carry through from the licence and the brand boundary: keep the attribution in [`NOTICE`](NOTICE), and ship your own brand — your own colour ramp in the brandable slot, your own typeface, your own icon set.
+
+### Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). In short: corrections are welcome, especially ones that catch a value this extraction got wrong. Because every claim here is evidence-labelled, a correction should say which label it carries and, for a `SOURCE` claim, cite the file in `Zomato/compose-sushi` it was read from. Please do not submit Zomato brand assets, and do not relabel an `INFERRED` or `RECOMMENDED` claim as `SOURCE` or `DOCUMENTED` without a citation.

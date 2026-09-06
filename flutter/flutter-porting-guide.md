@@ -94,7 +94,7 @@ SushiRawColorTokens    Grey050…Lemon900        colors.text.*      SushiColorTo
 ### Flutter translation
 
 ```dart
-// Layer 1 — raw. Generated from knowledge/data/colors.json.
+// Layer 1 — raw. Generated from data/colors.json.
 abstract final class SushiRaw {
   static const grey050 = Color(0xFFF8F9FC);
   static const grey900 = Color(0xFF293142);
@@ -518,7 +518,7 @@ Sushi's own architecture makes this easy: **swap `themeColorScheme` and the bran
 
 ## 15. Porting order `RECOMMENDED`
 
-1. **Tokens** — colours (both schemes), typography (60 + named roles), spacing, shapes, motion. Generate from `knowledge/data/*.json`.
+1. **Tokens** — colours (both schemes), typography (60 + named roles), spacing, shapes, motion. Generate from `data/*.json`.
 2. **Theme plumbing** — `ThemeExtension`s + the `SushiTheme.of` facade + Material neutralisation.
 3. **`SushiText` and `SushiIcon`** — everything else composes them. Get text scaling and icon colour inheritance right here.
 4. **The state resolver** ([../patterns/states.md §9](../patterns/states.md)) and the 48 dp touch-target wrapper.

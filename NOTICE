@@ -1,0 +1,44 @@
+Sushi Design System — Knowledge Base
+Copyright 2026 Sushi Design System Knowledge Base contributors
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not
+use this work except in compliance with the License. You may obtain a copy of
+the License in the LICENSE file at the root of this repository, or at:
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+--------------------------------------------------------------------------
+Attribution and independence
+--------------------------------------------------------------------------
+
+This repository is an INDEPENDENT, UNOFFICIAL documentation work. It is not
+produced, endorsed, sponsored or reviewed by Eternal Ltd. (Zomato), and it is
+not affiliated with them in any way.
+
+It documents the mechanics of the Sushi Design System for Compose
+Multiplatform, published by Eternal Ltd. (Zomato) at:
+
+    https://github.com/Zomato/compose-sushi
+
+which is itself licensed under the Apache License, Version 2.0.
+Sushi is Copyright 2025 Eternal Ltd. All rights in the original work remain
+with its authors.
+
+The material here consists of measurements, structural descriptions and
+analysis derived from that publicly available Apache-2.0 source, together
+with original commentary, inference and recommendations that are the work of
+this repository's contributors. Where a numeric value or an API shape is
+reproduced, it is reproduced as a factual description of the upstream
+implementation and is attributed to it.
+
+--------------------------------------------------------------------------
+What is deliberately NOT included
+--------------------------------------------------------------------------
+
+No Zomato or Eternal brand assets are redistributed here. Specifically
+excluded: the Okra typeface, Wasabicons artwork, product-specific icon
+assets, marketing imagery, and the Zomato and Eternal names and logos as
+marks of origin. "Zomato", "Eternal" and "Sushi" are used in this repository
+only nominatively, to identify the system being described.
+
+Any trademarks referenced remain the property of their respective owners.

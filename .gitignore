@@ -1,0 +1,25 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Tooling / scratch
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.cache/
+tmp/
+scratch/
+
+# Generated output from these datasets
+/out/
+/generated/

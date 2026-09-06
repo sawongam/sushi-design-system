@@ -134,7 +134,7 @@
    "composition": "Consumed as SushiIconProps by Button, Tag, TextField, Text, Stepper, Tooltip. Those parents inherit their own content colour into the icon unless the icon specifies one.",
    "flutter_mapping": {
     "widget": "Text(String.fromCharCode(int.parse(code,radix:16)), style: TextStyle(fontFamily: 'Wasabicons'))",
-    "alternative": "Generate an IconData catalogue from knowledge/data/icons.json and use Icon(); note Flutter's Icon sizes in logical px, not sp \u2014 to preserve Sushi behaviour scale the size by MediaQuery.textScaler",
+    "alternative": "Generate an IconData catalogue from data/icons.json and use Icon(); note Flutter's Icon sizes in logical px, not sp \u2014 to preserve Sushi behaviour scale the size by MediaQuery.textScaler",
     "indirection": "Port SushiDefaultIconSet as a theme-level map so internal component icons can be re-pointed when swapping icon fonts"
    }
   },

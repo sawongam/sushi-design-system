@@ -44,7 +44,7 @@ sushi_tokens/lib/
 ├── sushi_tokens.dart                  // barrel
 └── src/
     ├── color/
-    │   ├── raw_colors.dart            // GENERATED from knowledge/data/colors.json
+    │   ├── raw_colors.dart            // GENERATED from data/colors.json
     │   ├── color_family.dart          // ColorFamily + Step enum (050…900)
     │   ├── color_name.dart            // 29 lowercase ids — the server-driven vocabulary
     │   └── color_token.dart           // SushiColorToken — the sushi-core analogue
@@ -54,7 +54,7 @@ sushi_tokens/lib/
     ├── space/spacing_scale.dart
     ├── shape/radius_scale.dart
     ├── motion/motion_scale.dart
-    └── icon/icon_codes.dart           // GENERATED from knowledge/data/icons.json
+    └── icon/icon_codes.dart           // GENERATED from data/icons.json
 ```
 
 **Rules**
@@ -362,7 +362,7 @@ Text(name, style: TextStyle(fontSize: 14, color: Color(0xFF293142)))
 | **Golden tests**, every component × {light, dark} × {default, pressed, disabled} | Sushi has screenshot tests for only 9 of 31 components |
 | **Contrast tests** over the semantic map | Sushi has none; `text.tertiary` and below already fail AA |
 | **Semantics tests** (`meetsGuideline(textContrastGuideline)`, `androidTapTargetGuideline`) | the whole §11 fix list |
-| **Token-generation tests** — regenerate from `knowledge/data/*.json` and diff | prevents hand-editing generated files |
+| **Token-generation tests** — regenerate from `data/*.json` and diff | prevents hand-editing generated files |
 | **Text-scale tests** at 2.0× | Sushi's relative line height makes this pass; a fixed height would not |
 
 ---
@@ -373,11 +373,11 @@ Generate, do not hand-write:
 
 | Output | Input |
 |---|---|
-| `sushi_tokens/src/color/raw_colors.dart` | `knowledge/data/colors.json → families` |
-| `foundation/colors/schemes/{light,dark}_scheme.dart` | `knowledge/data/colors.json → semantic` |
-| `sushi_tokens/src/icon/icon_codes.dart` | `knowledge/data/icons.json` (1,179 entries) |
-| `foundation/typography/sushi_typography.dart` (the 60 primitives) | `knowledge/data/typography.json` |
-| `foundation/space/spacing_scale.dart` | `knowledge/data/spacing.json` |
+| `sushi_tokens/src/color/raw_colors.dart` | `data/colors.json → families` |
+| `foundation/colors/schemes/{light,dark}_scheme.dart` | `data/colors.json → semantic` |
+| `sushi_tokens/src/icon/icon_codes.dart` | `data/icons.json` (1,179 entries) |
+| `foundation/typography/sushi_typography.dart` (the 60 primitives) | `data/typography.json` |
+| `foundation/space/spacing_scale.dart` | `data/spacing.json` |
 
 Mirror Sushi's icon pipeline: **one source of truth generating both code and docs.** That pipeline is the mature part of Sushi's tooling; the hand-written component docs are the part that drifted.
 
