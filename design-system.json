@@ -1,0 +1,777 @@
+{
+ "$schema_version": "1.0",
+ "metadata": {
+  "name": "Sushi",
+  "owner": "Zomato / Eternal Ltd.",
+  "repository": "Zomato/compose-sushi",
+  "branch_extracted": "dev",
+  "artifacts": [
+   "com.eternal.kits:sushi-core",
+   "com.eternal.kits:sushi-compose"
+  ],
+  "technology": "Kotlin Multiplatform + Compose Multiplatform",
+  "targets": [
+   "android (JVM 17)",
+   "desktop (JVM)",
+   "iosArm64",
+   "iosSimulatorArm64",
+   "js (IR)",
+   "wasmJs"
+  ],
+  "production_status": "DOCUMENTED \u2014 the blog states Sushi is 'stable and production-ready for Android. Support for iOS, Desktop, and Web is coming soon.'",
+  "license": "Apache-2.0",
+  "purpose_of_this_file": "Single machine-readable summary of the extracted Sushi design language. Detailed datasets live in knowledge/data/*.json; prose lives in knowledge/**/*.md.",
+  "evidence_legend": {
+   "SOURCE": "read directly from the Kotlin implementation",
+   "DOCUMENTED": "stated in repository documentation",
+   "INFERRED": "concluded from repeated implementation patterns; NOT official Zomato guidance",
+   "RECOMMENDED": "a proposal for a Flutter port; not present in Sushi"
+  },
+  "source_priority_rule": "Where documentation and implementation disagree, the implementation wins. All numeric values here are SOURCE."
+ },
+ "principles": {
+  "documented": {
+   "evidence": "DOCUMENTED",
+   "source": "mkdocs-website/docs/introduction.md",
+   "items": [
+    "Consistency",
+    "Customization",
+    "Accessibility",
+    "Performance",
+    "Developer Experience"
+   ],
+   "audit": {
+    "Consistency": "strongly supported",
+    "Customization": "strongly supported at the theme layer; component geometry is not themeable",
+    "Accessibility": "NOT supported \u2014 7 accessibility touch-points across 31 components",
+    "Performance": "strongly supported \u2014 @Immutable, value classes, bit-packed colours, staticCompositionLocalOf, memoised markdown",
+    "Developer Experience": "mostly supported; nullable-everything defers errors to runtime and SushiCard breaks the pattern"
+   }
+  },
+  "inferred": {
+   "evidence": "INFERRED",
+   "detail": "knowledge/principles/design-principles.md Part B",
+   "items": [
+    "One API shape everywhere: Props (all-nullable) + Defaults + optional content slot",
+    "The system is architected as a rendering target for server-described UI",
+    "Density over comfort: 12sp body, 1.2 line height, 12dp margins, sub-48dp targets",
+    "Hierarchy from a contrast ramp and a size ramp, not from weight or elevation",
+    "Light mode separates with hairlines; dark mode separates with luminance; shadows are off in dark",
+    "Semantic colour is decoupled from brand \u2014 error is Orange precisely so brand can be Red",
+    "'offer' is a first-class semantic state alongside success/warning/error",
+    "Feedback is immediate (press = instant token swap); transition is animated",
+    "Deep theme customisation, shallow component customisation",
+    "Composition over proliferation \u2014 31 primitives, no product components",
+    "Performance is a design constraint, not an afterthought",
+    "Restraint is the aesthetic: quiet chrome, loud content",
+    "Multiplatform is structural \u2014 only 8 concerns fork per platform, none of them visual"
+   ]
+  }
+ },
+ "foundations": {
+  "colors": {
+   "evidence": "SOURCE",
+   "dataset": "knowledge/data/colors.json",
+   "architecture": "4 layers: raw tokens -> theme-aware palette -> semantic roles -> external tokens. Layers 2 and 3 are PARALLEL: semantic roles bind directly to raw tokens, and light/dark divergence is expressed by different raw tokens per scheme.",
+   "family_count": 22,
+   "families": [
+    "grey",
+    "red",
+    "green",
+    "blue",
+    "yellow",
+    "purple",
+    "indigo",
+    "brown",
+    "cider",
+    "teal",
+    "orange",
+    "pink",
+    "lime",
+    "corn",
+    "avacado",
+    "gold",
+    "onion",
+    "charcoal",
+    "honey",
+    "tangerine",
+    "slate",
+    "lemon"
+   ],
+   "steps": [
+    "050",
+    "100",
+    "200",
+    "300",
+    "400",
+    "500",
+    "600",
+    "700",
+    "800",
+    "900"
+   ],
+   "semantic_groups": {
+    "TextColorScheme": {
+     "light": 37,
+     "dark": 37
+    },
+    "IconColorScheme": {
+     "light": 25,
+     "dark": 25
+    },
+    "SurfaceColorScheme": {
+     "light": 59,
+     "dark": 59
+    },
+    "BorderColorScheme": {
+     "light": 29,
+     "dark": 29
+    },
+    "ButtonColorScheme": {
+     "light": 40,
+     "dark": 40
+    },
+    "StepperColorScheme": {
+     "light": 17,
+     "dark": 17
+    },
+    "TagColorScheme": {
+     "light": 17,
+     "dark": 17
+    },
+    "RatingColorScheme": {
+     "light": 0,
+     "dark": 0
+    },
+    "ResColorScheme": {
+     "light": 13,
+     "dark": 13
+    },
+    "DishColorScheme": {
+     "light": 3,
+     "dark": 3
+    },
+    "CrystalColorScheme": {
+     "light": 4,
+     "dark": 4
+    },
+    "AerobarColorScheme": {
+     "light": 10,
+     "dark": 10
+    },
+    "ShimmerColorScheme": {
+     "light": 2,
+     "dark": 2
+    },
+    "SliderColorScheme": {
+     "light": 10,
+     "dark": 10
+    },
+    "FilterColorScheme": {
+     "light": 8,
+     "dark": 8
+    }
+   },
+   "semantic_role_count": 280,
+   "brand": {
+    "default": "Red",
+    "mechanism": "ThemeColorScheme is the single brandable slot; ~15 roles across 8 groups point at it by reference",
+    "variant_count": 20,
+    "variants": [
+     "Avacado",
+     "Blue",
+     "Brown",
+     "Charcoal",
+     "Cider",
+     "Gold",
+     "Green",
+     "Grey",
+     "Honey",
+     "Indigo",
+     "Lime",
+     "Onion",
+     "Orange",
+     "Pink",
+     "Purple",
+     "Red",
+     "Slate",
+     "Tangerine",
+     "Teal",
+     "Yellow"
+    ]
+   },
+   "key_facts": [
+    "Grey does NOT mirror onto itself in dark mode \u2014 it maps onto Slate",
+    "The 400/500/600 band compresses rather than mirroring",
+    "Corn, Avacado, Gold and Lemon are theme-invariant",
+    "error = Orange600, warning = Yellow500, success = Green500, offer = Blue500",
+    "Surfaces in light mode are all White; separation comes from hairline borders",
+    "Surfaces in dark mode form a luminance ladder Slate900 -> Slate800 -> Slate700",
+    "base.theme (raw) vs theme (adaptive) is a meaningful distinction for controls on inverting surfaces",
+    "~40 roles are placeholder White stubs marked '// ctodo' \u2014 see known_placeholders"
+   ],
+   "contrast_failures_for_body_text": [
+    "text.tertiary",
+    "text.quaternary",
+    "text.disabled",
+    "text.success",
+    "text.warning"
+   ],
+   "raw_token_count": 230,
+   "theme_aware_colorspec_count": 230
+  },
+  "typography": {
+   "evidence": "SOURCE",
+   "dataset": "knowledge/data/typography.json",
+   "shape": "6 weights x 10 sizes = 60 TextStyle tokens. NO named roles.",
+   "font_families": {
+    "text": "Okra (proprietary \u2014 brand, not system)",
+    "icon": "Wasabicons (proprietary)"
+   },
+   "weights": [
+    300,
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "weight_names": [
+    "Light",
+    "Regular",
+    "Medium",
+    "SemiBold",
+    "Bold",
+    "ExtraBold"
+   ],
+   "size_scale_sp": [
+    10,
+    12,
+    13,
+    14,
+    16,
+    18,
+    20,
+    22,
+    25,
+    28
+   ],
+   "line_height": "1.2em on all 60 styles \u2014 a MULTIPLIER, never a fixed value",
+   "letter_spacing": "0.00em on all 60 styles",
+   "default_body": "SushiTextType.Regular100 = 12sp / w400",
+   "key_facts": [
+    "The size ladder is hand-tuned, not modular: deltas +2,+1,+1,+2,+2,+2,+2,+3,+3",
+    "The 10/12/13/14 cluster is finely graded because dense commerce UI lives there",
+    "The FontFamily binds weights one step lighter than the names suggest (W500->regular, W600->medium, W700->semibold, W800->bold)",
+    "Icon sizes reuse the same numeric ladder, so icons and text align optically",
+    "getSubtextTextStyle is the only ratio-derived style: 0.75 x the parent size"
+   ],
+   "missing": [
+    "named semantic roles (display/heading/body/label/caption)"
+   ]
+  },
+  "spacing": {
+   "evidence": "SOURCE",
+   "dataset": "knowledge/data/spacing.json",
+   "base_unit": null,
+   "base_unit_note": "There is NO 4pt or 8pt grid. The ramp is hand-picked and the 1/2/6/10 steps are load-bearing.",
+   "scale_dp": [
+    0,
+    1,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    16,
+    24,
+    32
+   ],
+   "scale_names": [
+    "femto",
+    "pico",
+    "nano",
+    "micro",
+    "mini",
+    "macro",
+    "large",
+    "base",
+    "extra",
+    "loose",
+    "alone"
+   ],
+   "page_margin_dp": 12,
+   "naming_warning": "macro(8) < large(10) < base(12). The names do not sort intuitively. 'base' is the page-side default, not a base unit.",
+   "semantic_aliases": {
+    "pageSide": 12,
+    "between": 4,
+    "betweenLarge": 6,
+    "betweenSmall": 2
+   }
+  },
+  "dimensions": {
+   "evidence": "SOURCE",
+   "dataset": "knowledge/data/dimensions.json",
+   "themeable_surface": "SushiDimension = a spacing ramp + ONE corner radius (8dp). Everything else lives in per-component *Defaults.",
+   "button_min_heights_dp": {
+    "small": 25,
+    "medium": 32,
+    "large": 48,
+    "source": {
+     "file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/atoms/button/SushiButtonDefaults.kt",
+     "symbol": "getButtonMinHeight"
+    },
+    "note": "minHeight only \u2014 the button is intrinsically sized and grows with content. Small (25) and Medium (32) are BELOW the 48dp touch-target guideline; see foundations/accessibility.md."
+   },
+   "stepper_sizes": {
+    "Small": {
+     "width": 72,
+     "height": 26
+    },
+    "SmallV2": {
+     "width": 82,
+     "height": 30
+    },
+    "Medium": {
+     "width": 90,
+     "height": 32
+    },
+    "Normal": {
+     "width": 120,
+     "height": 40
+    },
+    "Large": {
+     "width": 104,
+     "height": 48
+    }
+   },
+   "icon_sizes_sp": {
+    "Size50": 10,
+    "Size100": 12,
+    "Size200": 13,
+    "Size300": 14,
+    "Size400": 16,
+    "Size500": 18,
+    "Size600": 20,
+    "Size700": 22,
+    "Size800": 25,
+    "Size900": 28
+   },
+   "touch_targets": "Sushi ACTIVELY DISABLES Material's minimum interactive size (LocalMinimumInteractiveComponentSize = 0.dp). Nothing guarantees 48dp.",
+   "content_width": "unconstrained \u2014 no max width, no breakpoints anywhere in the library"
+  },
+  "shapes": {
+   "evidence": "SOURCE",
+   "dataset": "knowledge/data/shapes.json",
+   "theme_token_dp": 8,
+   "theme_token_note": "SushiTheme.dimens.cornerRadius is the only shape token and almost no component reads it. There is NO Shapes object and no shapes parameter on SushiTheme.",
+   "observed_radius_scale_dp": [
+    3,
+    4,
+    6,
+    8,
+    10,
+    12,
+    20,
+    28,
+    30
+   ],
+   "custom_shapes": [
+    "SquircleShape (continuous corners, smoothing 0.55-1.0, default 0.72)",
+    "TicketShape (coupon notches \u2014 the one commerce-specific shape)",
+    "TooltipShape (container + caret as ONE path)"
+   ],
+   "pill": "RoundedCornerShape(30.dp), not CornerSize(50%) \u2014 degrades above 60dp height",
+   "helper": "CornerConfig with additive + operators keeps nested surfaces concentric"
+  },
+  "borders": {
+   "evidence": "SOURCE",
+   "doc": "knowledge/foundations/borders.md",
+   "type": "BorderSpec(width, color: SushiGradientColorSpec, borderType, borderSides, shape)",
+   "capabilities": [
+    "gradient borders",
+    "per-side rendering with arc-aware corners",
+    "dashed borders",
+    "shape-aware partial borders"
+   ],
+   "widths_dp": {
+    "outline_button": 1,
+    "solid_button": 0,
+    "stepper": 0.7,
+    "otp_cell": 2,
+    "sheet_divider": 0.5
+   },
+   "neutral_ramp": [
+    "border.subtle",
+    "border.moderate",
+    "border.intense"
+   ],
+   "neutral_ramp_note": "In LIGHT mode moderate and intense are the same value (Grey200) \u2014 only 2 effective weights.",
+   "accent_rule": "border.accent<Hue> = Xxx100 light / Xxx800 dark; ...Intense = Xxx200 / Xxx700. Mechanical \u2014 can be generated.",
+   "focus": "SushiTextField uses border.inverse (near-black/near-white) for focus, NOT the brand colour.",
+   "dashed_default": "4dp on / 4dp off"
+  },
+  "elevation": {
+   "evidence": "SOURCE",
+   "doc": "knowledge/foundations/elevation.md",
+   "values_dp": [
+    0,
+    3
+   ],
+   "card_default_dp": 0,
+   "floating_dp": 3,
+   "dark_mode": "Modifier.sushiShadow is a NO-OP in dark mode. Shadows are switched off entirely.",
+   "hierarchy_mechanism": "light: hairline borders on same-colour surfaces + recessed 'inset' wells; dark: a luminance ladder. Shadow is a last resort, used only by tooltip and dropdown.",
+   "missing": [
+    "an elevation scale",
+    "shadow colour/blur/spread/offset tokens",
+    "tonal elevation (explicitly set to 0)"
+   ]
+  },
+  "motion": {
+   "evidence": "SOURCE",
+   "dataset": "knowledge/data/motion.json",
+   "token_system": null,
+   "token_system_note": "There is NO SushiMotion object and no motion field on SushiTheme. Values are per-component constants.",
+   "shared_spring": {
+    "damping": 77,
+    "stiffness": 1500,
+    "mass": 1,
+    "damping_ratio": 0.994,
+    "character": "critically damped \u2014 settles fast, never bounces"
+   },
+   "duration_bands_ms": {
+    "immediate": 100,
+    "transitional": "250-600",
+    "ambient": 1000
+   },
+   "durations_ms": [
+    100,
+    1000,
+    1000,
+    1000,
+    50,
+    600,
+    3000,
+    1500,
+    3500,
+    1000
+   ],
+   "easing": "Only LinearEasing is ever declared explicitly; everything else uses the framework tween default or the shared spring.",
+   "ripple": "OFF globally (LocalIndication = noIndication()); re-enabled only on Solid/Outline buttons and clickable Tags.",
+   "press": "Instant colour token swap, no animation.",
+   "press_scale": 0.95,
+   "reduced_motion": "NOT SUPPORTED anywhere in the repository."
+  },
+  "icons": {
+   "evidence": "SOURCE",
+   "dataset": "knowledge/data/icons.json",
+   "architecture": "Icons are glyphs in a custom font, rendered through a Text composable \u2014 so they scale with the user's text-size preference and are sized in sp.",
+   "font": "Wasabicons (proprietary)",
+   "count": 1179,
+   "codepoint_range": "U+E800 - U+F4D4, entirely within the BMP Private Use Area",
+   "size_scale_sp": [
+    10,
+    12,
+    13,
+    14,
+    16,
+    18,
+    20,
+    22,
+    25,
+    28
+   ],
+   "default_size": "Size100 = 12sp",
+   "generation": "dev-tools/wasabi CLI reads a Fontello-style config.json and emits both SushiIconCodes.kt and icon-browser.md; CI automates it.",
+   "taxonomy": "NONE ships. Categories in icons.json are INFERRED from name tokens.",
+   "product_namespaces": {
+    "IconM*": 201,
+    "IconWb*": 58,
+    "IconDist*": 47,
+    "IconMx*": 21,
+    "note": "~27% of the catalogue is namespaced to specific Zomato products and should not be ported."
+   },
+   "remap_layer": "SushiDefaultIconSet (currently one slot: clearField) lets a custom icon font remap the codepoints Sushi's own components use.",
+   "accessibility": "SushiIcon adds NO semantics. A bad code renders nothing, silently."
+  }
+ },
+ "components": {
+  "evidence": "SOURCE",
+  "dataset": "knowledge/data/components.json",
+  "matrix": "knowledge/components/component-matrix.md",
+  "count": 31,
+  "atoms": 18,
+  "composed": 12,
+  "text_engine": 1,
+  "utilities_count": 16,
+  "irreducible_atoms": [
+   "SushiText",
+   "SushiIcon"
+  ],
+  "names": [
+   "SushiText",
+   "SushiIcon",
+   "SushiButton",
+   "SushiTag",
+   "SushiCard",
+   "SushiCheckBox",
+   "SushiRadioButton",
+   "SushiSwitch",
+   "SushiTextField",
+   "SushiOTPTextField",
+   "SushiStepper",
+   "SushiDivider",
+   "SushiImage",
+   "SushiAnimation",
+   "SushiMedia",
+   "SushiLoader",
+   "SushiShimmer",
+   "SushiIndicator",
+   "SushiSnackbar",
+   "SushiTooltip",
+   "SushiAlertDialog",
+   "SushiBottomSheet",
+   "SushiDropDown",
+   "SushiHorizontalPager",
+   "SushiVerticalPager",
+   "SushiViewFlipper",
+   "SushiRatingBar",
+   "SushiScaffold",
+   "Calendar (HorizontalCalendar / VerticalCalendar / WeekCalendar / HeatMapCalendar / YearCalendar)",
+   "ToastController",
+   "MarkdownParser"
+  ],
+  "api_contract": {
+   "props_object": "Every component takes a single immutable *Props data class in which EVERY field is nullable. null means 'use the default', which is resolved inside the component against a *Defaults object or SushiTheme. There is no 'unset vs default' ambiguity and no builder.",
+   "defaults_object": "Per-component object named Sushi<Name>Defaults holding the resolution rules. Internal `xOrDefault` extension properties live there.",
+   "composable_signature": "Sushi<Name>(props: Sushi<Name>Props, modifier: Modifier = Modifier, onClick/onEvent: \u2026 , content: (@Composable \u2026)? = null)",
+   "slot_override": "Most components accept an optional trailing `content` lambda that fully replaces the default internal layout while keeping the container, shape, colours and interaction.",
+   "test_tag": "Public components apply Modifier.testTag(\"Sushi<Name>\").",
+   "base_wrapper": "Atoms wrap their content in SushiComponentBase -> PassThroughBox, a Box that forwards parent constraints unchanged instead of loosening minWidth/minHeight to 0."
+  },
+  "not_provided": [
+   "Top app bar / navigation bar",
+   "Bottom navigation bar",
+   "Floating action button",
+   "Tabs / TabRow",
+   "Slider (a SliderColorScheme exists but is stubbed to White and no Slider composable exists)",
+   "Filter chip (a FilterColorScheme exists but is stubbed and no Filter composable exists)",
+   "Aerobar (an AerobarColorScheme exists with real values but no Aerobar composable exists)",
+   "Avatar",
+   "Badge (numeric overlay)",
+   "Breadcrumbs",
+   "Banner / inline alert",
+   "Progress bar (determinate)",
+   "Accordion / expander",
+   "Search bar (a composed pattern, not a component)",
+   "Empty-state component",
+   "List / ListItem",
+   "Grid",
+   "Skeleton presets",
+   "Carousel (compose Pager + Indicator yourself)",
+   "Image loading (no Coil/network layer)",
+   "Navigation / routing"
+  ],
+  "colour_groups_without_components": [
+   "slider (stubbed)",
+   "filter (stubbed)",
+   "aerobar (real values, no component)"
+  ]
+ },
+ "patterns": {
+  "layout": {
+   "doc": "knowledge/patterns/layout.md",
+   "summary": "Sushi is a component library, not a layout system. 12dp page margin; gutter = margin; hierarchy by colour+size ramps; NO grid, breakpoints, max content width, app bar, bottom nav, list component or sticky-header support."
+  },
+  "states": {
+   "doc": "knowledge/patterns/states.md",
+   "summary": "No unified state model. Per-component resolution. Disabled is ALWAYS a distinct colour token, never opacity. Press is instant. hover does not exist; focused exists only on text inputs."
+  },
+  "food_commerce": {
+   "doc": "knowledge/patterns/food-commerce.md",
+   "summary": "Five commerce artefacts genuinely exist in source: SushiStepper, colors.res.* (rating ramp), colors.dish.*, colors.crystal.* (live tracking incl. a rain state), colors.aerobar.* (5-state status), TicketShape, and 'offer' as a semantic state. Everything else is composition."
+  },
+  "markdown_text": {
+   "doc": "knowledge/patterns/markdown-text.md",
+   "summary": "An inline-only styled-text engine with 9 ordered processors whose syntax reaches into the design system's colour and weight tokens \u2014 the mechanism for server-controlled emphasis."
+  }
+ },
+ "states": {
+  "evidence": "SOURCE",
+  "supported": [
+   "default",
+   "pressed",
+   "disabled",
+   "focused (text inputs only)",
+   "selected",
+   "checked/unchecked",
+   "error (text inputs only)",
+   "expanded/collapsed",
+   "loading (as a composition only)"
+  ],
+  "not_supported": [
+   "hover (anywhere)",
+   "focused (outside text inputs)",
+   "indeterminate",
+   "success as a component state",
+   "warning as a component state",
+   "determinate progress",
+   "empty state component"
+  ],
+  "rules": {
+   "disabled": "ALWAYS a distinct colour token. Sushi never uses opacity for disabled.",
+   "pressed": "Instant token swap, zero duration. Darker in light mode (v500->v600), lighter in dark (v500->v200).",
+   "focus": "border.inverse \u2014 a neutral high-contrast stroke, deliberately not the brand colour.",
+   "precedence": "error > focused > disabled > unfocused",
+   "loading": "Modifier.shimmer applied to the REAL layout, so the skeleton cannot drift from the content."
+  }
+ },
+ "accessibility": {
+  "evidence": "SOURCE",
+  "doc": "knowledge/foundations/accessibility.md",
+  "documented_claim": "introduction.md says accessibility is 'built into every component' and components 'follow WCAG guidelines'.",
+  "reality": "7 accessibility touch-points across 31 components.",
+  "implemented": {
+   "roles": [
+    "SushiButton -> Role.Button",
+    "SushiCheckBox -> Role.Checkbox",
+    "SushiRadioButton -> Role.RadioButton",
+    "SushiSwitch -> Role.Checkbox (WRONG \u2014 should be Role.Switch)"
+   ],
+   "labels": [
+    "SushiOTPTextField generates 'OTP Digit N of M'",
+    "SushiRatingBar per-star via ratingDescription",
+    "SushiImage/SushiAnimation pass through contentDescription"
+   ],
+   "strengths": [
+    "icons scale with the user's text-size preference",
+    "an app-level fontSizeMultiplier",
+    "relative (1.2em) line height",
+    "a neutral high-contrast focus colour for text fields",
+    "the whole row is the tap target on selection controls"
+   ]
+  },
+  "critical_gaps": [
+   "SushiSnackbar is not announced (no liveRegion) \u2014 priority 1",
+   "SushiCheckBox and SushiSwitch do not announce state (clickable, not toggleable)",
+   "SushiSwitch announces the wrong role",
+   "Minimum touch targets are actively disabled; Small button = 25dp, Mini checkbox ~15.75dp",
+   "SushiStepper \u2014 the core commerce control \u2014 has no semantics at all",
+   "SushiIcon takes no label",
+   "Text-field errors are not announced",
+   "No visible focus ring (LocalIndication = noIndication globally)",
+   "No reduced-motion handling; SushiViewFlipper auto-advances with no pause (WCAG 2.2.2)",
+   "Modifier.contentDescription is a TEST HOOK using a custom SemanticsPropertyKey \u2014 assistive technology does not read it",
+   "No contrast tooling; text.tertiary and below fail AA for body text"
+  ]
+ },
+ "flutter_mapping": {
+  "evidence": "RECOMMENDED",
+  "docs": [
+   "knowledge/flutter/flutter-porting-guide.md",
+   "knowledge/flutter/recommended-flutter-architecture.md"
+  ],
+  "packages": [
+   "sushi_tokens (pure Dart, no Flutter dep \u2014 mirrors sushi-core)",
+   "sushi_ui (the design system)",
+   "sushi_patterns (app-level compositions)"
+  ],
+  "core_mappings": {
+   "SushiTheme + CompositionLocals": "ThemeExtension bundles + a SushiTheme.of facade; InheritedModel for narrow rebuilds",
+   "ColorSpec": "resolve at build time from context; keep a spec type only if server-driven",
+   "ColorSchemeTypeAdaptedColorSpec": "DO NOT PORT \u2014 use two complete semantic maps",
+   "TextTypeSpec": "an enum + resolver, plus named roles Sushi lacks",
+   "lineHeight 1.2.em": "TextStyle(height: 1.2) \u2014 a multiplier",
+   "Dp": "double logical pixels",
+   "RoundedCornerShape(topStart:)": "BorderRadiusDirectional (preserves RTL)",
+   "SquircleShape": "a custom ShapeBorder \u2014 ContinuousRectangleBorder is NOT equivalent",
+   "Modifier.sushiShadow": "a helper returning null in dark mode",
+   "Modifier.shimmer": "ShaderMask on the real layout; reproduce the fade-out-then-cancel ordering",
+   "spring(damping=77, stiffness=1500)": "SpringDescription(mass: 1, stiffness: 1500, damping: 77)",
+   "icon font glyphs": "generated IconData catalogue + MediaQuery.textScaler scaling (Flutter's Icon does not scale by default)",
+   "Props (all nullable)": "named optional parameters, with a .fromProps factory for the server-driven path",
+   "4 button implementations": "ONE widget with a type enum",
+   "state resolution": "an explicit resolver \u2014 do NOT use WidgetStateProperty for colour (it invites interpolation)"
+  },
+  "must_add": [
+   "named type roles",
+   "a shape scale",
+   "motion tokens",
+   "breakpoints + max content width",
+   "a hovered state",
+   "48dp touch targets",
+   "a visible focus ring",
+   "live regions",
+   "stepper semantics",
+   "reduced-motion support",
+   "contrast tests",
+   "a layout layer"
+  ],
+  "must_not_port": [
+   "placeholder colour groups (shimmer/slider/filter/button.tertiary*)",
+   "the calendar package (vendored)",
+   "ColorSchemeTypeAdaptedColorSpec bit-packing",
+   "Modifier.contentDescription as accessibility",
+   "the SushiSwitch role bug",
+   "the SushiDropDown shadowElevation bug",
+   "SushiDividerType.ZigZag",
+   "SushiSwitchDefaults.switchSize (dead)",
+   "Okra and Wasabicons (proprietary)",
+   "IconM*/IconWb*/IconDist*/IconMx* product icons (~27% of the catalogue)"
+  ],
+  "brand_boundary": {
+   "reusable_design_language": [
+    "the 4-layer colour architecture",
+    "the family-ramp palette structure",
+    "the 6x10 type matrix, 1.2 line height, zero tracking",
+    "the spacing ramp and density philosophy",
+    "'offer' and 'discover' as semantic states",
+    "the rating-ramp concept (darker = better)",
+    "TicketShape, the stepper interaction, grayscale-for-unavailable",
+    "the single-brandable-slot architecture"
+   ],
+   "zomato_brand_do_not_clone": [
+    "Red #EF4F5F as your brand",
+    "the Okra typeface",
+    "Wasabicons artwork",
+    "the Zomato/Eternal name and logo",
+    "product-namespaced icons",
+    "Zomato's exact rating thresholds"
+   ]
+  }
+ },
+ "known_issues_in_source": {
+  "evidence": "SOURCE",
+  "bugs": [
+   {
+    "where": "SushiSwitch.kt",
+    "issue": "clickable(role = Role.Checkbox) \u2014 should be Role.Switch; SwitchImpl itself uses Role.Switch when it owns the callback"
+   },
+   {
+    "where": "SushiDropDown.kt",
+    "issue": "val shadowElevation = props.tonalElevation ?: 3.dp \u2014 reads the wrong prop, so props.shadowElevation has no effect"
+   },
+   {
+    "where": "SushiCheckBox.kt / SushiSwitch.kt",
+    "issue": "clickable, not toggleable \u2014 the checked state is never announced"
+   },
+   {
+    "where": "colorscheme/SushiColorScheme.kt",
+    "issue": "icon.success is Green500 in light but Green700 in dark \u2014 darker on a dark ground, the opposite of every other status role"
+   },
+   {
+    "where": "SushiColorScheme (light)",
+    "issue": "border.moderate and border.intense are the same value (Grey200)"
+   }
+  ],
+  "dead_or_stubbed": [
+   "SushiSwitchDefaults.switchSize (21dp) \u2014 unused by the drawing code, which is 34x20",
+   "okra_extrabold.ttf ships but is never referenced by any FontFamily",
+   "SushiColorScheme has no top-level `lemon` property; Lemon is reachable only via colors.base.lemon.v500",
+   "~40 colour roles stubbed to White with '// ctodo: Fix with actual values, after defaults are merged in View sushi.'",
+   "SliderColorScheme, FilterColorScheme and AerobarColorScheme exist with no matching composables"
+  ]
+ }
+}

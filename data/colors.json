@@ -1,0 +1,4903 @@
+{
+ "$schema_version": "1.0",
+ "design_system": "Sushi (Zomato) \u2014 Compose Multiplatform",
+ "extracted_from_commit_branch": "dev",
+ "evidence_legend": {
+  "SOURCE": "value read directly from Kotlin implementation",
+  "INFERRED": "conclusion drawn from repeated implementation patterns",
+  "DOCUMENTED": "stated in repository documentation"
+ },
+ "architecture": {
+  "evidence": "SOURCE",
+  "layers": [
+   {
+    "layer": "raw_tokens",
+    "what": "Literal ARGB values, theme-agnostic",
+    "symbol": "SushiRawColorTokens",
+    "source": {
+     "file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/SushiRawColorTokens.kt",
+     "symbol": "SushiRawColorTokens"
+    },
+    "rule": "KDoc explicitly says: 'Direct usage of these colors is not recommended.'"
+   },
+   {
+    "layer": "theme_aware_palette",
+    "what": "ColorSpec per family/step that resolves light vs dark at read time",
+    "symbol": "Grey050..Lemon900, Rating1..Rating5",
+    "source": {
+     "file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/Color.kt",
+     "symbol": "top-level ColorSpec vals"
+    },
+    "mechanism": "ColorSchemeTypeAdaptedColorSpec packs two sRGB Colors into one ULong and picks by SushiTheme.colorSchemeType"
+   },
+   {
+    "layer": "semantic_roles",
+    "what": "Named UI roles (text/icon/surface/border/button/\u2026) mapped to RAW tokens per scheme",
+    "symbol": "SushiColorScheme.*ColorScheme",
+    "source": {
+     "file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/colorscheme/SushiColorScheme.kt",
+     "symbol": "sushiLightColorScheme() / sushiDarkColorScheme()"
+    },
+    "note": "Semantic roles bind to SushiRawColorTokens.* (not to the theme-aware palette). Light/dark divergence is expressed by supplying different raw tokens in sushiLightColorScheme() vs sushiDarkColorScheme()."
+   },
+   {
+    "layer": "brand_hook",
+    "what": "themeColorScheme is the single brandable slot; every 'brand' role points at it",
+    "symbol": "SushiColorScheme.ThemeColorScheme",
+    "source": {
+     "file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/colorscheme/SushiColorScheme.kt",
+     "symbol": "sushiLightColorScheme() / sushiDarkColorScheme()"
+    }
+   },
+   {
+    "layer": "external_tokens",
+    "what": "Opaque string tokens resolved by a host-supplied mapper",
+    "symbol": "SushiColorToken + SushiColorTokenMapper",
+    "source": {
+     "file": "sushi/sushi-core/src/commonMain/kotlin/com/zomato/sushi/core/SushiColorToken.kt",
+     "symbol": "SushiColorToken"
+    }
+   }
+  ],
+  "colorspec_implementations": [
+   {
+    "name": "ComposeColorSpec",
+    "what": "wraps a Compose Color"
+   },
+   {
+    "name": "IntColorSpec",
+    "what": "wraps an ARGB Int/Long"
+   },
+   {
+    "name": "HexColorSpec",
+    "what": "wraps a '#RRGGBB' string"
+   },
+   {
+    "name": "ProviderColorSpec",
+    "what": "lazy/provider-backed colour"
+   },
+   {
+    "name": "ColorSchemeTypeAdaptedColorSpec",
+    "what": "light/dark pair packed into one ULong (internal)"
+   },
+   {
+    "name": "SushiColorData",
+    "what": "token-based OR (ColorName + ColorVariation + alpha) based"
+   },
+   {
+    "name": "SushiGradientColorSpec",
+    "what": "gradient (Linear/Radial/Sweep); also a BrushSpec"
+   },
+   {
+    "name": "ComposeBrushSpec",
+    "what": "wraps a Compose Brush"
+   }
+  ]
+ },
+ "naming_conventions": {
+  "evidence": "SOURCE",
+  "raw_token": "<Family><Step>  e.g. Red500, Grey050 \u2014 step is zero-padded to 3 digits (050 not 50)",
+  "scheme_property": "colors.<family>.v<Step>  e.g. SushiTheme.colors.red.v500",
+  "semantic_property": "colors.<role-group>.<role>  e.g. SushiTheme.colors.text.primary",
+  "intensity_suffix": "'Intense' marks the stronger sibling of an accent role (e.g. surface.accentGreen vs surface.accentGreenIntense)",
+  "inverse_suffix": "'Inverse' marks a colour intended for the opposite ground (e.g. text.inverse, surface.inverse)",
+  "only_light_suffix": "'OnlyLight' / 'brandOnlyLight' keeps the brand hue in light mode but falls back to a neutral in dark mode",
+  "public_enum_step": "ColorVariation uses un-padded ints (50,100,\u2026,900); SushiIconSize mirrors the same scale"
+ },
+ "scale": {
+  "steps": [
+   "050",
+   "100",
+   "200",
+   "300",
+   "400",
+   "500",
+   "600",
+   "700",
+   "800",
+   "900"
+  ],
+  "semantics": "050 = lightest tint, 900 = darkest shade, 500 = the family's canonical/base hue",
+  "evidence": "SOURCE (ColorVariation KDoc states 'lower numbers generally being lighter and higher numbers being darker')"
+ },
+ "families": {
+  "grey": {
+   "steps": {
+    "050": {
+     "raw_token": "Grey050",
+     "raw_hex": "#FFF8F9FC",
+     "theme_aware": {
+      "light_hex": "#FFF8F9FC",
+      "light_raw_token": "Grey050",
+      "dark_hex": "#FF17171C",
+      "dark_raw_token": "Slate900"
+     }
+    },
+    "100": {
+     "raw_token": "Grey100",
+     "raw_hex": "#FFF2F4F7",
+     "theme_aware": {
+      "light_hex": "#FFF2F4F7",
+      "light_raw_token": "Grey100",
+      "dark_hex": "#FF202027",
+      "dark_raw_token": "Slate800"
+     }
+    },
+    "200": {
+     "raw_token": "Grey200",
+     "raw_hex": "#FFE6E9EF",
+     "theme_aware": {
+      "light_hex": "#FFE6E9EF",
+      "light_raw_token": "Grey200",
+      "dark_hex": "#FF2F2F37",
+      "dark_raw_token": "Slate700"
+     }
+    },
+    "300": {
+     "raw_token": "Grey300",
+     "raw_hex": "#FFD0D4DC",
+     "theme_aware": {
+      "light_hex": "#FFD0D4DC",
+      "light_raw_token": "Grey300",
+      "dark_hex": "#FF43434C",
+      "dark_raw_token": "Slate600"
+     }
+    },
+    "400": {
+     "raw_token": "Grey400",
+     "raw_hex": "#FFAFB4C0",
+     "theme_aware": {
+      "light_hex": "#FFAFB4C0",
+      "light_raw_token": "Grey400",
+      "dark_hex": "#FF62626A",
+      "dark_raw_token": "Slate500"
+     }
+    },
+    "500": {
+     "raw_token": "Grey500",
+     "raw_hex": "#FF9197A6",
+     "theme_aware": {
+      "light_hex": "#FF9197A6",
+      "light_raw_token": "Grey500",
+      "dark_hex": "#FF95959D",
+      "dark_raw_token": "Slate400"
+     }
+    },
+    "600": {
+     "raw_token": "Grey600",
+     "raw_hex": "#FF767C8F",
+     "theme_aware": {
+      "light_hex": "#FF767C8F",
+      "light_raw_token": "Grey600",
+      "dark_hex": "#FFCACACE",
+      "dark_raw_token": "Slate300"
+     }
+    },
+    "700": {
+     "raw_token": "Grey700",
+     "raw_hex": "#FF596378",
+     "theme_aware": {
+      "light_hex": "#FF596378",
+      "light_raw_token": "Grey700",
+      "dark_hex": "#FFEAEAEB",
+      "dark_raw_token": "Slate200"
+     }
+    },
+    "800": {
+     "raw_token": "Grey800",
+     "raw_hex": "#FF414A5D",
+     "theme_aware": {
+      "light_hex": "#FF414A5D",
+      "light_raw_token": "Grey800",
+      "dark_hex": "#FFF4F4F5",
+      "dark_raw_token": "Slate100"
+     }
+    },
+    "900": {
+     "raw_token": "Grey900",
+     "raw_hex": "#FF293142",
+     "theme_aware": {
+      "light_hex": "#FF293142",
+      "light_raw_token": "Grey900",
+      "dark_hex": "#FFFAFAFA",
+      "dark_raw_token": "Slate050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "red": {
+   "steps": {
+    "050": {
+     "raw_token": "Red050",
+     "raw_hex": "#FFFFF6F7",
+     "theme_aware": {
+      "light_hex": "#FFFFF6F7",
+      "light_raw_token": "Red050",
+      "dark_hex": "#FF2E191B",
+      "dark_raw_token": "Red900"
+     }
+    },
+    "100": {
+     "raw_token": "Red100",
+     "raw_hex": "#FFFFEDEF",
+     "theme_aware": {
+      "light_hex": "#FFFFEDEF",
+      "light_raw_token": "Red100",
+      "dark_hex": "#FF71282F",
+      "dark_raw_token": "Red800"
+     }
+    },
+    "200": {
+     "raw_token": "Red200",
+     "raw_hex": "#FFFFDBE0",
+     "theme_aware": {
+      "light_hex": "#FFFFDBE0",
+      "light_raw_token": "Red200",
+      "dark_hex": "#FFAF3D49",
+      "dark_raw_token": "Red700"
+     }
+    },
+    "300": {
+     "raw_token": "Red300",
+     "raw_hex": "#FFFFB1C0"
+    },
+    "400": {
+     "raw_token": "Red400",
+     "raw_hex": "#FFFF7E8B",
+     "theme_aware": {
+      "light_hex": "#FFFF7E8B",
+      "light_raw_token": "Red400",
+      "dark_hex": "#FFEF4F5F",
+      "dark_raw_token": "Red500"
+     }
+    },
+    "500": {
+     "raw_token": "Red500",
+     "raw_hex": "#FFEF4F5F",
+     "theme_aware": {
+      "light_hex": "#FFEF4F5F",
+      "light_raw_token": "Red500",
+      "dark_hex": "#FFEF4F5F",
+      "dark_raw_token": "Red500"
+     }
+    },
+    "600": {
+     "raw_token": "Red600",
+     "raw_hex": "#FFCF4A57",
+     "theme_aware": {
+      "light_hex": "#FFCF4A57",
+      "light_raw_token": "Red600",
+      "dark_hex": "#FFFFB1C0",
+      "dark_raw_token": "Red300"
+     }
+    },
+    "700": {
+     "raw_token": "Red700",
+     "raw_hex": "#FFAF3D49",
+     "theme_aware": {
+      "light_hex": "#FFAF3D49",
+      "light_raw_token": "Red700",
+      "dark_hex": "#FFFFDBE0",
+      "dark_raw_token": "Red200"
+     }
+    },
+    "800": {
+     "raw_token": "Red800",
+     "raw_hex": "#FF71282F",
+     "theme_aware": {
+      "light_hex": "#FF71282F",
+      "light_raw_token": "Red800",
+      "dark_hex": "#FFFFEDEF",
+      "dark_raw_token": "Red100"
+     }
+    },
+    "900": {
+     "raw_token": "Red900",
+     "raw_hex": "#FF2E191B"
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "green": {
+   "steps": {
+    "050": {
+     "raw_token": "Green050",
+     "raw_hex": "#FFEDFAF1",
+     "theme_aware": {
+      "light_hex": "#FFEDFAF1",
+      "light_raw_token": "Green050",
+      "dark_hex": "#FF15281D",
+      "dark_raw_token": "Green900"
+     }
+    },
+    "100": {
+     "raw_token": "Green100",
+     "raw_hex": "#FFD8F5DF",
+     "theme_aware": {
+      "light_hex": "#FFD8F5DF",
+      "light_raw_token": "Green100",
+      "dark_hex": "#FF12522E",
+      "dark_raw_token": "Green800"
+     }
+    },
+    "200": {
+     "raw_token": "Green200",
+     "raw_hex": "#FFB1EAC2",
+     "theme_aware": {
+      "light_hex": "#FFB1EAC2",
+      "light_raw_token": "Green200",
+      "dark_hex": "#FF1D653C",
+      "dark_raw_token": "Green700"
+     }
+    },
+    "300": {
+     "raw_token": "Green300",
+     "raw_hex": "#FF7FD99A",
+     "theme_aware": {
+      "light_hex": "#FF7FD99A",
+      "light_raw_token": "Green300",
+      "dark_hex": "#FF108145",
+      "dark_raw_token": "Green600"
+     }
+    },
+    "400": {
+     "raw_token": "Green400",
+     "raw_hex": "#FF0CB667",
+     "theme_aware": {
+      "light_hex": "#FF0CB667",
+      "light_raw_token": "Green400",
+      "dark_hex": "#FF009A51",
+      "dark_raw_token": "Green500"
+     }
+    },
+    "500": {
+     "raw_token": "Green500",
+     "raw_hex": "#FF009A51",
+     "theme_aware": {
+      "light_hex": "#FF009A51",
+      "light_raw_token": "Green500",
+      "dark_hex": "#FF0CB667",
+      "dark_raw_token": "Green400"
+     }
+    },
+    "600": {
+     "raw_token": "Green600",
+     "raw_hex": "#FF108145",
+     "theme_aware": {
+      "light_hex": "#FF108145",
+      "light_raw_token": "Green600",
+      "dark_hex": "#FF7FD99A",
+      "dark_raw_token": "Green300"
+     }
+    },
+    "700": {
+     "raw_token": "Green700",
+     "raw_hex": "#FF1D653C",
+     "theme_aware": {
+      "light_hex": "#FF1D653C",
+      "light_raw_token": "Green700",
+      "dark_hex": "#FFB1EAC2",
+      "dark_raw_token": "Green200"
+     }
+    },
+    "800": {
+     "raw_token": "Green800",
+     "raw_hex": "#FF12522E",
+     "theme_aware": {
+      "light_hex": "#FF12522E",
+      "light_raw_token": "Green800",
+      "dark_hex": "#FFD8F5DF",
+      "dark_raw_token": "Green100"
+     }
+    },
+    "900": {
+     "raw_token": "Green900",
+     "raw_hex": "#FF15281D",
+     "theme_aware": {
+      "light_hex": "#FF15281D",
+      "light_raw_token": "Green900",
+      "dark_hex": "#FFEDFAF1",
+      "dark_raw_token": "Green050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "blue": {
+   "steps": {
+    "050": {
+     "raw_token": "Blue050",
+     "raw_hex": "#FFEFF4FE",
+     "theme_aware": {
+      "light_hex": "#FFEFF4FE",
+      "light_raw_token": "Blue050",
+      "dark_hex": "#FF122340",
+      "dark_raw_token": "Blue900"
+     }
+    },
+    "100": {
+     "raw_token": "Blue100",
+     "raw_hex": "#FFDEE9FE",
+     "theme_aware": {
+      "light_hex": "#FFDEE9FE",
+      "light_raw_token": "Blue100",
+      "dark_hex": "#FF14346B",
+      "dark_raw_token": "Blue800"
+     }
+    },
+    "200": {
+     "raw_token": "Blue200",
+     "raw_hex": "#FFCDDEFF",
+     "theme_aware": {
+      "light_hex": "#FFCDDEFF",
+      "light_raw_token": "Blue200",
+      "dark_hex": "#FF1649A1",
+      "dark_raw_token": "Blue700"
+     }
+    },
+    "300": {
+     "raw_token": "Blue300",
+     "raw_hex": "#FFA9C9FF",
+     "theme_aware": {
+      "light_hex": "#FFA9C9FF",
+      "light_raw_token": "Blue300",
+      "dark_hex": "#FF1656C6",
+      "dark_raw_token": "Blue600"
+     }
+    },
+    "400": {
+     "raw_token": "Blue400",
+     "raw_hex": "#FF6DAAFB",
+     "theme_aware": {
+      "light_hex": "#FF6DAAFB",
+      "light_raw_token": "Blue400",
+      "dark_hex": "#FF256FEF",
+      "dark_raw_token": "Blue500"
+     }
+    },
+    "500": {
+     "raw_token": "Blue500",
+     "raw_hex": "#FF256FEF",
+     "theme_aware": {
+      "light_hex": "#FF256FEF",
+      "light_raw_token": "Blue500",
+      "dark_hex": "#FF6DAAFB",
+      "dark_raw_token": "Blue400"
+     }
+    },
+    "600": {
+     "raw_token": "Blue600",
+     "raw_hex": "#FF1656C6",
+     "theme_aware": {
+      "light_hex": "#FF1656C6",
+      "light_raw_token": "Blue600",
+      "dark_hex": "#FFA9C9FF",
+      "dark_raw_token": "Blue300"
+     }
+    },
+    "700": {
+     "raw_token": "Blue700",
+     "raw_hex": "#FF1649A1",
+     "theme_aware": {
+      "light_hex": "#FF1649A1",
+      "light_raw_token": "Blue700",
+      "dark_hex": "#FFCDDEFF",
+      "dark_raw_token": "Blue200"
+     }
+    },
+    "800": {
+     "raw_token": "Blue800",
+     "raw_hex": "#FF14346B",
+     "theme_aware": {
+      "light_hex": "#FF14346B",
+      "light_raw_token": "Blue800",
+      "dark_hex": "#FFDEE9FE",
+      "dark_raw_token": "Blue100"
+     }
+    },
+    "900": {
+     "raw_token": "Blue900",
+     "raw_hex": "#FF122340",
+     "theme_aware": {
+      "light_hex": "#FF122340",
+      "light_raw_token": "Blue900",
+      "dark_hex": "#FFEFF4FE",
+      "dark_raw_token": "Blue050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "yellow": {
+   "steps": {
+    "050": {
+     "raw_token": "Yellow050",
+     "raw_hex": "#FFFFF9E5",
+     "theme_aware": {
+      "light_hex": "#FFFFF9E5",
+      "light_raw_token": "Yellow050",
+      "dark_hex": "#FF393218",
+      "dark_raw_token": "Yellow900"
+     }
+    },
+    "100": {
+     "raw_token": "Yellow100",
+     "raw_hex": "#FFFAECBD",
+     "theme_aware": {
+      "light_hex": "#FFFAECBD",
+      "light_raw_token": "Yellow100",
+      "dark_hex": "#FF5F4D11",
+      "dark_raw_token": "Yellow800"
+     }
+    },
+    "200": {
+     "raw_token": "Yellow200",
+     "raw_hex": "#FFF9E190",
+     "theme_aware": {
+      "light_hex": "#FFF9E190",
+      "light_raw_token": "Yellow200",
+      "dark_hex": "#FF846910",
+      "dark_raw_token": "Yellow700"
+     }
+    },
+    "300": {
+     "raw_token": "Yellow300",
+     "raw_hex": "#FFF7D35F",
+     "theme_aware": {
+      "light_hex": "#FFF7D35F",
+      "light_raw_token": "Yellow300",
+      "dark_hex": "#FFA5820A",
+      "dark_raw_token": "Yellow600"
+     }
+    },
+    "400": {
+     "raw_token": "Yellow400",
+     "raw_hex": "#FFE4B925",
+     "theme_aware": {
+      "light_hex": "#FFE4B925",
+      "light_raw_token": "Yellow400",
+      "dark_hex": "#FFD6A600",
+      "dark_raw_token": "Yellow500"
+     }
+    },
+    "500": {
+     "raw_token": "Yellow500",
+     "raw_hex": "#FFD6A600",
+     "theme_aware": {
+      "light_hex": "#FFD6A600",
+      "light_raw_token": "Yellow500",
+      "dark_hex": "#FFE4B925",
+      "dark_raw_token": "Yellow400"
+     }
+    },
+    "600": {
+     "raw_token": "Yellow600",
+     "raw_hex": "#FFA5820A",
+     "theme_aware": {
+      "light_hex": "#FFA5820A",
+      "light_raw_token": "Yellow600",
+      "dark_hex": "#FFF7D35F",
+      "dark_raw_token": "Yellow300"
+     }
+    },
+    "700": {
+     "raw_token": "Yellow700",
+     "raw_hex": "#FF846910",
+     "theme_aware": {
+      "light_hex": "#FF846910",
+      "light_raw_token": "Yellow700",
+      "dark_hex": "#FFF9E190",
+      "dark_raw_token": "Yellow200"
+     }
+    },
+    "800": {
+     "raw_token": "Yellow800",
+     "raw_hex": "#FF5F4D11",
+     "theme_aware": {
+      "light_hex": "#FF5F4D11",
+      "light_raw_token": "Yellow800",
+      "dark_hex": "#FFFAECBD",
+      "dark_raw_token": "Yellow100"
+     }
+    },
+    "900": {
+     "raw_token": "Yellow900",
+     "raw_hex": "#FF393218",
+     "theme_aware": {
+      "light_hex": "#FF393218",
+      "light_raw_token": "Yellow900",
+      "dark_hex": "#FFFFF9E5",
+      "dark_raw_token": "Yellow050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "purple": {
+   "steps": {
+    "050": {
+     "raw_token": "Purple050",
+     "raw_hex": "#FFFBF8FE",
+     "theme_aware": {
+      "light_hex": "#FFFBF8FE",
+      "light_raw_token": "Purple050",
+      "dark_hex": "#FF2B2140",
+      "dark_raw_token": "Purple900"
+     }
+    },
+    "100": {
+     "raw_token": "Purple100",
+     "raw_hex": "#FFF2ECFF",
+     "theme_aware": {
+      "light_hex": "#FFF2ECFF",
+      "light_raw_token": "Purple100",
+      "dark_hex": "#FF3C2C5F",
+      "dark_raw_token": "Purple800"
+     }
+    },
+    "200": {
+     "raw_token": "Purple200",
+     "raw_hex": "#FFDFD2F9",
+     "theme_aware": {
+      "light_hex": "#FFDFD2F9",
+      "light_raw_token": "Purple200",
+      "dark_hex": "#FF4D357C",
+      "dark_raw_token": "Purple700"
+     }
+    },
+    "300": {
+     "raw_token": "Purple300",
+     "raw_hex": "#FFB99FEE",
+     "theme_aware": {
+      "light_hex": "#FFB99FEE",
+      "light_raw_token": "Purple300",
+      "dark_hex": "#FF5C4095",
+      "dark_raw_token": "Purple600"
+     }
+    },
+    "400": {
+     "raw_token": "Purple400",
+     "raw_hex": "#FF9271D6",
+     "theme_aware": {
+      "light_hex": "#FF9271D6",
+      "light_raw_token": "Purple400",
+      "dark_hex": "#FF6F4AB9",
+      "dark_raw_token": "Purple500"
+     }
+    },
+    "500": {
+     "raw_token": "Purple500",
+     "raw_hex": "#FF6F4AB9",
+     "theme_aware": {
+      "light_hex": "#FF6F4AB9",
+      "light_raw_token": "Purple500",
+      "dark_hex": "#FF9271D6",
+      "dark_raw_token": "Purple400"
+     }
+    },
+    "600": {
+     "raw_token": "Purple600",
+     "raw_hex": "#FF5C4095",
+     "theme_aware": {
+      "light_hex": "#FF5C4095",
+      "light_raw_token": "Purple600",
+      "dark_hex": "#FFB99FEE",
+      "dark_raw_token": "Purple300"
+     }
+    },
+    "700": {
+     "raw_token": "Purple700",
+     "raw_hex": "#FF4D357C",
+     "theme_aware": {
+      "light_hex": "#FF4D357C",
+      "light_raw_token": "Purple700",
+      "dark_hex": "#FFDFD2F9",
+      "dark_raw_token": "Purple200"
+     }
+    },
+    "800": {
+     "raw_token": "Purple800",
+     "raw_hex": "#FF3C2C5F",
+     "theme_aware": {
+      "light_hex": "#FF3C2C5F",
+      "light_raw_token": "Purple800",
+      "dark_hex": "#FFF2ECFF",
+      "dark_raw_token": "Purple100"
+     }
+    },
+    "900": {
+     "raw_token": "Purple900",
+     "raw_hex": "#FF2B2140"
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "indigo": {
+   "steps": {
+    "050": {
+     "raw_token": "Indigo050",
+     "raw_hex": "#FFF4F6FB",
+     "theme_aware": {
+      "light_hex": "#FFF4F6FB",
+      "light_raw_token": "Indigo050",
+      "dark_hex": "#FF060B23",
+      "dark_raw_token": "Indigo900"
+     }
+    },
+    "100": {
+     "raw_token": "Indigo100",
+     "raw_hex": "#FFE8EAF5",
+     "theme_aware": {
+      "light_hex": "#FFE8EAF5",
+      "light_raw_token": "Indigo100",
+      "dark_hex": "#FF192045",
+      "dark_raw_token": "Indigo800"
+     }
+    },
+    "200": {
+     "raw_token": "Indigo200",
+     "raw_hex": "#FFB3BADA",
+     "theme_aware": {
+      "light_hex": "#FFB3BADA",
+      "light_raw_token": "Indigo200",
+      "dark_hex": "#FF1A2456",
+      "dark_raw_token": "Indigo700"
+     }
+    },
+    "300": {
+     "raw_token": "Indigo300",
+     "raw_hex": "#FF717DBA",
+     "theme_aware": {
+      "light_hex": "#FF717DBA",
+      "light_raw_token": "Indigo300",
+      "dark_hex": "#FF242F64",
+      "dark_raw_token": "Indigo600"
+     }
+    },
+    "400": {
+     "raw_token": "Indigo400",
+     "raw_hex": "#FF3C4886",
+     "theme_aware": {
+      "light_hex": "#FF3C4886",
+      "light_raw_token": "Indigo400",
+      "dark_hex": "#FF2C3875",
+      "dark_raw_token": "Indigo500"
+     }
+    },
+    "500": {
+     "raw_token": "Indigo500",
+     "raw_hex": "#FF2C3875",
+     "theme_aware": {
+      "light_hex": "#FF2C3875",
+      "light_raw_token": "Indigo500",
+      "dark_hex": "#FF3C4886",
+      "dark_raw_token": "Indigo400"
+     }
+    },
+    "600": {
+     "raw_token": "Indigo600",
+     "raw_hex": "#FF242F64",
+     "theme_aware": {
+      "light_hex": "#FF242F64",
+      "light_raw_token": "Indigo600",
+      "dark_hex": "#FF717DBA",
+      "dark_raw_token": "Indigo300"
+     }
+    },
+    "700": {
+     "raw_token": "Indigo700",
+     "raw_hex": "#FF1A2456",
+     "theme_aware": {
+      "light_hex": "#FF1A2456",
+      "light_raw_token": "Indigo700",
+      "dark_hex": "#FFB3BADA",
+      "dark_raw_token": "Indigo200"
+     }
+    },
+    "800": {
+     "raw_token": "Indigo800",
+     "raw_hex": "#FF192045",
+     "theme_aware": {
+      "light_hex": "#FF192045",
+      "light_raw_token": "Indigo800",
+      "dark_hex": "#FFE8EAF5",
+      "dark_raw_token": "Indigo100"
+     }
+    },
+    "900": {
+     "raw_token": "Indigo900",
+     "raw_hex": "#FF060B23",
+     "theme_aware": {
+      "light_hex": "#FF060B23",
+      "light_raw_token": "Indigo900",
+      "dark_hex": "#FFF4F6FB",
+      "dark_raw_token": "Indigo050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "brown": {
+   "steps": {
+    "050": {
+     "raw_token": "Brown050",
+     "raw_hex": "#FFFAF5F3",
+     "theme_aware": {
+      "light_hex": "#FFFAF5F3",
+      "light_raw_token": "Brown050",
+      "dark_hex": "#FF29120A",
+      "dark_raw_token": "Brown900"
+     }
+    },
+    "100": {
+     "raw_token": "Brown100",
+     "raw_hex": "#FFEBD9D2",
+     "theme_aware": {
+      "light_hex": "#FFEBD9D2",
+      "light_raw_token": "Brown100",
+      "dark_hex": "#FF341B12",
+      "dark_raw_token": "Brown800"
+     }
+    },
+    "200": {
+     "raw_token": "Brown200",
+     "raw_hex": "#FFC49C8E",
+     "theme_aware": {
+      "light_hex": "#FFC49C8E",
+      "light_raw_token": "Brown200",
+      "dark_hex": "#FF41251B",
+      "dark_raw_token": "Brown700"
+     }
+    },
+    "300": {
+     "raw_token": "Brown300",
+     "raw_hex": "#FFB57962",
+     "theme_aware": {
+      "light_hex": "#FFB57962",
+      "light_raw_token": "Brown300",
+      "dark_hex": "#FF64311E",
+      "dark_raw_token": "Brown600"
+     }
+    },
+    "400": {
+     "raw_token": "Brown400",
+     "raw_hex": "#FFA45C41",
+     "theme_aware": {
+      "light_hex": "#FFA45C41",
+      "light_raw_token": "Brown400",
+      "dark_hex": "#FF864129",
+      "dark_raw_token": "Brown500"
+     }
+    },
+    "500": {
+     "raw_token": "Brown500",
+     "raw_hex": "#FF864129",
+     "theme_aware": {
+      "light_hex": "#FF864129",
+      "light_raw_token": "Brown500",
+      "dark_hex": "#FFA45C41",
+      "dark_raw_token": "Brown400"
+     }
+    },
+    "600": {
+     "raw_token": "Brown600",
+     "raw_hex": "#FF64311E",
+     "theme_aware": {
+      "light_hex": "#FF64311E",
+      "light_raw_token": "Brown600",
+      "dark_hex": "#FFB57962",
+      "dark_raw_token": "Brown300"
+     }
+    },
+    "700": {
+     "raw_token": "Brown700",
+     "raw_hex": "#FF41251B",
+     "theme_aware": {
+      "light_hex": "#FF41251B",
+      "light_raw_token": "Brown700",
+      "dark_hex": "#FFC49C8E",
+      "dark_raw_token": "Brown200"
+     }
+    },
+    "800": {
+     "raw_token": "Brown800",
+     "raw_hex": "#FF341B12",
+     "theme_aware": {
+      "light_hex": "#FF341B12",
+      "light_raw_token": "Brown800",
+      "dark_hex": "#FFEBD9D2",
+      "dark_raw_token": "Brown100"
+     }
+    },
+    "900": {
+     "raw_token": "Brown900",
+     "raw_hex": "#FF29120A",
+     "theme_aware": {
+      "light_hex": "#FF29120A",
+      "light_raw_token": "Brown900",
+      "dark_hex": "#FFFAF5F3",
+      "dark_raw_token": "Brown050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "cider": {
+   "steps": {
+    "050": {
+     "raw_token": "Cider050",
+     "raw_hex": "#FFFFFBF7"
+    },
+    "100": {
+     "raw_token": "Cider100",
+     "raw_hex": "#FFFDF5E9",
+     "theme_aware": {
+      "light_hex": "#FFFDF5E9",
+      "light_raw_token": "Cider100",
+      "dark_hex": "#FF68440F",
+      "dark_raw_token": "Cider800"
+     }
+    },
+    "200": {
+     "raw_token": "Cider200",
+     "raw_hex": "#FFF5D7A7",
+     "theme_aware": {
+      "light_hex": "#FFF5D7A7",
+      "light_raw_token": "Cider200",
+      "dark_hex": "#FF80540F",
+      "dark_raw_token": "Cider700"
+     }
+    },
+    "300": {
+     "raw_token": "Cider300",
+     "raw_hex": "#FFE4B96E",
+     "theme_aware": {
+      "light_hex": "#FFE4B96E",
+      "light_raw_token": "Cider300",
+      "dark_hex": "#FF9F6E1A",
+      "dark_raw_token": "Cider600"
+     }
+    },
+    "400": {
+     "raw_token": "Cider400",
+     "raw_hex": "#FFD1A44D",
+     "theme_aware": {
+      "light_hex": "#FFD1A44D",
+      "light_raw_token": "Cider400",
+      "dark_hex": "#FFB48535",
+      "dark_raw_token": "Cider500"
+     }
+    },
+    "500": {
+     "raw_token": "Cider500",
+     "raw_hex": "#FFB48535",
+     "theme_aware": {
+      "light_hex": "#FFB48535",
+      "light_raw_token": "Cider500",
+      "dark_hex": "#FFD1A44D",
+      "dark_raw_token": "Cider400"
+     }
+    },
+    "600": {
+     "raw_token": "Cider600",
+     "raw_hex": "#FF9F6E1A",
+     "theme_aware": {
+      "light_hex": "#FF9F6E1A",
+      "light_raw_token": "Cider600",
+      "dark_hex": "#FFE4B96E",
+      "dark_raw_token": "Cider300"
+     }
+    },
+    "700": {
+     "raw_token": "Cider700",
+     "raw_hex": "#FF80540F",
+     "theme_aware": {
+      "light_hex": "#FF80540F",
+      "light_raw_token": "Cider700",
+      "dark_hex": "#FFF5D7A7",
+      "dark_raw_token": "Cider200"
+     }
+    },
+    "800": {
+     "raw_token": "Cider800",
+     "raw_hex": "#FF68440F",
+     "theme_aware": {
+      "light_hex": "#FF68440F",
+      "light_raw_token": "Cider800",
+      "dark_hex": "#FFFDF5E9",
+      "dark_raw_token": "Cider100"
+     }
+    },
+    "900": {
+     "raw_token": "Cider900",
+     "raw_hex": "#FF2E210D",
+     "theme_aware": {
+      "light_hex": "#FF2E210D",
+      "light_raw_token": "Cider900",
+      "dark_hex": "#FFFFFBF7",
+      "dark_raw_token": "Cider050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "teal": {
+   "steps": {
+    "050": {
+     "raw_token": "Teal050",
+     "raw_hex": "#FFF6FCFC",
+     "theme_aware": {
+      "light_hex": "#FFF6FCFC",
+      "light_raw_token": "Teal050",
+      "dark_hex": "#FF003331",
+      "dark_raw_token": "Teal900"
+     }
+    },
+    "100": {
+     "raw_token": "Teal100",
+     "raw_hex": "#FFE5F3F3",
+     "theme_aware": {
+      "light_hex": "#FFE5F3F3",
+      "light_raw_token": "Teal100",
+      "dark_hex": "#FF034F50",
+      "dark_raw_token": "Teal800"
+     }
+    },
+    "200": {
+     "raw_token": "Teal200",
+     "raw_hex": "#FFB6DEE0",
+     "theme_aware": {
+      "light_hex": "#FFB6DEE0",
+      "light_raw_token": "Teal200",
+      "dark_hex": "#FF0A6166",
+      "dark_raw_token": "Teal700"
+     }
+    },
+    "300": {
+     "raw_token": "Teal300",
+     "raw_hex": "#FF7ACDCD",
+     "theme_aware": {
+      "light_hex": "#FF7ACDCD",
+      "light_raw_token": "Teal300",
+      "dark_hex": "#FF0A757C",
+      "dark_raw_token": "Teal600"
+     }
+    },
+    "400": {
+     "raw_token": "Teal400",
+     "raw_hex": "#FF12A2AB",
+     "theme_aware": {
+      "light_hex": "#FF12A2AB",
+      "light_raw_token": "Teal400",
+      "dark_hex": "#FF119199",
+      "dark_raw_token": "Teal500"
+     }
+    },
+    "500": {
+     "raw_token": "Teal500",
+     "raw_hex": "#FF119199",
+     "theme_aware": {
+      "light_hex": "#FF119199",
+      "light_raw_token": "Teal500",
+      "dark_hex": "#FF12A2AB",
+      "dark_raw_token": "Teal400"
+     }
+    },
+    "600": {
+     "raw_token": "Teal600",
+     "raw_hex": "#FF0A757C",
+     "theme_aware": {
+      "light_hex": "#FF0A757C",
+      "light_raw_token": "Teal600",
+      "dark_hex": "#FF7ACDCD",
+      "dark_raw_token": "Teal300"
+     }
+    },
+    "700": {
+     "raw_token": "Teal700",
+     "raw_hex": "#FF0A6166",
+     "theme_aware": {
+      "light_hex": "#FF0A6166",
+      "light_raw_token": "Teal700",
+      "dark_hex": "#FFB6DEE0",
+      "dark_raw_token": "Teal200"
+     }
+    },
+    "800": {
+     "raw_token": "Teal800",
+     "raw_hex": "#FF034F50",
+     "theme_aware": {
+      "light_hex": "#FF034F50",
+      "light_raw_token": "Teal800",
+      "dark_hex": "#FFE5F3F3",
+      "dark_raw_token": "Teal100"
+     }
+    },
+    "900": {
+     "raw_token": "Teal900",
+     "raw_hex": "#FF003331",
+     "theme_aware": {
+      "light_hex": "#FF003331",
+      "light_raw_token": "Teal900",
+      "dark_hex": "#FFF6FCFC",
+      "dark_raw_token": "Teal050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "orange": {
+   "steps": {
+    "050": {
+     "raw_token": "Orange050",
+     "raw_hex": "#FFFEFCF9",
+     "theme_aware": {
+      "light_hex": "#FFFEFCF9",
+      "light_raw_token": "Orange050",
+      "dark_hex": "#FF491908",
+      "dark_raw_token": "Orange900"
+     }
+    },
+    "100": {
+     "raw_token": "Orange100",
+     "raw_hex": "#FFFFF1E6",
+     "theme_aware": {
+      "light_hex": "#FFFFF1E6",
+      "light_raw_token": "Orange100",
+      "dark_hex": "#FF813318",
+      "dark_raw_token": "Orange800"
+     }
+    },
+    "200": {
+     "raw_token": "Orange200",
+     "raw_hex": "#FFF9D0A9",
+     "theme_aware": {
+      "light_hex": "#FFF9D0A9",
+      "light_raw_token": "Orange200",
+      "dark_hex": "#FFA9411E",
+      "dark_raw_token": "Orange700"
+     }
+    },
+    "300": {
+     "raw_token": "Orange300",
+     "raw_hex": "#FFF4A266",
+     "theme_aware": {
+      "light_hex": "#FFF4A266",
+      "light_raw_token": "Orange300",
+      "dark_hex": "#FFCC511C",
+      "dark_raw_token": "Orange600"
+     }
+    },
+    "400": {
+     "raw_token": "Orange400",
+     "raw_hex": "#FFED8449",
+     "theme_aware": {
+      "light_hex": "#FFED8449",
+      "light_raw_token": "Orange400",
+      "dark_hex": "#FFE86C37",
+      "dark_raw_token": "Orange500"
+     }
+    },
+    "500": {
+     "raw_token": "Orange500",
+     "raw_hex": "#FFE86C37",
+     "theme_aware": {
+      "light_hex": "#FFE86C37",
+      "light_raw_token": "Orange500",
+      "dark_hex": "#FFED8449",
+      "dark_raw_token": "Orange400"
+     }
+    },
+    "600": {
+     "raw_token": "Orange600",
+     "raw_hex": "#FFCC511C",
+     "theme_aware": {
+      "light_hex": "#FFCC511C",
+      "light_raw_token": "Orange600",
+      "dark_hex": "#FFF4A266",
+      "dark_raw_token": "Orange300"
+     }
+    },
+    "700": {
+     "raw_token": "Orange700",
+     "raw_hex": "#FFA9411E",
+     "theme_aware": {
+      "light_hex": "#FFA9411E",
+      "light_raw_token": "Orange700",
+      "dark_hex": "#FFF9D0A9",
+      "dark_raw_token": "Orange200"
+     }
+    },
+    "800": {
+     "raw_token": "Orange800",
+     "raw_hex": "#FF813318",
+     "theme_aware": {
+      "light_hex": "#FF813318",
+      "light_raw_token": "Orange800",
+      "dark_hex": "#FFFFF1E6",
+      "dark_raw_token": "Orange100"
+     }
+    },
+    "900": {
+     "raw_token": "Orange900",
+     "raw_hex": "#FF491908",
+     "theme_aware": {
+      "light_hex": "#FF491908",
+      "light_raw_token": "Orange900",
+      "dark_hex": "#FFFEFCF9",
+      "dark_raw_token": "Orange050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "pink": {
+   "steps": {
+    "050": {
+     "raw_token": "Pink050",
+     "raw_hex": "#FFFFF7FA",
+     "theme_aware": {
+      "light_hex": "#FFFFF7FA",
+      "light_raw_token": "Pink050",
+      "dark_hex": "#FF4E041D",
+      "dark_raw_token": "Pink900"
+     }
+    },
+    "100": {
+     "raw_token": "Pink100",
+     "raw_hex": "#FFFFEDF3",
+     "theme_aware": {
+      "light_hex": "#FFFFEDF3",
+      "light_raw_token": "Pink100",
+      "dark_hex": "#FF770229",
+      "dark_raw_token": "Pink800"
+     }
+    },
+    "200": {
+     "raw_token": "Pink200",
+     "raw_hex": "#FFFFD8E5",
+     "theme_aware": {
+      "light_hex": "#FFFFD8E5",
+      "light_raw_token": "Pink200",
+      "dark_hex": "#FFC2134E",
+      "dark_raw_token": "Pink700"
+     }
+    },
+    "300": {
+     "raw_token": "Pink300",
+     "raw_hex": "#FFFFADC9",
+     "theme_aware": {
+      "light_hex": "#FFFFADC9",
+      "light_raw_token": "Pink300",
+      "dark_hex": "#FFD92662",
+      "dark_raw_token": "Pink600"
+     }
+    },
+    "400": {
+     "raw_token": "Pink400",
+     "raw_hex": "#FFFF6E9E",
+     "theme_aware": {
+      "light_hex": "#FFFF6E9E",
+      "light_raw_token": "Pink400",
+      "dark_hex": "#FFEB447C",
+      "dark_raw_token": "Pink500"
+     }
+    },
+    "500": {
+     "raw_token": "Pink500",
+     "raw_hex": "#FFEB447C",
+     "theme_aware": {
+      "light_hex": "#FFEB447C",
+      "light_raw_token": "Pink500",
+      "dark_hex": "#FFFF6E9E",
+      "dark_raw_token": "Pink400"
+     }
+    },
+    "600": {
+     "raw_token": "Pink600",
+     "raw_hex": "#FFD92662",
+     "theme_aware": {
+      "light_hex": "#FFD92662",
+      "light_raw_token": "Pink600",
+      "dark_hex": "#FFFFADC9",
+      "dark_raw_token": "Pink300"
+     }
+    },
+    "700": {
+     "raw_token": "Pink700",
+     "raw_hex": "#FFC2134E",
+     "theme_aware": {
+      "light_hex": "#FFC2134E",
+      "light_raw_token": "Pink700",
+      "dark_hex": "#FFFFD8E5",
+      "dark_raw_token": "Pink200"
+     }
+    },
+    "800": {
+     "raw_token": "Pink800",
+     "raw_hex": "#FF770229",
+     "theme_aware": {
+      "light_hex": "#FF770229",
+      "light_raw_token": "Pink800",
+      "dark_hex": "#FFFFEDF3",
+      "dark_raw_token": "Pink100"
+     }
+    },
+    "900": {
+     "raw_token": "Pink900",
+     "raw_hex": "#FF4E041D",
+     "theme_aware": {
+      "light_hex": "#FF4E041D",
+      "light_raw_token": "Pink900",
+      "dark_hex": "#FFFFF7FA",
+      "dark_raw_token": "Pink050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "lime": {
+   "steps": {
+    "050": {
+     "raw_token": "Lime050",
+     "raw_hex": "#FFF7FEEA",
+     "theme_aware": {
+      "light_hex": "#FFF7FEEA",
+      "light_raw_token": "Lime050",
+      "dark_hex": "#FF2A331B",
+      "dark_raw_token": "Lime900"
+     }
+    },
+    "100": {
+     "raw_token": "Lime100",
+     "raw_hex": "#FFEFFADC",
+     "theme_aware": {
+      "light_hex": "#FFEFFADC",
+      "light_raw_token": "Lime100",
+      "dark_hex": "#FF3D5224",
+      "dark_raw_token": "Lime800"
+     }
+    },
+    "200": {
+     "raw_token": "Lime200",
+     "raw_hex": "#FFDFF5BA",
+     "theme_aware": {
+      "light_hex": "#FFDFF5BA",
+      "light_raw_token": "Lime200",
+      "dark_hex": "#FF5E7A2C",
+      "dark_raw_token": "Lime700"
+     }
+    },
+    "300": {
+     "raw_token": "Lime300",
+     "raw_hex": "#FFCCEB96",
+     "theme_aware": {
+      "light_hex": "#FFCCEB96",
+      "light_raw_token": "Lime300",
+      "dark_hex": "#FF759937",
+      "dark_raw_token": "Lime600"
+     }
+    },
+    "400": {
+     "raw_token": "Lime400",
+     "raw_hex": "#FFB6E06C",
+     "theme_aware": {
+      "light_hex": "#FFB6E06C",
+      "light_raw_token": "Lime400",
+      "dark_hex": "#FF97C24E",
+      "dark_raw_token": "Lime500"
+     }
+    },
+    "500": {
+     "raw_token": "Lime500",
+     "raw_hex": "#FF97C24E",
+     "theme_aware": {
+      "light_hex": "#FF97C24E",
+      "light_raw_token": "Lime500",
+      "dark_hex": "#FFB6E06C",
+      "dark_raw_token": "Lime400"
+     }
+    },
+    "600": {
+     "raw_token": "Lime600",
+     "raw_hex": "#FF759937",
+     "theme_aware": {
+      "light_hex": "#FF759937",
+      "light_raw_token": "Lime600",
+      "dark_hex": "#FFCCEB96",
+      "dark_raw_token": "Lime300"
+     }
+    },
+    "700": {
+     "raw_token": "Lime700",
+     "raw_hex": "#FF5E7A2C",
+     "theme_aware": {
+      "light_hex": "#FF5E7A2C",
+      "light_raw_token": "Lime700",
+      "dark_hex": "#FFDFF5BA",
+      "dark_raw_token": "Lime200"
+     }
+    },
+    "800": {
+     "raw_token": "Lime800",
+     "raw_hex": "#FF3D5224",
+     "theme_aware": {
+      "light_hex": "#FF3D5224",
+      "light_raw_token": "Lime800",
+      "dark_hex": "#FFEFFADC",
+      "dark_raw_token": "Lime100"
+     }
+    },
+    "900": {
+     "raw_token": "Lime900",
+     "raw_hex": "#FF2A331B",
+     "theme_aware": {
+      "light_hex": "#FF2A331B",
+      "light_raw_token": "Lime900",
+      "dark_hex": "#FFF7FEEA",
+      "dark_raw_token": "Lime050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "corn": {
+   "steps": {
+    "050": {
+     "raw_token": "Corn050",
+     "raw_hex": "#FFFFFCEB",
+     "theme_aware": {
+      "light_hex": "#FFFFFCEB",
+      "light_raw_token": "Corn050",
+      "dark_hex": "#FFFFFCEB",
+      "dark_raw_token": "Corn050"
+     }
+    },
+    "100": {
+     "raw_token": "Corn100",
+     "raw_hex": "#FFFFF6C2",
+     "theme_aware": {
+      "light_hex": "#FFFFF6C2",
+      "light_raw_token": "Corn100",
+      "dark_hex": "#FFFFF6C2",
+      "dark_raw_token": "Corn100"
+     }
+    },
+    "200": {
+     "raw_token": "Corn200",
+     "raw_hex": "#FFFFF3AB",
+     "theme_aware": {
+      "light_hex": "#FFFFF3AB",
+      "light_raw_token": "Corn200",
+      "dark_hex": "#FFFFF3AB",
+      "dark_raw_token": "Corn200"
+     }
+    },
+    "300": {
+     "raw_token": "Corn300",
+     "raw_hex": "#FFFFF099",
+     "theme_aware": {
+      "light_hex": "#FFFFF099",
+      "light_raw_token": "Corn300",
+      "dark_hex": "#FFFFF099",
+      "dark_raw_token": "Corn300"
+     }
+    },
+    "400": {
+     "raw_token": "Corn400",
+     "raw_hex": "#FFFFEC89",
+     "theme_aware": {
+      "light_hex": "#FFFFEC89",
+      "light_raw_token": "Corn400",
+      "dark_hex": "#FFFFEC89",
+      "dark_raw_token": "Corn400"
+     }
+    },
+    "500": {
+     "raw_token": "Corn500",
+     "raw_hex": "#FFFFEA7A",
+     "theme_aware": {
+      "light_hex": "#FFFFEA7A",
+      "light_raw_token": "Corn500",
+      "dark_hex": "#FFFFEA7A",
+      "dark_raw_token": "Corn500"
+     }
+    },
+    "600": {
+     "raw_token": "Corn600",
+     "raw_hex": "#FFFFE767",
+     "theme_aware": {
+      "light_hex": "#FFFFE767",
+      "light_raw_token": "Corn600",
+      "dark_hex": "#FFFFE767",
+      "dark_raw_token": "Corn600"
+     }
+    },
+    "700": {
+     "raw_token": "Corn700",
+     "raw_hex": "#FFF8CB46",
+     "theme_aware": {
+      "light_hex": "#FFF8CB46",
+      "light_raw_token": "Corn700",
+      "dark_hex": "#FFF8CB46",
+      "dark_raw_token": "Corn700"
+     }
+    },
+    "800": {
+     "raw_token": "Corn800",
+     "raw_hex": "#FFDDBC09",
+     "theme_aware": {
+      "light_hex": "#FFDDBC09",
+      "light_raw_token": "Corn800",
+      "dark_hex": "#FFDDBC09",
+      "dark_raw_token": "Corn800"
+     }
+    },
+    "900": {
+     "raw_token": "Corn900",
+     "raw_hex": "#FF8D7800",
+     "theme_aware": {
+      "light_hex": "#FF8D7800",
+      "light_raw_token": "Corn900",
+      "dark_hex": "#FF8D7800",
+      "dark_raw_token": "Corn900"
+     }
+    }
+   },
+   "dark_mode_behaviour": "identical_in_dark"
+  },
+  "avacado": {
+   "steps": {
+    "050": {
+     "raw_token": "Avacado050",
+     "raw_hex": "#FFECFFEC",
+     "theme_aware": {
+      "light_hex": "#FFECFFEC",
+      "light_raw_token": "Avacado050",
+      "dark_hex": "#FFECFFEC",
+      "dark_raw_token": "Avacado050"
+     }
+    },
+    "100": {
+     "raw_token": "Avacado100",
+     "raw_hex": "#FFC5F8B9",
+     "theme_aware": {
+      "light_hex": "#FFC5F8B9",
+      "light_raw_token": "Avacado100",
+      "dark_hex": "#FFC5F8B9",
+      "dark_raw_token": "Avacado100"
+     }
+    },
+    "200": {
+     "raw_token": "Avacado200",
+     "raw_hex": "#FFA0E388",
+     "theme_aware": {
+      "light_hex": "#FFA0E388",
+      "light_raw_token": "Avacado200",
+      "dark_hex": "#FFA0E388",
+      "dark_raw_token": "Avacado200"
+     }
+    },
+    "300": {
+     "raw_token": "Avacado300",
+     "raw_hex": "#FF78D470",
+     "theme_aware": {
+      "light_hex": "#FF78D470",
+      "light_raw_token": "Avacado300",
+      "dark_hex": "#FF78D470",
+      "dark_raw_token": "Avacado300"
+     }
+    },
+    "400": {
+     "raw_token": "Avacado400",
+     "raw_hex": "#FF3AC050",
+     "theme_aware": {
+      "light_hex": "#FF3AC050",
+      "light_raw_token": "Avacado400",
+      "dark_hex": "#FF3AC050",
+      "dark_raw_token": "Avacado400"
+     }
+    },
+    "500": {
+     "raw_token": "Avacado500",
+     "raw_hex": "#FF20B038",
+     "theme_aware": {
+      "light_hex": "#FF20B038",
+      "light_raw_token": "Avacado500",
+      "dark_hex": "#FF20B038",
+      "dark_raw_token": "Avacado500"
+     }
+    },
+    "600": {
+     "raw_token": "Avacado600",
+     "raw_hex": "#FF129E29",
+     "theme_aware": {
+      "light_hex": "#FF129E29",
+      "light_raw_token": "Avacado600",
+      "dark_hex": "#FF129E29",
+      "dark_raw_token": "Avacado600"
+     }
+    },
+    "700": {
+     "raw_token": "Avacado700",
+     "raw_hex": "#FF0C831F",
+     "theme_aware": {
+      "light_hex": "#FF0C831F",
+      "light_raw_token": "Avacado700",
+      "dark_hex": "#FF0C831F",
+      "dark_raw_token": "Avacado700"
+     }
+    },
+    "800": {
+     "raw_token": "Avacado800",
+     "raw_hex": "#FF116D1F",
+     "theme_aware": {
+      "light_hex": "#FF116D1F",
+      "light_raw_token": "Avacado800",
+      "dark_hex": "#FF116D1F",
+      "dark_raw_token": "Avacado800"
+     }
+    },
+    "900": {
+     "raw_token": "Avacado900",
+     "raw_hex": "#FF064711",
+     "theme_aware": {
+      "light_hex": "#FF064711",
+      "light_raw_token": "Avacado900",
+      "dark_hex": "#FF064711",
+      "dark_raw_token": "Avacado900"
+     }
+    }
+   },
+   "dark_mode_behaviour": "identical_in_dark"
+  },
+  "gold": {
+   "steps": {
+    "050": {
+     "raw_token": "Gold050",
+     "raw_hex": "#FFFFFEFC",
+     "theme_aware": {
+      "light_hex": "#FFFFFEFC",
+      "light_raw_token": "Gold050",
+      "dark_hex": "#FFFFFEFC",
+      "dark_raw_token": "Gold050"
+     }
+    },
+    "100": {
+     "raw_token": "Gold100",
+     "raw_hex": "#FFFEF3E0",
+     "theme_aware": {
+      "light_hex": "#FFFEF3E0",
+      "light_raw_token": "Gold100",
+      "dark_hex": "#FFFEF3E0",
+      "dark_raw_token": "Gold100"
+     }
+    },
+    "200": {
+     "raw_token": "Gold200",
+     "raw_hex": "#FFFFEAC4",
+     "theme_aware": {
+      "light_hex": "#FFFFEAC4",
+      "light_raw_token": "Gold200",
+      "dark_hex": "#FFFFEAC4",
+      "dark_raw_token": "Gold200"
+     }
+    },
+    "300": {
+     "raw_token": "Gold300",
+     "raw_hex": "#FFE9C789",
+     "theme_aware": {
+      "light_hex": "#FFE9C789",
+      "light_raw_token": "Gold300",
+      "dark_hex": "#FFE9C789",
+      "dark_raw_token": "Gold300"
+     }
+    },
+    "400": {
+     "raw_token": "Gold400",
+     "raw_hex": "#FFE5C384",
+     "theme_aware": {
+      "light_hex": "#FFE5C384",
+      "light_raw_token": "Gold400",
+      "dark_hex": "#FFE5C384",
+      "dark_raw_token": "Gold400"
+     }
+    },
+    "500": {
+     "raw_token": "Gold500",
+     "raw_hex": "#FFE6B966",
+     "theme_aware": {
+      "light_hex": "#FFE6B966",
+      "light_raw_token": "Gold500",
+      "dark_hex": "#FFE6B966",
+      "dark_raw_token": "Gold500"
+     }
+    },
+    "600": {
+     "raw_token": "Gold600",
+     "raw_hex": "#FFB58E48",
+     "theme_aware": {
+      "light_hex": "#FFB58E48",
+      "light_raw_token": "Gold600",
+      "dark_hex": "#FFB58E48",
+      "dark_raw_token": "Gold600"
+     }
+    },
+    "700": {
+     "raw_token": "Gold700",
+     "raw_hex": "#FF996F25",
+     "theme_aware": {
+      "light_hex": "#FF996F25",
+      "light_raw_token": "Gold700",
+      "dark_hex": "#FF996F25",
+      "dark_raw_token": "Gold700"
+     }
+    },
+    "800": {
+     "raw_token": "Gold800",
+     "raw_hex": "#FF976D23",
+     "theme_aware": {
+      "light_hex": "#FF976D23",
+      "light_raw_token": "Gold800",
+      "dark_hex": "#FF976D23",
+      "dark_raw_token": "Gold800"
+     }
+    },
+    "900": {
+     "raw_token": "Gold900",
+     "raw_hex": "#FF8C6115",
+     "theme_aware": {
+      "light_hex": "#FF8C6115",
+      "light_raw_token": "Gold900",
+      "dark_hex": "#FF8C6115",
+      "dark_raw_token": "Gold900"
+     }
+    }
+   },
+   "dark_mode_behaviour": "identical_in_dark"
+  },
+  "onion": {
+   "steps": {
+    "050": {
+     "raw_token": "Onion050",
+     "raw_hex": "#FFFCF7FC",
+     "theme_aware": {
+      "light_hex": "#FFFCF7FC",
+      "light_raw_token": "Onion050",
+      "dark_hex": "#FF400B36",
+      "dark_raw_token": "Onion900"
+     }
+    },
+    "100": {
+     "raw_token": "Onion100",
+     "raw_hex": "#FFF8ECF7",
+     "theme_aware": {
+      "light_hex": "#FFF8ECF7",
+      "light_raw_token": "Onion100",
+      "dark_hex": "#FF670F56",
+      "dark_raw_token": "Onion800"
+     }
+    },
+    "200": {
+     "raw_token": "Onion200",
+     "raw_hex": "#FFE7B1E1",
+     "theme_aware": {
+      "light_hex": "#FFE7B1E1",
+      "light_raw_token": "Onion200",
+      "dark_hex": "#FF7D1269",
+      "dark_raw_token": "Onion700"
+     }
+    },
+    "300": {
+     "raw_token": "Onion300",
+     "raw_hex": "#FFD57BCC",
+     "theme_aware": {
+      "light_hex": "#FFD57BCC",
+      "light_raw_token": "Onion300",
+      "dark_hex": "#FF9E1A8C",
+      "dark_raw_token": "Onion600"
+     }
+    },
+    "400": {
+     "raw_token": "Onion400",
+     "raw_hex": "#FFC954BD",
+     "theme_aware": {
+      "light_hex": "#FFC954BD",
+      "light_raw_token": "Onion400",
+      "dark_hex": "#FFB82EA5",
+      "dark_raw_token": "Onion500"
+     }
+    },
+    "500": {
+     "raw_token": "Onion500",
+     "raw_hex": "#FFB82EA5",
+     "theme_aware": {
+      "light_hex": "#FFB82EA5",
+      "light_raw_token": "Onion500",
+      "dark_hex": "#FFC954BD",
+      "dark_raw_token": "Onion400"
+     }
+    },
+    "600": {
+     "raw_token": "Onion600",
+     "raw_hex": "#FF9E1A8C",
+     "theme_aware": {
+      "light_hex": "#FF9E1A8C",
+      "light_raw_token": "Onion600",
+      "dark_hex": "#FFD57BCC",
+      "dark_raw_token": "Onion300"
+     }
+    },
+    "700": {
+     "raw_token": "Onion700",
+     "raw_hex": "#FF7D1269",
+     "theme_aware": {
+      "light_hex": "#FF7D1269",
+      "light_raw_token": "Onion700",
+      "dark_hex": "#FFE7B1E1",
+      "dark_raw_token": "Onion200"
+     }
+    },
+    "800": {
+     "raw_token": "Onion800",
+     "raw_hex": "#FF670F56",
+     "theme_aware": {
+      "light_hex": "#FF670F56",
+      "light_raw_token": "Onion800",
+      "dark_hex": "#FFF8ECF7",
+      "dark_raw_token": "Onion100"
+     }
+    },
+    "900": {
+     "raw_token": "Onion900",
+     "raw_hex": "#FF400B36",
+     "theme_aware": {
+      "light_hex": "#FF400B36",
+      "light_raw_token": "Onion900",
+      "dark_hex": "#FFFCF7FC",
+      "dark_raw_token": "Onion050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "charcoal": {
+   "steps": {
+    "050": {
+     "raw_token": "Charcoal050",
+     "raw_hex": "#FFF0F0F0",
+     "theme_aware": {
+      "light_hex": "#FFF0F0F0",
+      "light_raw_token": "Charcoal050",
+      "dark_hex": "#FF2E2E2E",
+      "dark_raw_token": "Charcoal900"
+     }
+    },
+    "100": {
+     "raw_token": "Charcoal100",
+     "raw_hex": "#FFE8E8E8",
+     "theme_aware": {
+      "light_hex": "#FFE8E8E8",
+      "light_raw_token": "Charcoal100",
+      "dark_hex": "#FF4B4B4B",
+      "dark_raw_token": "Charcoal800"
+     }
+    },
+    "200": {
+     "raw_token": "Charcoal200",
+     "raw_hex": "#FFDDDDDD",
+     "theme_aware": {
+      "light_hex": "#FFDDDDDD",
+      "light_raw_token": "Charcoal200",
+      "dark_hex": "#FF5E5E5E",
+      "dark_raw_token": "Charcoal700"
+     }
+    },
+    "300": {
+     "raw_token": "Charcoal300",
+     "raw_hex": "#FFBBBBBB",
+     "theme_aware": {
+      "light_hex": "#FFBBBBBB",
+      "light_raw_token": "Charcoal300",
+      "dark_hex": "#FF727272",
+      "dark_raw_token": "Charcoal600"
+     }
+    },
+    "400": {
+     "raw_token": "Charcoal400",
+     "raw_hex": "#FFA6A6A6",
+     "theme_aware": {
+      "light_hex": "#FFA6A6A6",
+      "light_raw_token": "Charcoal400",
+      "dark_hex": "#FF868686",
+      "dark_raw_token": "Charcoal500"
+     }
+    },
+    "500": {
+     "raw_token": "Charcoal500",
+     "raw_hex": "#FF868686",
+     "theme_aware": {
+      "light_hex": "#FF868686",
+      "light_raw_token": "Charcoal500",
+      "dark_hex": "#FFA6A6A6",
+      "dark_raw_token": "Charcoal400"
+     }
+    },
+    "600": {
+     "raw_token": "Charcoal600",
+     "raw_hex": "#FF727272",
+     "theme_aware": {
+      "light_hex": "#FF727272",
+      "light_raw_token": "Charcoal600",
+      "dark_hex": "#FFBBBBBB",
+      "dark_raw_token": "Charcoal300"
+     }
+    },
+    "700": {
+     "raw_token": "Charcoal700",
+     "raw_hex": "#FF5E5E5E",
+     "theme_aware": {
+      "light_hex": "#FF5E5E5E",
+      "light_raw_token": "Charcoal700",
+      "dark_hex": "#FFDDDDDD",
+      "dark_raw_token": "Charcoal200"
+     }
+    },
+    "800": {
+     "raw_token": "Charcoal800",
+     "raw_hex": "#FF4B4B4B",
+     "theme_aware": {
+      "light_hex": "#FF4B4B4B",
+      "light_raw_token": "Charcoal800",
+      "dark_hex": "#FFE8E8E8",
+      "dark_raw_token": "Charcoal100"
+     }
+    },
+    "900": {
+     "raw_token": "Charcoal900",
+     "raw_hex": "#FF2E2E2E",
+     "theme_aware": {
+      "light_hex": "#FF2E2E2E",
+      "light_raw_token": "Charcoal900",
+      "dark_hex": "#FFF0F0F0",
+      "dark_raw_token": "Charcoal050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "honey": {
+   "steps": {
+    "050": {
+     "raw_token": "Honey050",
+     "raw_hex": "#FFFDF2DC",
+     "theme_aware": {
+      "light_hex": "#FFFDF2DC",
+      "light_raw_token": "Honey050",
+      "dark_hex": "#FF392300",
+      "dark_raw_token": "Honey900"
+     }
+    },
+    "100": {
+     "raw_token": "Honey100",
+     "raw_hex": "#FFFBE5B6",
+     "theme_aware": {
+      "light_hex": "#FFFBE5B6",
+      "light_raw_token": "Honey100",
+      "dark_hex": "#FF6B4100",
+      "dark_raw_token": "Honey800"
+     }
+    },
+    "200": {
+     "raw_token": "Honey200",
+     "raw_hex": "#FFFFD688",
+     "theme_aware": {
+      "light_hex": "#FFFFD688",
+      "light_raw_token": "Honey200",
+      "dark_hex": "#FF845201",
+      "dark_raw_token": "Honey700"
+     }
+    },
+    "300": {
+     "raw_token": "Honey300",
+     "raw_hex": "#FFF6BC2F",
+     "theme_aware": {
+      "light_hex": "#FFF6BC2F",
+      "light_raw_token": "Honey300",
+      "dark_hex": "#FF9F6402",
+      "dark_raw_token": "Honey600"
+     }
+    },
+    "400": {
+     "raw_token": "Honey400",
+     "raw_hex": "#FFD79900",
+     "theme_aware": {
+      "light_hex": "#FFD79900",
+      "light_raw_token": "Honey400",
+      "dark_hex": "#FFB97502",
+      "dark_raw_token": "Honey500"
+     }
+    },
+    "500": {
+     "raw_token": "Honey500",
+     "raw_hex": "#FFB97502",
+     "theme_aware": {
+      "light_hex": "#FFB97502",
+      "light_raw_token": "Honey500",
+      "dark_hex": "#FFD79900",
+      "dark_raw_token": "Honey400"
+     }
+    },
+    "600": {
+     "raw_token": "Honey600",
+     "raw_hex": "#FF9F6402",
+     "theme_aware": {
+      "light_hex": "#FF9F6402",
+      "light_raw_token": "Honey600",
+      "dark_hex": "#FFF6BC2F",
+      "dark_raw_token": "Honey300"
+     }
+    },
+    "700": {
+     "raw_token": "Honey700",
+     "raw_hex": "#FF845201",
+     "theme_aware": {
+      "light_hex": "#FF845201",
+      "light_raw_token": "Honey700",
+      "dark_hex": "#FFFFD688",
+      "dark_raw_token": "Honey200"
+     }
+    },
+    "800": {
+     "raw_token": "Honey800",
+     "raw_hex": "#FF6B4100",
+     "theme_aware": {
+      "light_hex": "#FF6B4100",
+      "light_raw_token": "Honey800",
+      "dark_hex": "#FFFBE5B6",
+      "dark_raw_token": "Honey100"
+     }
+    },
+    "900": {
+     "raw_token": "Honey900",
+     "raw_hex": "#FF392300",
+     "theme_aware": {
+      "light_hex": "#FF392300",
+      "light_raw_token": "Honey900",
+      "dark_hex": "#FFFDF2DC",
+      "dark_raw_token": "Honey050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "tangerine": {
+   "steps": {
+    "050": {
+     "raw_token": "Tangerine050",
+     "raw_hex": "#FFFFF0E9",
+     "theme_aware": {
+      "light_hex": "#FFFFF0E9",
+      "light_raw_token": "Tangerine050",
+      "dark_hex": "#FF461A00",
+      "dark_raw_token": "Tangerine900"
+     }
+    },
+    "100": {
+     "raw_token": "Tangerine100",
+     "raw_hex": "#FFFEE2D4",
+     "theme_aware": {
+      "light_hex": "#FFFEE2D4",
+      "light_raw_token": "Tangerine100",
+      "dark_hex": "#FF823006",
+      "dark_raw_token": "Tangerine800"
+     }
+    },
+    "200": {
+     "raw_token": "Tangerine200",
+     "raw_hex": "#FFFFD3BC",
+     "theme_aware": {
+      "light_hex": "#FFFFD3BC",
+      "light_raw_token": "Tangerine200",
+      "dark_hex": "#FFA33B04",
+      "dark_raw_token": "Tangerine700"
+     }
+    },
+    "300": {
+     "raw_token": "Tangerine300",
+     "raw_hex": "#FFFFB48C",
+     "theme_aware": {
+      "light_hex": "#FFFFB48C",
+      "light_raw_token": "Tangerine300",
+      "dark_hex": "#FFC54600",
+      "dark_raw_token": "Tangerine600"
+     }
+    },
+    "400": {
+     "raw_token": "Tangerine400",
+     "raw_hex": "#FFFC823A",
+     "theme_aware": {
+      "light_hex": "#FFFC823A",
+      "light_raw_token": "Tangerine400",
+      "dark_hex": "#FFE65300",
+      "dark_raw_token": "Tangerine500"
+     }
+    },
+    "500": {
+     "raw_token": "Tangerine500",
+     "raw_hex": "#FFE65300",
+     "theme_aware": {
+      "light_hex": "#FFE65300",
+      "light_raw_token": "Tangerine500",
+      "dark_hex": "#FFFC823A",
+      "dark_raw_token": "Tangerine400"
+     }
+    },
+    "600": {
+     "raw_token": "Tangerine600",
+     "raw_hex": "#FFC54600",
+     "theme_aware": {
+      "light_hex": "#FFC54600",
+      "light_raw_token": "Tangerine600",
+      "dark_hex": "#FFFFB48C",
+      "dark_raw_token": "Tangerine300"
+     }
+    },
+    "700": {
+     "raw_token": "Tangerine700",
+     "raw_hex": "#FFA33B04",
+     "theme_aware": {
+      "light_hex": "#FFA33B04",
+      "light_raw_token": "Tangerine700",
+      "dark_hex": "#FFFFD3BC",
+      "dark_raw_token": "Tangerine200"
+     }
+    },
+    "800": {
+     "raw_token": "Tangerine800",
+     "raw_hex": "#FF823006",
+     "theme_aware": {
+      "light_hex": "#FF823006",
+      "light_raw_token": "Tangerine800",
+      "dark_hex": "#FFFEE2D4",
+      "dark_raw_token": "Tangerine100"
+     }
+    },
+    "900": {
+     "raw_token": "Tangerine900",
+     "raw_hex": "#FF461A00",
+     "theme_aware": {
+      "light_hex": "#FF461A00",
+      "light_raw_token": "Tangerine900",
+      "dark_hex": "#FFFFF0E9",
+      "dark_raw_token": "Tangerine050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "slate": {
+   "steps": {
+    "050": {
+     "raw_token": "Slate050",
+     "raw_hex": "#FFFAFAFA",
+     "theme_aware": {
+      "light_hex": "#FFFAFAFA",
+      "light_raw_token": "Slate050",
+      "dark_hex": "#FF17171C",
+      "dark_raw_token": "Slate900"
+     }
+    },
+    "100": {
+     "raw_token": "Slate100",
+     "raw_hex": "#FFF4F4F5",
+     "theme_aware": {
+      "light_hex": "#FFF4F4F5",
+      "light_raw_token": "Slate100",
+      "dark_hex": "#FF202027",
+      "dark_raw_token": "Slate800"
+     }
+    },
+    "200": {
+     "raw_token": "Slate200",
+     "raw_hex": "#FFEAEAEB",
+     "theme_aware": {
+      "light_hex": "#FFEAEAEB",
+      "light_raw_token": "Slate200",
+      "dark_hex": "#FF2F2F37",
+      "dark_raw_token": "Slate700"
+     }
+    },
+    "300": {
+     "raw_token": "Slate300",
+     "raw_hex": "#FFCACACE",
+     "theme_aware": {
+      "light_hex": "#FFCACACE",
+      "light_raw_token": "Slate300",
+      "dark_hex": "#FF43434C",
+      "dark_raw_token": "Slate600"
+     }
+    },
+    "400": {
+     "raw_token": "Slate400",
+     "raw_hex": "#FF95959D",
+     "theme_aware": {
+      "light_hex": "#FF95959D",
+      "light_raw_token": "Slate400",
+      "dark_hex": "#FF62626A",
+      "dark_raw_token": "Slate500"
+     }
+    },
+    "500": {
+     "raw_token": "Slate500",
+     "raw_hex": "#FF62626A",
+     "theme_aware": {
+      "light_hex": "#FF62626A",
+      "light_raw_token": "Slate500",
+      "dark_hex": "#FF95959D",
+      "dark_raw_token": "Slate400"
+     }
+    },
+    "600": {
+     "raw_token": "Slate600",
+     "raw_hex": "#FF43434C",
+     "theme_aware": {
+      "light_hex": "#FF43434C",
+      "light_raw_token": "Slate600",
+      "dark_hex": "#FFCACACE",
+      "dark_raw_token": "Slate300"
+     }
+    },
+    "700": {
+     "raw_token": "Slate700",
+     "raw_hex": "#FF2F2F37",
+     "theme_aware": {
+      "light_hex": "#FF2F2F37",
+      "light_raw_token": "Slate700",
+      "dark_hex": "#FFEAEAEB",
+      "dark_raw_token": "Slate200"
+     }
+    },
+    "800": {
+     "raw_token": "Slate800",
+     "raw_hex": "#FF202027",
+     "theme_aware": {
+      "light_hex": "#FF202027",
+      "light_raw_token": "Slate800",
+      "dark_hex": "#FFF4F4F5",
+      "dark_raw_token": "Slate100"
+     }
+    },
+    "900": {
+     "raw_token": "Slate900",
+     "raw_hex": "#FF17171C",
+     "theme_aware": {
+      "light_hex": "#FF17171C",
+      "light_raw_token": "Slate900",
+      "dark_hex": "#FFFAFAFA",
+      "dark_raw_token": "Slate050"
+     }
+    }
+   },
+   "dark_mode_behaviour": "step_inverted_in_dark"
+  },
+  "lemon": {
+   "steps": {
+    "050": {
+     "raw_token": "Lemon050",
+     "raw_hex": "#FFFEFDF2",
+     "theme_aware": {
+      "light_hex": "#FFFEFDF2",
+      "light_raw_token": "Lemon050",
+      "dark_hex": "#FFFEFDF2",
+      "dark_raw_token": "Lemon050"
+     }
+    },
+    "100": {
+     "raw_token": "Lemon100",
+     "raw_hex": "#FFFCFAD4",
+     "theme_aware": {
+      "light_hex": "#FFFCFAD4",
+      "light_raw_token": "Lemon100",
+      "dark_hex": "#FFFCFAD4",
+      "dark_raw_token": "Lemon100"
+     }
+    },
+    "200": {
+     "raw_token": "Lemon200",
+     "raw_hex": "#FFF8F4C0",
+     "theme_aware": {
+      "light_hex": "#FFF8F4C0",
+      "light_raw_token": "Lemon200",
+      "dark_hex": "#FFF8F4C0",
+      "dark_raw_token": "Lemon200"
+     }
+    },
+    "300": {
+     "raw_token": "Lemon300",
+     "raw_hex": "#FFF9F29C",
+     "theme_aware": {
+      "light_hex": "#FFF9F29C",
+      "light_raw_token": "Lemon300",
+      "dark_hex": "#FFF9F29C",
+      "dark_raw_token": "Lemon300"
+     }
+    },
+    "400": {
+     "raw_token": "Lemon400",
+     "raw_hex": "#FFF7EE7B",
+     "theme_aware": {
+      "light_hex": "#FFF7EE7B",
+      "light_raw_token": "Lemon400",
+      "dark_hex": "#FFF7EE7B",
+      "dark_raw_token": "Lemon400"
+     }
+    },
+    "500": {
+     "raw_token": "Lemon500",
+     "raw_hex": "#FFF5EA5A",
+     "theme_aware": {
+      "light_hex": "#FFF5EA5A",
+      "light_raw_token": "Lemon500",
+      "dark_hex": "#FFF5EA5A",
+      "dark_raw_token": "Lemon500"
+     }
+    },
+    "600": {
+     "raw_token": "Lemon600",
+     "raw_hex": "#FFDBCE3B",
+     "theme_aware": {
+      "light_hex": "#FFDBCE3B",
+      "light_raw_token": "Lemon600",
+      "dark_hex": "#FFDBCE3B",
+      "dark_raw_token": "Lemon600"
+     }
+    },
+    "700": {
+     "raw_token": "Lemon700",
+     "raw_hex": "#FFC3B513",
+     "theme_aware": {
+      "light_hex": "#FFC3B513",
+      "light_raw_token": "Lemon700",
+      "dark_hex": "#FFC3B513",
+      "dark_raw_token": "Lemon700"
+     }
+    },
+    "800": {
+     "raw_token": "Lemon800",
+     "raw_hex": "#FF4E490E",
+     "theme_aware": {
+      "light_hex": "#FF4E490E",
+      "light_raw_token": "Lemon800",
+      "dark_hex": "#FF4E490E",
+      "dark_raw_token": "Lemon800"
+     }
+    },
+    "900": {
+     "raw_token": "Lemon900",
+     "raw_hex": "#FF2F2D1E",
+     "theme_aware": {
+      "light_hex": "#FF2F2D1E",
+      "light_raw_token": "Lemon900",
+      "dark_hex": "#FF2F2D1E",
+      "dark_raw_token": "Lemon900"
+     }
+    }
+   },
+   "dark_mode_behaviour": "identical_in_dark"
+  }
+ },
+ "family_count": 22,
+ "neutrals_and_absolutes": {
+  "PureBlack": "#FF000000",
+  "Black": "#FF1C1C1C",
+  "White": "#FFFFFFFF",
+  "Transparent": "#00000000",
+  "Rating1": "#FFCF4A57",
+  "Rating2": "#FFD6A600",
+  "Rating3": "#FF97C24E",
+  "Rating4": "#FF5E7A2C",
+  "Rating5": "#FF2A331B",
+  "RatingUnchecked": "#FF9197A6"
+ },
+ "dark_mode_strategy": {
+  "evidence": "SOURCE",
+  "rule_1": "Most families invert their step index in dark mode: Xxx050(light) -> Xxx900(dark), Xxx100 -> Xxx800, \u2026 Xxx900 -> Xxx050. The 400/500/600 band shifts by one step rather than mirroring exactly (e.g. Red400 -> Red500, Red500 -> Red500, Red600 -> Red300).",
+  "rule_2": "Grey is NOT mirrored onto itself. In dark mode the Grey family resolves to the Slate family (Grey050->Slate900 \u2026 Grey900->Slate050). Slate is therefore the dark-mode neutral ramp.",
+  "rule_3": "Corn, Avacado, Gold and Lemon are theme-invariant \u2014 the same hex in light and dark.",
+  "rule_4": "Semantic surfaces do not merely invert: light backgroundPrimary=White / surface.primary=White, dark backgroundPrimary=Slate900 / surface.primary=Slate800 / surface.secondary=Slate700 \u2014 dark mode uses *lighter* surfaces to express elevation instead of shadow.",
+  "rule_5": "Shadows are suppressed entirely in dark mode by Modifier.sushiShadow (see foundations/elevation.md)."
+ },
+ "brand_and_theme_variants": {
+  "evidence": "SOURCE",
+  "default": "Red (sushiDefaultLightColorScheme() = sushiRedLightColorScheme())",
+  "variants": [
+   "Avacado",
+   "Blue",
+   "Brown",
+   "Charcoal",
+   "Cider",
+   "Gold",
+   "Green",
+   "Grey",
+   "Honey",
+   "Indigo",
+   "Lime",
+   "Onion",
+   "Orange",
+   "Pink",
+   "Purple",
+   "Red",
+   "Slate",
+   "Tangerine",
+   "Teal",
+   "Yellow"
+  ],
+  "variant_count": 20,
+  "mechanism": "Each sushi<Colour>{Light,Dark}ColorScheme() calls sushiLightColorScheme()/sushiDarkColorScheme() with a ThemeColorScheme populated from that family's steps. Everything that reads `themeColorScheme.v###` re-skins automatically.",
+  "red_specifics": {
+   "light": {
+    "v500": "Red500 (#EF4F5F)",
+    "accentColor": "Red500 theme-aware ColorSpec"
+   },
+   "dark": {
+    "v500": "Red600 raw (#CF4A57)",
+    "accentColor": "Red600 raw (#CF4A57)"
+   },
+   "note": "In dark mode the Red scheme deliberately substitutes Red600 for v500 to reduce glare."
+  }
+ },
+ "rating": {
+  "source": {
+   "file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/Color.kt",
+   "symbol": "top-level ColorSpec vals"
+  },
+  "note": "SushiColorScheme.RatingColorScheme is NOT overridden by sushiLightColorScheme()/sushiDarkColorScheme(); it always uses these theme-aware defaults.",
+  "scale": {
+   "one": {
+    "light_raw_token": "Red600",
+    "light_hex": "#FFCF4A57",
+    "dark_raw_token": "Red300",
+    "dark_hex": "#FFFFB1C0"
+   },
+   "two": {
+    "light_raw_token": "Yellow500",
+    "light_hex": "#FFD6A600",
+    "dark_raw_token": "Yellow200",
+    "dark_hex": "#FFF9E190"
+   },
+   "three": {
+    "light_raw_token": "Lime500",
+    "light_hex": "#FF97C24E",
+    "dark_raw_token": "Lime400",
+    "dark_hex": "#FFB6E06C"
+   },
+   "four": {
+    "light_raw_token": "Lime700",
+    "light_hex": "#FF5E7A2C",
+    "dark_raw_token": "Lime200",
+    "dark_hex": "#FFDFF5BA"
+   },
+   "five": {
+    "light_raw_token": "Lime900",
+    "light_hex": "#FF2A331B",
+    "dark_raw_token": "Lime050",
+    "dark_hex": "#FFF7FEEA"
+   },
+   "unchecked": {
+    "light_raw_token": "Grey500",
+    "light_hex": "#FF9197A6",
+    "dark_raw_token": "Slate400",
+    "dark_hex": "#FF95959D",
+    "source": {
+     "file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/Color.kt",
+     "symbol": "RatingUnchecked"
+    }
+   }
+  }
+ },
+ "semantic": {
+  "TextColorScheme": {
+   "light": {
+    "default": {
+     "token": "Black",
+     "hex": "#FF1C1C1C"
+    },
+    "primary": {
+     "token": "Grey900",
+     "hex": "#FF293142"
+    },
+    "secondary": {
+     "token": "Grey700",
+     "hex": "#FF596378"
+    },
+    "tertiary": {
+     "token": "Grey600",
+     "hex": "#FF767C8F"
+    },
+    "quaternary": {
+     "token": "Grey500",
+     "hex": "#FF9197A6"
+    },
+    "disabled": {
+     "token": "Grey400",
+     "hex": "#FFAFB4C0"
+    },
+    "inverse": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "brand": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "brandOnlyLight": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "offer": {
+     "token": "Blue500",
+     "hex": "#FF256FEF"
+    },
+    "success": {
+     "token": "Green500",
+     "hex": "#FF009A51"
+    },
+    "warning": {
+     "token": "Yellow500",
+     "hex": "#FFD6A600"
+    },
+    "error": {
+     "token": "Orange600",
+     "hex": "#FFCC511C"
+    },
+    "accentRed": {
+     "token": "Red500",
+     "hex": "#FFEF4F5F"
+    },
+    "accentRedIntense": {
+     "token": "Red700",
+     "hex": "#FFAF3D49"
+    },
+    "accentOrange": {
+     "token": "Orange500",
+     "hex": "#FFE86C37"
+    },
+    "accentOrangeIntense": {
+     "token": "Orange800",
+     "hex": "#FF813318"
+    },
+    "accentGreen": {
+     "token": "Green500",
+     "hex": "#FF009A51"
+    },
+    "accentGreenIntense": {
+     "token": "Green800",
+     "hex": "#FF12522E"
+    },
+    "accentBlue": {
+     "token": "Blue500",
+     "hex": "#FF256FEF"
+    },
+    "accentBlueIntense": {
+     "token": "Blue800",
+     "hex": "#FF14346B"
+    },
+    "accentPurple": {
+     "token": "Purple500",
+     "hex": "#FF6F4AB9"
+    },
+    "accentPurpleIntense": {
+     "token": "Purple800",
+     "hex": "#FF3C2C5F"
+    },
+    "accentYellow": {
+     "token": "Yellow600",
+     "hex": "#FFA5820A"
+    },
+    "accentYellowIntense": {
+     "token": "Yellow800",
+     "hex": "#FF5F4D11"
+    },
+    "accentTeal": {
+     "token": "Teal500",
+     "hex": "#FF119199"
+    },
+    "accentTealIntense": {
+     "token": "Teal700",
+     "hex": "#FF0A6166"
+    },
+    "accentCider": {
+     "token": "Cider500",
+     "hex": "#FFB48535"
+    },
+    "accentCiderIntense": {
+     "token": "Cider700",
+     "hex": "#FF80540F"
+    },
+    "accentBrown": {
+     "token": "Brown500",
+     "hex": "#FF864129"
+    },
+    "accentBrownIntense": {
+     "token": "Brown700",
+     "hex": "#FF41251B"
+    },
+    "light": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentPink": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "discover": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentHoney": {
+     "token": "Honey600",
+     "hex": "#FF9F6402"
+    },
+    "accentLime": {
+     "token": "Lime700",
+     "hex": "#FF5E7A2C"
+    },
+    "accentLimeIntense": {
+     "token": "Lime800",
+     "hex": "#FF3D5224"
+    }
+   },
+   "dark": {
+    "default": {
+     "token": "Slate050",
+     "hex": "#FFFAFAFA"
+    },
+    "primary": {
+     "token": "Slate100",
+     "hex": "#FFF4F4F5"
+    },
+    "secondary": {
+     "token": "Slate300",
+     "hex": "#FFCACACE"
+    },
+    "tertiary": {
+     "token": "Slate400",
+     "hex": "#FF95959D"
+    },
+    "quaternary": {
+     "token": "Slate500",
+     "hex": "#FF62626A"
+    },
+    "disabled": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    },
+    "inverse": {
+     "token": "Slate900",
+     "hex": "#FF17171C"
+    },
+    "brand": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "brandOnlyLight": {
+     "token": "Slate100",
+     "hex": "#FFF4F4F5"
+    },
+    "offer": {
+     "token": "Blue300",
+     "hex": "#FFA9C9FF"
+    },
+    "success": {
+     "token": "Green300",
+     "hex": "#FF7FD99A"
+    },
+    "warning": {
+     "token": "Yellow300",
+     "hex": "#FFF7D35F"
+    },
+    "error": {
+     "token": "Orange300",
+     "hex": "#FFF4A266"
+    },
+    "accentRed": {
+     "token": "Red200",
+     "hex": "#FFFFDBE0"
+    },
+    "accentRedIntense": {
+     "token": "Red100",
+     "hex": "#FFFFEDEF"
+    },
+    "accentOrange": {
+     "token": "Orange200",
+     "hex": "#FFF9D0A9"
+    },
+    "accentOrangeIntense": {
+     "token": "Orange100",
+     "hex": "#FFFFF1E6"
+    },
+    "accentGreen": {
+     "token": "Green200",
+     "hex": "#FFB1EAC2"
+    },
+    "accentGreenIntense": {
+     "token": "Green100",
+     "hex": "#FFD8F5DF"
+    },
+    "accentBlue": {
+     "token": "Blue200",
+     "hex": "#FFCDDEFF"
+    },
+    "accentBlueIntense": {
+     "token": "Blue100",
+     "hex": "#FFDEE9FE"
+    },
+    "accentPurple": {
+     "token": "Purple200",
+     "hex": "#FFDFD2F9"
+    },
+    "accentPurpleIntense": {
+     "token": "Purple100",
+     "hex": "#FFF2ECFF"
+    },
+    "accentYellow": {
+     "token": "Yellow100",
+     "hex": "#FFFAECBD"
+    },
+    "accentYellowIntense": {
+     "token": "Yellow050",
+     "hex": "#FFFFF9E5"
+    },
+    "accentTeal": {
+     "token": "Teal200",
+     "hex": "#FFB6DEE0"
+    },
+    "accentTealIntense": {
+     "token": "Teal100",
+     "hex": "#FFE5F3F3"
+    },
+    "accentCider": {
+     "token": "Cider200",
+     "hex": "#FFF5D7A7"
+    },
+    "accentCiderIntense": {
+     "token": "Cider100",
+     "hex": "#FFFDF5E9"
+    },
+    "accentBrown": {
+     "token": "Brown200",
+     "hex": "#FFC49C8E"
+    },
+    "accentBrownIntense": {
+     "token": "Brown100",
+     "hex": "#FFEBD9D2"
+    },
+    "light": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentPink": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "discover": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentHoney": {
+     "token": "Honey700",
+     "hex": "#FF845201"
+    },
+    "accentLime": {
+     "token": "Lime200",
+     "hex": "#FFDFF5BA"
+    },
+    "accentLimeIntense": {
+     "token": "Lime100",
+     "hex": "#FFEFFADC"
+    }
+   }
+  },
+  "IconColorScheme": {
+   "light": {
+    "default": {
+     "token": "Black",
+     "hex": "#FF1C1C1C"
+    },
+    "primary": {
+     "token": "Grey900",
+     "hex": "#FF293142"
+    },
+    "secondary": {
+     "token": "Grey700",
+     "hex": "#FF596378"
+    },
+    "tertiary": {
+     "token": "Grey600",
+     "hex": "#FF767C8F"
+    },
+    "quaternary": {
+     "token": "Grey500",
+     "hex": "#FF9197A6"
+    },
+    "offer": {
+     "token": "Blue500",
+     "hex": "#FF256FEF"
+    },
+    "warning": {
+     "token": "Yellow500",
+     "hex": "#FFD6A600"
+    },
+    "error": {
+     "token": "Orange600",
+     "hex": "#FFCC511C"
+    },
+    "success": {
+     "token": "Green500",
+     "hex": "#FF009A51"
+    },
+    "inverse": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "brand": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "disabled": {
+     "token": "Grey400",
+     "hex": "#FFAFB4C0"
+    },
+    "brandOnlyLight": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "accentOrange": {
+     "token": "Orange500",
+     "hex": "#FFE86C37"
+    },
+    "accentRed": {
+     "token": "Red500",
+     "hex": "#FFEF4F5F"
+    },
+    "accentGreen": {
+     "token": "Green500",
+     "hex": "#FF009A51"
+    },
+    "accentBlue": {
+     "token": "Blue500",
+     "hex": "#FF256FEF"
+    },
+    "accentPurple": {
+     "token": "Purple500",
+     "hex": "#FF6F4AB9"
+    },
+    "accentYellow": {
+     "token": "Yellow400",
+     "hex": "#FFE4B925"
+    },
+    "light": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "enable": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentPink": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentTeal": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "discover": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentLime": {
+     "token": "Lime600",
+     "hex": "#FF759937"
+    }
+   },
+   "dark": {
+    "default": {
+     "token": "Slate050",
+     "hex": "#FFFAFAFA"
+    },
+    "primary": {
+     "token": "Slate100",
+     "hex": "#FFF4F4F5"
+    },
+    "secondary": {
+     "token": "Slate300",
+     "hex": "#FFCACACE"
+    },
+    "tertiary": {
+     "token": "Slate400",
+     "hex": "#FF95959D"
+    },
+    "quaternary": {
+     "token": "Slate500",
+     "hex": "#FF62626A"
+    },
+    "offer": {
+     "token": "Blue300",
+     "hex": "#FFA9C9FF"
+    },
+    "warning": {
+     "token": "Yellow300",
+     "hex": "#FFF7D35F"
+    },
+    "error": {
+     "token": "Orange300",
+     "hex": "#FFF4A266"
+    },
+    "success": {
+     "token": "Green700",
+     "hex": "#FF1D653C"
+    },
+    "inverse": {
+     "token": "Slate900",
+     "hex": "#FF17171C"
+    },
+    "brand": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "disabled": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    },
+    "brandOnlyLight": {
+     "token": "Slate100",
+     "hex": "#FFF4F4F5"
+    },
+    "accentOrange": {
+     "token": "Orange400",
+     "hex": "#FFED8449"
+    },
+    "accentRed": {
+     "token": "Red400",
+     "hex": "#FFFF7E8B"
+    },
+    "accentGreen": {
+     "token": "Green400",
+     "hex": "#FF0CB667"
+    },
+    "accentBlue": {
+     "token": "Blue400",
+     "hex": "#FF6DAAFB"
+    },
+    "accentPurple": {
+     "token": "Purple400",
+     "hex": "#FF9271D6"
+    },
+    "accentYellow": {
+     "token": "Yellow300",
+     "hex": "#FFF7D35F"
+    },
+    "light": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "enable": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentPink": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentTeal": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "discover": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentLime": {
+     "token": "Lime400",
+     "hex": "#FFB6E06C"
+    }
+   }
+  },
+  "SurfaceColorScheme": {
+   "light": {
+    "backgroundPrimary": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "backgroundSecondary": {
+     "token": "Indigo050",
+     "hex": "#FFF4F6FB"
+    },
+    "primary": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "secondary": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "elevated": {
+     "token": "Grey100",
+     "hex": "#FFF2F4F7"
+    },
+    "inverse": {
+     "token": "Black",
+     "hex": "#FF1C1C1C"
+    },
+    "inset": {
+     "token": "Grey050",
+     "hex": "#FFF8F9FC"
+    },
+    "insetIntense": {
+     "token": "Grey100",
+     "hex": "#FFF2F4F7"
+    },
+    "accentBlue": {
+     "token": "Blue050",
+     "hex": "#FFEFF4FE"
+    },
+    "accentBlueIntense": {
+     "token": "Blue100",
+     "hex": "#FFDEE9FE"
+    },
+    "accentCider": {
+     "token": "Cider050",
+     "hex": "#FFFFFBF7"
+    },
+    "accentCiderIntense": {
+     "token": "Cider100",
+     "hex": "#FFFDF5E9"
+    },
+    "disabled": {
+     "token": "Grey500",
+     "hex": "#FF9197A6"
+    },
+    "accentGreen": {
+     "token": "Green050",
+     "hex": "#FFEDFAF1"
+    },
+    "accentGreenIntense": {
+     "token": "Green100",
+     "hex": "#FFD8F5DF"
+    },
+    "accentYellow": {
+     "token": "Yellow050",
+     "hex": "#FFFFF9E5"
+    },
+    "accentYellowIntense": {
+     "token": "Yellow100",
+     "hex": "#FFFAECBD"
+    },
+    "accentRed": {
+     "token": "Red050",
+     "hex": "#FFFFF6F7"
+    },
+    "accentRedIntense": {
+     "token": "Red100",
+     "hex": "#FFFFEDEF"
+    },
+    "accentOrange": {
+     "token": "Orange050",
+     "hex": "#FFFEFCF9"
+    },
+    "accentOrangeIntense": {
+     "token": "Orange100",
+     "hex": "#FFFFF1E6"
+    },
+    "accentPurple": {
+     "token": "Purple050",
+     "hex": "#FFFBF8FE"
+    },
+    "accentPurpleIntense": {
+     "token": "Purple100",
+     "hex": "#FFF2ECFF"
+    },
+    "accentBrown": {
+     "token": "Brown050",
+     "hex": "#FFFAF5F3"
+    },
+    "accentBrownIntense": {
+     "token": "Brown100",
+     "hex": "#FFEBD9D2"
+    },
+    "accentPink": {
+     "token": "Pink050",
+     "hex": "#FFFFF7FA"
+    },
+    "accentPinkIntense": {
+     "token": "Pink100",
+     "hex": "#FFFFEDF3"
+    },
+    "brandOnlylight": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "brand": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "selection": {
+     "ref": "themeColorScheme.v050",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "success": {
+     "token": "Green500",
+     "hex": "#FF009A51"
+    },
+    "warning": {
+     "token": "Yellow500",
+     "hex": "#FFD6A600"
+    },
+    "error": {
+     "token": "Orange600",
+     "hex": "#FFCC511C"
+    },
+    "offer": {
+     "token": "Blue500",
+     "hex": "#FF256FEF"
+    },
+    "shimmer": {
+     "token": "Grey200",
+     "hex": "#FFE6E9EF"
+    },
+    "backgroundDark": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "default": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "deepened": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "errorDark": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "brandOnlyLight": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "successDark": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentGrey": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentTangerine": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "discover": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiary": {
+     "token": "Charcoal100",
+     "hex": "#FFE8E8E8"
+    },
+    "quaternary": {
+     "token": "Charcoal200",
+     "hex": "#FFDDDDDD"
+    },
+    "accentBlueOnly": {
+     "token": "Blue900",
+     "hex": "#FF122340"
+    },
+    "accentBlueInverse": {
+     "token": "Blue800",
+     "hex": "#FF14346B"
+    },
+    "accentGreyInverse": {
+     "token": "Charcoal800",
+     "hex": "#FF4B4B4B"
+    },
+    "accentTangerineIntense": {
+     "token": "Tangerine200",
+     "hex": "#FFFFD3BC"
+    },
+    "accentTangerineInverse": {
+     "token": "Tangerine900",
+     "hex": "#FF461A00"
+    },
+    "accentIndigo": {
+     "token": "Indigo100",
+     "hex": "#FFE8EAF5"
+    },
+    "accentIndigoIntense": {
+     "token": "Indigo200",
+     "hex": "#FFB3BADA"
+    },
+    "accentIndigoInverse": {
+     "token": "Indigo900",
+     "hex": "#FF060B23"
+    },
+    "darkIntense": {
+     "token": "Black",
+     "hex": "#FF1C1C1C"
+    },
+    "accentTeal": {
+     "token": "Teal100",
+     "hex": "#FFE5F3F3"
+    },
+    "backgroundSelection": {
+     "ref": "themeColorScheme.v050",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "accentLime": {
+     "token": "Lime050",
+     "hex": "#FFF7FEEA"
+    },
+    "accentLimeIntense": {
+     "token": "Lime100",
+     "hex": "#FFEFFADC"
+    }
+   },
+   "dark": {
+    "backgroundPrimary": {
+     "token": "Slate900",
+     "hex": "#FF17171C"
+    },
+    "backgroundSecondary": {
+     "token": "Slate900",
+     "hex": "#FF17171C"
+    },
+    "primary": {
+     "token": "Slate800",
+     "hex": "#FF202027"
+    },
+    "secondary": {
+     "token": "Slate700",
+     "hex": "#FF2F2F37"
+    },
+    "elevated": {
+     "token": "Slate700",
+     "hex": "#FF2F2F37"
+    },
+    "inverse": {
+     "token": "Slate050",
+     "hex": "#FFFAFAFA"
+    },
+    "inset": {
+     "token": "Slate800",
+     "hex": "#FF202027"
+    },
+    "insetIntense": {
+     "token": "Slate700",
+     "hex": "#FF2F2F37"
+    },
+    "accentBlue": {
+     "token": "Blue900",
+     "hex": "#FF122340"
+    },
+    "accentBlueIntense": {
+     "token": "Blue900",
+     "hex": "#FF122340"
+    },
+    "accentCider": {
+     "token": "Cider900",
+     "hex": "#FF2E210D"
+    },
+    "accentCiderIntense": {
+     "token": "Cider900",
+     "hex": "#FF2E210D"
+    },
+    "disabled": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    },
+    "accentGreen": {
+     "token": "Green900",
+     "hex": "#FF15281D"
+    },
+    "accentGreenIntense": {
+     "token": "Green900",
+     "hex": "#FF15281D"
+    },
+    "accentYellow": {
+     "token": "Yellow900",
+     "hex": "#FF393218"
+    },
+    "accentYellowIntense": {
+     "token": "Yellow900",
+     "hex": "#FF393218"
+    },
+    "accentRed": {
+     "token": "Red900",
+     "hex": "#FF2E191B"
+    },
+    "accentRedIntense": {
+     "token": "Red900",
+     "hex": "#FF2E191B"
+    },
+    "accentOrange": {
+     "token": "Orange900",
+     "hex": "#FF491908"
+    },
+    "accentOrangeIntense": {
+     "token": "Orange900",
+     "hex": "#FF491908"
+    },
+    "accentPurple": {
+     "token": "Purple900",
+     "hex": "#FF2B2140"
+    },
+    "accentPurpleIntense": {
+     "token": "Purple900",
+     "hex": "#FF2B2140"
+    },
+    "accentBrown": {
+     "token": "Brown900",
+     "hex": "#FF29120A"
+    },
+    "accentBrownIntense": {
+     "token": "Brown900",
+     "hex": "#FF29120A"
+    },
+    "accentPink": {
+     "token": "Pink900",
+     "hex": "#FF4E041D"
+    },
+    "accentPinkIntense": {
+     "token": "Pink900",
+     "hex": "#FF4E041D"
+    },
+    "brandOnlylight": {
+     "token": "Slate050",
+     "hex": "#FFFAFAFA"
+    },
+    "brand": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "selection": {
+     "ref": "themeColorScheme.v050",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "success": {
+     "token": "Green500",
+     "hex": "#FF009A51"
+    },
+    "warning": {
+     "token": "Yellow800",
+     "hex": "#FF5F4D11"
+    },
+    "error": {
+     "token": "Orange800",
+     "hex": "#FF813318"
+    },
+    "offer": {
+     "token": "Blue500",
+     "hex": "#FF256FEF"
+    },
+    "shimmer": {
+     "token": "Slate700",
+     "hex": "#FF2F2F37"
+    },
+    "backgroundDark": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "default": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "deepened": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "errorDark": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "brandOnlyLight": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "successDark": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentGrey": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentTangerine": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "discover": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiary": {
+     "token": "Charcoal800",
+     "hex": "#FF4B4B4B"
+    },
+    "quaternary": {
+     "token": "Charcoal700",
+     "hex": "#FF5E5E5E"
+    },
+    "accentBlueOnly": {
+     "token": "Blue900",
+     "hex": "#FF122340"
+    },
+    "accentBlueInverse": {
+     "token": "Blue100",
+     "hex": "#FFDEE9FE"
+    },
+    "accentGreyInverse": {
+     "token": "Charcoal100",
+     "hex": "#FFE8E8E8"
+    },
+    "accentTangerineIntense": {
+     "token": "Tangerine700",
+     "hex": "#FFA33B04"
+    },
+    "accentTangerineInverse": {
+     "token": "Tangerine050",
+     "hex": "#FFFFF0E9"
+    },
+    "accentIndigo": {
+     "token": "Indigo800",
+     "hex": "#FF192045"
+    },
+    "accentIndigoIntense": {
+     "token": "Indigo700",
+     "hex": "#FF1A2456"
+    },
+    "accentIndigoInverse": {
+     "token": "Indigo050",
+     "hex": "#FFF4F6FB"
+    },
+    "darkIntense": {
+     "token": "Black",
+     "hex": "#FF1C1C1C"
+    },
+    "accentTeal": {
+     "token": "Teal900",
+     "hex": "#FF003331"
+    },
+    "backgroundSelection": {
+     "ref": "themeColorScheme.v050",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "accentLime": {
+     "token": "Lime900",
+     "hex": "#FF2A331B"
+    },
+    "accentLimeIntense": {
+     "token": "Lime900",
+     "hex": "#FF2A331B"
+    }
+   }
+  },
+  "BorderColorScheme": {
+   "light": {
+    "subtle": {
+     "token": "Grey100",
+     "hex": "#FFF2F4F7"
+    },
+    "moderate": {
+     "token": "Grey200",
+     "hex": "#FFE6E9EF"
+    },
+    "intense": {
+     "token": "Grey200",
+     "hex": "#FFE6E9EF"
+    },
+    "inverse": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    },
+    "selection": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "brand": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "success": {
+     "token": "Green500",
+     "hex": "#FF009A51"
+    },
+    "warning": {
+     "token": "Yellow500",
+     "hex": "#FFD6A600"
+    },
+    "error": {
+     "token": "Orange600",
+     "hex": "#FFCC511C"
+    },
+    "accentRed": {
+     "token": "Red100",
+     "hex": "#FFFFEDEF"
+    },
+    "accentRedIntense": {
+     "token": "Red200",
+     "hex": "#FFFFDBE0"
+    },
+    "accentYellow": {
+     "token": "Yellow100",
+     "hex": "#FFFAECBD"
+    },
+    "accentYellowIntense": {
+     "token": "Yellow200",
+     "hex": "#FFF9E190"
+    },
+    "accentCider": {
+     "token": "Cider100",
+     "hex": "#FFFDF5E9"
+    },
+    "accentCiderIntense": {
+     "token": "Cider200",
+     "hex": "#FFF5D7A7"
+    },
+    "accentPurple": {
+     "token": "Purple100",
+     "hex": "#FFF2ECFF"
+    },
+    "accentPink": {
+     "token": "Pink100",
+     "hex": "#FFFFEDF3"
+    },
+    "accentPurpleIntense": {
+     "token": "Purple200",
+     "hex": "#FFDFD2F9"
+    },
+    "accentGreen": {
+     "token": "Green100",
+     "hex": "#FFD8F5DF"
+    },
+    "accentGreenIntense": {
+     "token": "Green200",
+     "hex": "#FFB1EAC2"
+    },
+    "accentOrange": {
+     "token": "Orange100",
+     "hex": "#FFFFF1E6"
+    },
+    "accentOrangeIntense": {
+     "token": "Orange200",
+     "hex": "#FFF9D0A9"
+    },
+    "accentBlue": {
+     "token": "Blue100",
+     "hex": "#FFDEE9FE"
+    },
+    "accentBlueIntense": {
+     "token": "Blue200",
+     "hex": "#FFCDDEFF"
+    },
+    "dark": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentWhite": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentHoney": {
+     "token": "Honey600",
+     "hex": "#FF9F6402"
+    },
+    "accentLime": {
+     "token": "Lime200",
+     "hex": "#FFDFF5BA"
+    },
+    "accentLimeIntense": {
+     "token": "Lime300",
+     "hex": "#FFCCEB96"
+    }
+   },
+   "dark": {
+    "subtle": {
+     "token": "Slate800",
+     "hex": "#FF202027"
+    },
+    "moderate": {
+     "token": "Slate700",
+     "hex": "#FF2F2F37"
+    },
+    "intense": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    },
+    "inverse": {
+     "token": "Slate200",
+     "hex": "#FFEAEAEB"
+    },
+    "selection": {
+     "ref": "themeColorScheme.v100",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "brand": {
+     "ref": "themeColorScheme.v300",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "success": {
+     "token": "Green300",
+     "hex": "#FF7FD99A"
+    },
+    "warning": {
+     "token": "Yellow300",
+     "hex": "#FFF7D35F"
+    },
+    "error": {
+     "token": "Orange300",
+     "hex": "#FFF4A266"
+    },
+    "accentRed": {
+     "token": "Red800",
+     "hex": "#FF71282F"
+    },
+    "accentRedIntense": {
+     "token": "Red700",
+     "hex": "#FFAF3D49"
+    },
+    "accentYellow": {
+     "token": "Yellow800",
+     "hex": "#FF5F4D11"
+    },
+    "accentYellowIntense": {
+     "token": "Yellow700",
+     "hex": "#FF846910"
+    },
+    "accentCider": {
+     "token": "Cider800",
+     "hex": "#FF68440F"
+    },
+    "accentCiderIntense": {
+     "token": "Cider700",
+     "hex": "#FF80540F"
+    },
+    "accentPurple": {
+     "token": "Purple800",
+     "hex": "#FF3C2C5F"
+    },
+    "accentPink": {
+     "token": "Pink800",
+     "hex": "#FF770229"
+    },
+    "accentPurpleIntense": {
+     "token": "Purple700",
+     "hex": "#FF4D357C"
+    },
+    "accentGreen": {
+     "token": "Green800",
+     "hex": "#FF12522E"
+    },
+    "accentGreenIntense": {
+     "token": "Green700",
+     "hex": "#FF1D653C"
+    },
+    "accentOrange": {
+     "token": "Orange800",
+     "hex": "#FF813318"
+    },
+    "accentOrangeIntense": {
+     "token": "Orange700",
+     "hex": "#FFA9411E"
+    },
+    "accentBlue": {
+     "token": "Blue800",
+     "hex": "#FF14346B"
+    },
+    "accentBlueIntense": {
+     "token": "Blue700",
+     "hex": "#FF1649A1"
+    },
+    "dark": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentHoney": {
+     "token": "Honey300",
+     "hex": "#FFF6BC2F"
+    },
+    "accentWhite": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "accentLime": {
+     "token": "Lime800",
+     "hex": "#FF3D5224"
+    },
+    "accentLimeIntense": {
+     "token": "Lime700",
+     "hex": "#FF5E7A2C"
+    }
+   }
+  },
+  "ButtonColorScheme": {
+   "light": {
+    "primaryBackground": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "primaryBackgroundPressed": {
+     "ref": "themeColorScheme.v600",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "primaryBackgroundDisabled": {
+     "token": "Grey400",
+     "hex": "#FFAFB4C0"
+    },
+    "backgroundDisabled": {
+     "token": "Grey400",
+     "hex": "#FFAFB4C0"
+    },
+    "primaryLabel": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryLabelPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryLabelDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryIcon": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryIconPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryIconDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "secondaryBackground": {
+     "token": "Transparent",
+     "hex": "#00000000"
+    },
+    "secondaryBackgroundPressed": {
+     "token": "Transparent",
+     "hex": "#00000000"
+    },
+    "secondaryLabel": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryLabelPressed": {
+     "ref": "themeColorScheme.v600",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryLabelDisabled": {
+     "token": "Grey400",
+     "hex": "#FFAFB4C0"
+    },
+    "secondaryIcon": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryIconPressed": {
+     "ref": "themeColorScheme.v600",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryIconDisabled": {
+     "ref": "iconColorScheme.disabled",
+     "note": "aliases another semantic token in the same scheme"
+    },
+    "ghostBackground": {
+     "token": "Transparent",
+     "hex": "#00000000"
+    },
+    "ghostBackgroundPressed": {
+     "token": "Transparent",
+     "hex": "#00000000"
+    },
+    "ghostLabel": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "ghostLabelPressed": {
+     "ref": "themeColorScheme.v600",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "ghostLabelDisabled": {
+     "ref": "textColorScheme.disabled",
+     "note": "aliases another semantic token in the same scheme"
+    },
+    "ghostIcon": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "ghostIconPressed": {
+     "ref": "themeColorScheme.v600",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "ghostIconDisabled": {
+     "ref": "iconColorScheme.disabled",
+     "note": "aliases another semantic token in the same scheme"
+    },
+    "secondaryBorder": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryBorderPressed": {
+     "ref": "themeColorScheme.v600",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryBorderDisabled": {
+     "token": "Grey400",
+     "hex": "#FFAFB4C0"
+    },
+    "tertiaryBackground": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryBackgroundPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryLabel": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryLabelPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryLabelDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryIcon": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryIconPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryIconDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryStroke": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryStrokePressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryStrokeDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    }
+   },
+   "dark": {
+    "primaryBackground": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "primaryBackgroundPressed": {
+     "ref": "themeColorScheme.v200",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "primaryBackgroundDisabled": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    },
+    "backgroundDisabled": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    },
+    "primaryLabel": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryLabelPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryLabelDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryIcon": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryIconPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryIconDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "secondaryBackground": {
+     "token": "Transparent",
+     "hex": "#00000000"
+    },
+    "secondaryBackgroundPressed": {
+     "ref": "themeColorScheme.v200",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryLabel": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryLabelPressed": {
+     "ref": "themeColorScheme.v200",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryLabelDisabled": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    },
+    "secondaryIcon": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryIconPressed": {
+     "ref": "themeColorScheme.v200",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryIconDisabled": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    },
+    "ghostBackground": {
+     "token": "Transparent",
+     "hex": "#00000000"
+    },
+    "ghostBackgroundPressed": {
+     "token": "Transparent",
+     "hex": "#00000000"
+    },
+    "ghostLabel": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "ghostLabelPressed": {
+     "ref": "themeColorScheme.v200",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "ghostLabelDisabled": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    },
+    "ghostIcon": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "ghostIconPressed": {
+     "ref": "themeColorScheme.v200",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "ghostIconDisabled": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    },
+    "secondaryBorder": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryBorderPressed": {
+     "ref": "themeColorScheme.v200",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryBorderDisabled": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    },
+    "tertiaryBackground": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryBackgroundPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryLabel": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryLabelPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryLabelDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryIcon": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryIconPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryIconDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryStroke": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryStrokePressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "tertiaryStrokeDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    }
+   }
+  },
+  "StepperColorScheme": {
+   "light": {
+    "primaryBackground": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "primaryBackgroundDisabled": {
+     "token": "Grey400",
+     "hex": "#FFAFB4C0"
+    },
+    "primaryIcon": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryIconDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryLabel": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryLabelDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryLabelCustomisable": {
+     "ref": "textColorScheme.quaternary",
+     "note": "aliases another semantic token in the same scheme"
+    },
+    "secondaryBackground": {
+     "ref": "themeColorScheme.v050",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryBackgroundDisabled": {
+     "token": "Grey100",
+     "hex": "#FFF2F4F7"
+    },
+    "secondaryIcon": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryIconDisabled": {
+     "token": "Grey400",
+     "hex": "#FFAFB4C0"
+    },
+    "secondaryLabelNumber": {
+     "ref": "textColorScheme.primary",
+     "note": "aliases another semantic token in the same scheme"
+    },
+    "secondaryLabel": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryLabelDisabled": {
+     "token": "Grey400",
+     "hex": "#FFAFB4C0"
+    },
+    "secondaryLabelCustomisable": {
+     "ref": "textColorScheme.quaternary",
+     "note": "aliases another semantic token in the same scheme"
+    },
+    "secondaryBorder": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryBorderDisabled": {
+     "token": "Grey400",
+     "hex": "#FFAFB4C0"
+    }
+   },
+   "dark": {
+    "primaryBackground": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "primaryBackgroundDisabled": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    },
+    "primaryIcon": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryIconDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryLabel": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryLabelDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "primaryLabelCustomisable": {
+     "ref": "textColorScheme.quaternary",
+     "note": "aliases another semantic token in the same scheme"
+    },
+    "secondaryBackground": {
+     "ref": "themeColorScheme.v050",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryBackgroundDisabled": {
+     "token": "Slate700",
+     "hex": "#FF2F2F37"
+    },
+    "secondaryIcon": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryIconDisabled": {
+     "token": "Slate500",
+     "hex": "#FF62626A"
+    },
+    "secondaryLabelNumber": {
+     "ref": "textColorScheme.primary",
+     "note": "aliases another semantic token in the same scheme"
+    },
+    "secondaryLabel": {
+     "ref": "themeColorScheme.v500",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryLabelDisabled": {
+     "token": "Slate500",
+     "hex": "#FF62626A"
+    },
+    "secondaryLabelCustomisable": {
+     "ref": "textColorScheme.quaternary",
+     "note": "aliases another semantic token in the same scheme"
+    },
+    "secondaryBorder": {
+     "ref": "themeColorScheme.v100",
+     "note": "resolves from the active theme colour family (Red for the default scheme)"
+    },
+    "secondaryBorderDisabled": {
+     "token": "Slate600",
+     "hex": "#FF43434C"
+    }
+   }
+  },
+  "TagColorScheme": {
+   "light": {
+    "primaryBlack": {
+     "token": "Black",
+     "hex": "#FF1C1C1C"
+    },
+    "primaryGrey": {
+     "token": "Charcoal700",
+     "hex": "#FF5E5E5E"
+    },
+    "primaryGreen": {
+     "token": "Green600",
+     "hex": "#FF108145"
+    },
+    "primaryPurple": {
+     "token": "Purple600",
+     "hex": "#FF5C4095"
+    },
+    "primaryTeal": {
+     "token": "Teal600",
+     "hex": "#FF0A757C"
+    },
+    "primaryPink": {
+     "token": "Pink700",
+     "hex": "#FFC2134E"
+    },
+    "primaryYellow": {
+     "token": "Honey300",
+     "hex": "#FFF6BC2F"
+    },
+    "primaryOrange": {
+     "token": "Tangerine600",
+     "hex": "#FFC54600"
+    },
+    "primaryBlue": {
+     "token": "Blue600",
+     "hex": "#FF1656C6"
+    },
+    "secondaryGrey": {
+     "token": "Charcoal100",
+     "hex": "#FFE8E8E8"
+    },
+    "secondaryGreen": {
+     "token": "Green100",
+     "hex": "#FFD8F5DF"
+    },
+    "secondaryPurple": {
+     "token": "Purple100",
+     "hex": "#FFF2ECFF"
+    },
+    "secondaryTeal": {
+     "token": "Teal100",
+     "hex": "#FFE5F3F3"
+    },
+    "secondaryPink": {
+     "token": "Pink100",
+     "hex": "#FFFFEDF3"
+    },
+    "secondaryYellow": {
+     "token": "Honey050",
+     "hex": "#FFFDF2DC"
+    },
+    "secondaryOrange": {
+     "token": "Tangerine100",
+     "hex": "#FFFEE2D4"
+    },
+    "secondaryBlue": {
+     "token": "Blue050",
+     "hex": "#FFEFF4FE"
+    }
+   },
+   "dark": {
+    "primaryBlack": {
+     "token": "Charcoal100",
+     "hex": "#FFE8E8E8"
+    },
+    "primaryGrey": {
+     "token": "Charcoal300",
+     "hex": "#FFBBBBBB"
+    },
+    "primaryGreen": {
+     "token": "Green600",
+     "hex": "#FF108145"
+    },
+    "primaryPurple": {
+     "token": "Purple400",
+     "hex": "#FF9271D6"
+    },
+    "primaryTeal": {
+     "token": "Teal400",
+     "hex": "#FF12A2AB"
+    },
+    "primaryPink": {
+     "token": "Pink400",
+     "hex": "#FFFF6E9E"
+    },
+    "primaryYellow": {
+     "token": "Honey200",
+     "hex": "#FFFFD688"
+    },
+    "primaryOrange": {
+     "token": "Tangerine400",
+     "hex": "#FFFC823A"
+    },
+    "primaryBlue": {
+     "token": "Blue500",
+     "hex": "#FF256FEF"
+    },
+    "secondaryGrey": {
+     "token": "Charcoal800",
+     "hex": "#FF4B4B4B"
+    },
+    "secondaryGreen": {
+     "token": "Green800",
+     "hex": "#FF12522E"
+    },
+    "secondaryPurple": {
+     "token": "Purple800",
+     "hex": "#FF3C2C5F"
+    },
+    "secondaryTeal": {
+     "token": "Teal800",
+     "hex": "#FF034F50"
+    },
+    "secondaryPink": {
+     "token": "Pink800",
+     "hex": "#FF770229"
+    },
+    "secondaryYellow": {
+     "token": "Honey800",
+     "hex": "#FF6B4100"
+    },
+    "secondaryOrange": {
+     "token": "Tangerine800",
+     "hex": "#FF823006"
+    },
+    "secondaryBlue": {
+     "token": "Blue800",
+     "hex": "#FF14346B"
+    }
+   }
+  },
+  "RatingColorScheme": {
+   "light": {},
+   "dark": {}
+  },
+  "ResColorScheme": {
+   "light": {
+    "background50": {
+     "token": "Green800",
+     "hex": "#FF12522E"
+    },
+    "background45": {
+     "token": "Green700",
+     "hex": "#FF1D653C"
+    },
+    "background40": {
+     "token": "Green600",
+     "hex": "#FF108145"
+    },
+    "background35": {
+     "token": "Green500",
+     "hex": "#FF009A51"
+    },
+    "background30": {
+     "token": "Yellow400",
+     "hex": "#FFE4B925"
+    },
+    "background25": {
+     "token": "Orange400",
+     "hex": "#FFED8449"
+    },
+    "background20": {
+     "token": "Orange400",
+     "hex": "#FFED8449"
+    },
+    "background15": {
+     "token": "Orange400",
+     "hex": "#FFED8449"
+    },
+    "background00": {
+     "token": "Grey500",
+     "hex": "#FF9197A6"
+    },
+    "backgroundNew": {
+     "token": "Green100",
+     "hex": "#FFD8F5DF"
+    },
+    "borderNew": {
+     "token": "Green300",
+     "hex": "#FF7FD99A"
+    },
+    "label": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "labelNew": {
+     "token": "Green600",
+     "hex": "#FF108145"
+    }
+   },
+   "dark": {
+    "background50": {
+     "token": "Green800",
+     "hex": "#FF12522E"
+    },
+    "background45": {
+     "token": "Green700",
+     "hex": "#FF1D653C"
+    },
+    "background40": {
+     "token": "Green600",
+     "hex": "#FF108145"
+    },
+    "background35": {
+     "token": "Green500",
+     "hex": "#FF009A51"
+    },
+    "background30": {
+     "token": "Yellow500",
+     "hex": "#FFD6A600"
+    },
+    "background25": {
+     "token": "Orange400",
+     "hex": "#FFED8449"
+    },
+    "background20": {
+     "token": "Orange400",
+     "hex": "#FFED8449"
+    },
+    "background15": {
+     "token": "Orange400",
+     "hex": "#FFED8449"
+    },
+    "background00": {
+     "token": "Slate500",
+     "hex": "#FF62626A"
+    },
+    "backgroundNew": {
+     "token": "Green800",
+     "hex": "#FF12522E"
+    },
+    "borderNew": {
+     "token": "Green600",
+     "hex": "#FF108145"
+    },
+    "label": {
+     "token": "Slate100",
+     "hex": "#FFF4F4F5"
+    },
+    "labelNew": {
+     "token": "Green200",
+     "hex": "#FFB1EAC2"
+    }
+   }
+  },
+  "DishColorScheme": {
+   "light": {
+    "background": {
+     "token": "Yellow050",
+     "hex": "#FFFFF9E5"
+    },
+    "border": {
+     "token": "Yellow200",
+     "hex": "#FFF9E190"
+    },
+    "icon": {
+     "token": "Yellow400",
+     "hex": "#FFE4B925"
+    }
+   },
+   "dark": {
+    "background": {
+     "ref": "surfaceColorScheme.secondary",
+     "note": "aliases another semantic token in the same scheme"
+    },
+    "border": {
+     "ref": "borderColorScheme.intense",
+     "note": "aliases another semantic token in the same scheme"
+    },
+    "icon": {
+     "token": "Yellow200",
+     "hex": "#FFF9E190"
+    }
+   }
+  },
+  "CrystalColorScheme": {
+   "light": {
+    "ontime": {
+     "token": "Green600",
+     "hex": "#FF108145"
+    },
+    "delay": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "rain": {
+     "token": "Indigo500",
+     "hex": "#FF2C3875"
+    },
+    "polylineAerialCurved": {
+     "token": "Black",
+     "hex": "#FF1C1C1C"
+    }
+   },
+   "dark": {
+    "ontime": {
+     "token": "Green800",
+     "hex": "#FF12522E"
+    },
+    "delay": {
+     "token": "Slate800",
+     "hex": "#FF202027"
+    },
+    "rain": {
+     "token": "Indigo800",
+     "hex": "#FF192045"
+    },
+    "polylineAerialCurved": {
+     "token": "Slate200",
+     "hex": "#FFEAEAEB"
+    }
+   }
+  },
+  "AerobarColorScheme": {
+   "light": {
+    "default": {
+     "token": "Charcoal900",
+     "hex": "#FF2E2E2E"
+    },
+    "success": {
+     "token": "Green600",
+     "hex": "#FF108145"
+    },
+    "error": {
+     "token": "Tangerine600",
+     "hex": "#FFC54600"
+    },
+    "warning": {
+     "token": "Honey300",
+     "hex": "#FFF6BC2F"
+    },
+    "discover": {
+     "token": "Blue500",
+     "hex": "#FF256FEF"
+    },
+    "accentDefault": {
+     "token": "Charcoal050",
+     "hex": "#FFF0F0F0"
+    },
+    "accentSuccess": {
+     "token": "Green100",
+     "hex": "#FFD8F5DF"
+    },
+    "accentWarning": {
+     "token": "Honey100",
+     "hex": "#FFFBE5B6"
+    },
+    "accentError": {
+     "token": "Tangerine100",
+     "hex": "#FFFEE2D4"
+    },
+    "accentDiscover": {
+     "token": "Blue100",
+     "hex": "#FFDEE9FE"
+    }
+   },
+   "dark": {
+    "default": {
+     "token": "Charcoal900",
+     "hex": "#FF2E2E2E"
+    },
+    "success": {
+     "token": "Green600",
+     "hex": "#FF108145"
+    },
+    "error": {
+     "token": "Tangerine600",
+     "hex": "#FFC54600"
+    },
+    "warning": {
+     "token": "Honey300",
+     "hex": "#FFF6BC2F"
+    },
+    "discover": {
+     "token": "Blue500",
+     "hex": "#FF256FEF"
+    },
+    "accentDefault": {
+     "token": "Charcoal800",
+     "hex": "#FF4B4B4B"
+    },
+    "accentSuccess": {
+     "token": "Green800",
+     "hex": "#FF12522E"
+    },
+    "accentWarning": {
+     "token": "Honey800",
+     "hex": "#FF6B4100"
+    },
+    "accentError": {
+     "token": "Tangerine800",
+     "hex": "#FF823006"
+    },
+    "accentDiscover": {
+     "token": "Blue900",
+     "hex": "#FF122340"
+    }
+   }
+  },
+  "ShimmerColorScheme": {
+   "light": {
+    "start": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "end": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    }
+   },
+   "dark": {
+    "start": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "end": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    }
+   }
+  },
+  "SliderColorScheme": {
+   "light": {
+    "background": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "backgroundPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "backgroundDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "label": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "labelPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "labelDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "labelComplete": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "icon": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "iconPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "iconDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    }
+   },
+   "dark": {
+    "background": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "backgroundPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "backgroundDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "label": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "labelPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "labelDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "labelComplete": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "icon": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "iconPressed": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "iconDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    }
+   }
+  },
+  "FilterColorScheme": {
+   "light": {
+    "backgroundSuccess": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "stroke": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "strokeSuccess": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "strokeDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "label": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "labelDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "icon": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "iconDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    }
+   },
+   "dark": {
+    "backgroundSuccess": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "stroke": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "strokeSuccess": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "strokeDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "label": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "labelDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "icon": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    },
+    "iconDisabled": {
+     "token": "White",
+     "hex": "#FFFFFFFF"
+    }
+   }
+  }
+ },
+ "known_placeholders": {
+  "evidence": "SOURCE",
+  "description": "Several semantic roles are stubbed to White in BOTH light and dark and are marked in source with a `// ctodo: Fix with actual values, after defaults are merged in View sushi.` comment. Do NOT treat these as real design values.",
+  "groups_fully_stubbed": [
+   "ShimmerColorScheme",
+   "SliderColorScheme",
+   "FilterColorScheme"
+  ],
+  "roles_stubbed": {
+   "text": [
+    "light",
+    "accentPink",
+    "discover"
+   ],
+   "icon": [
+    "light",
+    "enable",
+    "accentPink",
+    "accentTeal",
+    "discover"
+   ],
+   "surface": [
+    "backgroundDark",
+    "default",
+    "deepened",
+    "errorDark",
+    "brandOnlyLight",
+    "successDark",
+    "accentGrey",
+    "accentTangerine",
+    "discover"
+   ],
+   "border": [
+    "dark",
+    "accentWhite"
+   ],
+   "button": [
+    "tertiaryBackground",
+    "tertiaryBackgroundPressed",
+    "tertiaryLabel",
+    "tertiaryLabelPressed",
+    "tertiaryLabelDisabled",
+    "tertiaryIcon",
+    "tertiaryIconPressed",
+    "tertiaryIconDisabled",
+    "tertiaryStroke",
+    "tertiaryStrokePressed",
+    "tertiaryStrokeDisabled"
+   ]
+  },
+  "practical_effect": "SushiTheme.colors.surface.shimmer (Grey200 light / Slate700 dark) is real, but SushiTheme.colors.shimmer.start/end are placeholders \u2014 SushiShimmerDefaults correctly uses surface.shimmer and surface.primary instead."
+ },
+ "sources": {
+  "raw": {
+   "file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/SushiRawColorTokens.kt",
+   "symbol": "SushiRawColorTokens"
+  },
+  "theme_aware": {
+   "file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/Color.kt",
+   "symbol": "top-level ColorSpec vals"
+  },
+  "semantic": {
+   "file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/colorscheme/SushiColorScheme.kt",
+   "symbol": "sushiLightColorScheme() / sushiDarkColorScheme()"
+  },
+  "scheme_shape": {
+   "file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/SushiColorScheme.kt",
+   "symbol": "SushiColorScheme"
+  }
+ },
+ "contrast": {
+  "evidence": "INFERRED \u2014 computed for this knowledge base; the repository contains no contrast tooling or assertions.",
+  "method": "WCAG 2.x relative luminance",
+  "on_white_light_mode": {
+   "text.default #1C1C1C": 17.04,
+   "text.primary #293142": 13.03,
+   "text.secondary #596378": 6.03,
+   "text.tertiary #767C8F": 4.16,
+   "text.quaternary #9197A6": 2.92,
+   "text.disabled #AFB4C0": 2.08,
+   "text.error Orange600 #CC511C": 4.41,
+   "text.offer Blue500 #256FEF": 4.57,
+   "text.success Green500 #009A51": 3.66,
+   "text.warning Yellow500 #D6A600": 2.25
+  },
+  "brand_button": {
+   "white_on_Red500_light": 3.53,
+   "white_on_Red600_dark": 4.4
+  },
+  "dark_mode": {
+   "text.primary Slate100 on surface.primary Slate800": 14.73
+  },
+  "failures_for_body_text_45": [
+   "text.tertiary",
+   "text.quaternary",
+   "text.disabled",
+   "text.success",
+   "text.warning"
+  ],
+  "note": "Button labels are 13-16sp; white-on-Red500 at 3.53:1 clears AA-large (3:1) but not AA (4.5:1)."
+ }
+}

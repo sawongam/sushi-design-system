@@ -1,0 +1,99 @@
+{
+ "$schema_version": "1.0",
+ "design_system": "Sushi (Zomato) — Compose Multiplatform",
+ "evidence": "SOURCE unless a field says otherwise",
+
+ "summary": {
+  "statement": "Sushi has NO centralised motion token set. There is no SushiMotion / SushiDurations / SushiEasing object and no motion field on SushiTheme. Durations, easings and springs are declared per component.",
+  "consequence": "The values below ARE the motion system, empirically. A port should promote them into real tokens.",
+  "evidence": "SOURCE"
+ },
+
+ "shared_primitive": {
+  "symbol": "com.zomato.sushi.compose.animation.spring()",
+  "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/animation/Spring.kt"},
+  "what": "A physics-parameterised replacement for Compose's spring(dampingRatio=…). It takes a physical damping CONSTANT and converts it internally: dampingRatio = damping / (2 * sqrt(stiffness * mass)).",
+  "defaults": {"damping": 77.0, "stiffness": "Spring.StiffnessMedium (1500)", "mass": 1.0},
+  "derived_damping_ratio": "77 / (2 * sqrt(1500 * 1)) ~= 0.9940 — very slightly under critical damping, i.e. no perceptible bounce.",
+  "robustness": "NaN / infinite / non-positive inputs are silently replaced with the safe defaults rather than throwing.",
+  "principle_inferred": "Sushi's default motion character is CRITICALLY DAMPED — settle fast, do not overshoot. Bounce is opt-in, never the default."
+ },
+
+ "durations_ms": {
+  "evidence": "SOURCE",
+  "values": [
+   {"ms": 100,  "where": "SwitchImpl AnimationSpec (TweenSpec) — thumb travel", "symbol": "SwitchImpl.AnimationSpec"},
+   {"ms": 1000, "where": "SushiLoader full rotation of the outer arc", "symbol": "SushiLoader", "easing": "LinearEasing", "repeat": "infinite"},
+   {"ms": 1000, "where": "SushiShimmer sweep cycle", "symbol": "SushiShimmerDefaults.AnimationDuration", "repeat": "infiniteRepeatable(RepeatMode.Restart)"},
+   {"ms": 1000, "where": "Modifier.shimmer default progress duration", "symbol": "SushiShimmerProgress.Auto(duration = 1000)"},
+   {"ms": 50,   "where": "SushiShimmer delay between sweep cycles", "symbol": "SushiShimmerDefaults.AnimationDelay"},
+   {"ms": 600,  "where": "SushiViewFlipper transition between items", "symbol": "SushiViewFlipperDefaults.flipAnimationDurationMs"},
+   {"ms": 3000, "where": "SushiViewFlipper dwell time on each item", "symbol": "SushiViewFlipperDefaults.flipIntervalMs"},
+   {"ms": 1500, "where": "SushiSnackbar Short duration", "symbol": "SushiSnackbarDuration.Short"},
+   {"ms": 3500, "where": "SushiSnackbar Long duration", "symbol": "SushiSnackbarDuration.Long"},
+   {"ms": 1000, "where": "Default click debounce window", "symbol": "LocalDebounceEventHandler default DebouncedEventHandler(1000)"}
+  ],
+  "reading": "Three bands. ~100ms for direct manipulation feedback (switch). ~600ms for content substitution (view flipper). ~1000ms for ambient looping (loader, shimmer). Dwell/dismiss timings (1500/3000/3500) are content-reading budgets, not motion.",
+  "evidence_for_reading": "INFERRED"
+ },
+
+ "easing": {
+  "evidence": "SOURCE",
+  "explicit": [{"easing": "LinearEasing", "where": "SushiLoader rotation"}],
+  "implicit": "Everything else uses either the framework tween default (FastOutSlowIn) or Sushi's spring(). Sushi never declares a custom CubicBezierEasing.",
+  "porting_note": "Do not invent an easing curve set. Map: LinearEasing -> Curves.linear; unspecified tween -> Curves.fastOutSlowIn; spring() -> a SpringDescription with the derived ratio."
+ },
+
+ "interaction_feedback": {
+  "ripple": {
+   "global_default": "SushiTheme installs LocalIndication = noIndication() — ripple is OFF by default for anything using LocalIndication.",
+   "opt_in": "SushiSurfaceButtonImpl (Solid/Outline buttons) and SushiTag explicitly pass indication = ripple().",
+   "opt_out": "SushiTextButton passes indication = null. Modifier.atomClickable defaults showIndication = false.",
+   "principle_inferred": "Ripple is reserved for surfaces that visually contain the touch. Text/ghost affordances give colour feedback instead of a ripple."
+  },
+  "press_colour": {
+   "mechanism": "Buttons track a local isTapped state via pointerInput { awaitFirstDown / waitForUpOrCancellation } and swap to the *Pressed colour token immediately — no animation, an instant state swap.",
+   "tokens": "button.primaryBackgroundPressed, button.secondaryLabelPressed, button.ghostIconPressed, …",
+   "note": "This is a *discrete* state change, not a transition. Do not add a colour tween when porting."
+  },
+  "scale_on_press": {
+   "symbol": "Modifier.scaleOnPress(enabled, delayMs)",
+   "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/modifiers/scaleonpress/ScaleOnPress.kt"},
+   "target_scale": 0.95,
+   "target_scale_formula": "1f - (0.05f * size.maxDimension) / size.maxDimension  — algebraically a constant 0.95",
+   "spec": "Sushi spring() in both directions",
+   "delay": "optional delayMs before the shrink begins (0 by default)"
+  },
+  "shake": {
+   "symbol": "ShakeController / rememberShakeController() + ShakeConfig",
+   "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/modifiers/shake/ShakeController.kt"},
+   "what": "Imperative, caller-triggered attention/error animation combining translation, rotation and scale.",
+   "usage": "Not wired into any component by default — it is available for error affordances (e.g. an invalid OTP)."
+  }
+ },
+
+ "component_motion": {
+  "SushiLoader": {"type": "infinite rotation", "detail": "Outer arc sweeps 310 degrees rotating 0->360 over 1000ms linear; inner arc rotates in the OPPOSITE direction (360 - outerAngle - innerAngleOffset) sweeping 90 degrees.", "speed_control": "animationSpeedMultiplier divides the duration"},
+  "SushiShimmer": {"type": "infinite translating gradient", "detail": "A 500px-wide highlight band swept across the content at angleOffset 270 degrees, 1000ms cycle, 50ms inter-cycle delay.", "enter_exit": "enableTransition cross-fades the shimmer against the real content by animating shimmerAlpha with tween(transitionDuration)"},
+  "SushiViewFlipper": {"type": "vertical slide + fade substitution", "detail": "600ms; FlipToTop = new slides in from bottom, old exits to top; FlipToBottom is the inverse. 3000ms dwell between flips. isPlaying pauses the cycle."},
+  "SushiStepper": {"type": "AnimatedContent + animateContentSize", "detail": "Count changes cross-fade with a vertical slide (slideInVertically/slideOutVertically + fadeIn/fadeOut) chosen by increment vs decrement direction; the container width animates via Modifier.animateContentSize as the label swaps between 'ADD' and a numeric count."},
+  "SushiSwitch": {"type": "anchored draggable thumb", "detail": "TweenSpec 100ms for the thumb offset; thumb colour uses animateColorAsState. Positional threshold 0.7, velocity threshold 125dp. The thumb is genuinely draggable, not tap-only."},
+  "SushiIndicator": {"type": "per-variant dot animation", "variants": {"Balloon": "active dot scales up by balloonSizeFactor (default 1.5x)", "Shift": "active dot widens by shiftSizeFactor (default 3x) into a pill, optionally filling with progress", "Spring": "a separate selector dot travels between fixed background dots", "Colored": "active dot swaps colour only, no geometry change"}, "driver": "pagerState.currentPage + currentPageOffsetFraction, so the animation is scroll-linked rather than time-based"},
+  "SushiAnimation": {"type": "Lottie", "playback": {"AutoPlay": {"isPlaying": true, "restartOnPlay": true, "reverseOnRepeat": false, "speed": 1.0, "iterations": 1}, "Progress": "externally driven 0..1 value provider"}, "infinite": "SushiAnimationConstants.IterateForever = Int.MAX_VALUE"},
+  "SushiText": {"type": "none", "detail": "Read-more expansion toggles maxLines with no animation."},
+  "SushiTooltip": {"type": "framework default", "detail": "Positioning is computed by TooltipPositionProviderImpl; Sushi adds no custom enter/exit spec."},
+  "SushiBottomSheet": {"type": "Material3 ModalBottomSheet default", "detail": "Sushi does not override the sheet's animation spec."},
+  "SushiPager": {"type": "Material/Foundation pager fling", "detail": "PagerDefaults.flingBehavior; snapPosition defaults to SnapPosition.Start for the horizontal pager."}
+ },
+
+ "reduced_motion": {
+  "evidence": "SOURCE",
+  "finding": "No reduced-motion / prefers-reduced-motion handling exists anywhere in the repository. Infinite animations (loader, shimmer, view flipper) run unconditionally.",
+  "porting_recommendation": "RECOMMENDED — gate infinite/looping motion on MediaQuery.disableAnimations in Flutter and fall back to a static state."
+ },
+
+ "gestures": {
+  "symbols": ["com.zomato.sushi.compose.gestures.HorizontalDragGestureDetector", "com.zomato.sushi.compose.gestures.TapGestureDetector"],
+  "note": "Low-level gesture helpers used by pagers/switch; they carry no design tokens."
+ }
+}

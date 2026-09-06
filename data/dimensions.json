@@ -1,0 +1,109 @@
+{
+ "$schema_version": "1.0",
+ "design_system": "Sushi (Zomato) — Compose Multiplatform",
+ "evidence": "SOURCE unless a field says otherwise",
+ "unit": "dp unless stated",
+
+ "theme_dimension_object": {
+  "symbol": "SushiDimension",
+  "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/SushiDimension.kt"},
+  "fields": ["spacing (SushiDimension.Spacing — see spacing.json)", "cornerRadius (Dp, default 8dp)"],
+  "observation": "The themeable dimension surface is deliberately TINY: a spacing ramp plus one corner radius. Everything else lives in per-component *Defaults objects. This is a real architectural choice, not an omission."
+ },
+
+ "control_heights": {
+  "button_min_height": {
+   "small": 25, "medium": 32, "large": 48,
+   "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/atoms/button/SushiButtonDefaults.kt", "symbol": "getButtonMinHeight"},
+   "note": "minHeight only — the button is intrinsically sized and grows with content. Small (25) and Medium (32) are BELOW the 48dp touch-target guideline; see foundations/accessibility.md."
+  },
+  "stepper": {
+   "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/components/stepper/StepperDefaults.kt", "symbol": "stepperDimensions"},
+   "sizes": {
+    "Small":   {"width": 72,  "height": 26},
+    "SmallV2": {"width": 82,  "height": 30},
+    "Medium":  {"width": 90,  "height": 32},
+    "Normal":  {"width": 120, "height": 40},
+    "Large":   {"width": 104, "height": 48}
+   },
+   "fallback": {"width": 120, "height": 40},
+   "note": "Fixed width AND height — the stepper is the only component in Sushi with a hard-coded footprint. Normal is wider than Large; Large is taller. Size names do not order monotonically on either axis."
+  },
+  "otp_cell": {"width": 48, "height": 48, "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/components/otptextfield/SushiOTPTextFieldDefaults.kt"}},
+  "checkbox_box": {"dp": 21, "symbol": "SushiCheckBoxDefaults.checkBoxSize",
+                   "effective": {"Mini": "21 x 0.75 = 15.75", "Default": "21 x 0.90 = 18.9"},
+                   "note": "The box is drawn with Modifier.scale(scale).size(21.dp * scale), i.e. scale is applied twice — once to the layout size and once to the draw. Effective drawn size is 21 * scale, effective layout size is 21 * scale."},
+  "radio_button": {"dp": 21, "symbol": "SushiRadioButtonDefaults.radioButtonSize"},
+  "switch": {
+   "declared_default": {"dp": 21, "symbol": "SushiSwitchDefaults.switchSize"},
+   "actual_track": {"width": 34, "stroke_width": 14, "symbol": "SwitchImpl TrackWidth / TrackStrokeWidth"},
+   "thumb_diameter": 20,
+   "thumb_path_length": 14,
+   "internal_padding": 2,
+   "thumb_ripple_radius": 24,
+   "note": "SushiSwitchDefaults.switchSize (21dp) is declared but the drawn switch is governed by SwitchImpl's own constants (34x20). Treat 34x20 as the real geometry."
+  },
+  "rating_star": {"dp": 20, "symbol": "SushiRatingBarDefaults.startSize", "count_default": 5, "gap": 10},
+  "loader_min_size": {"dp": 50, "symbol": "SushiLoaderDefaults.minSize",
+                      "geometry": "stroke = min(w,h)/13; outer arc = full draw area; inner arc = 0.71 x outer"}
+ },
+
+ "icon_sizes": {
+  "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/atoms/icon/SushiIconSize.kt", "symbol": "SushiIconSize"},
+  "unit": "sp (icons are font glyphs, so they scale with text)",
+  "scale": {"Size50": 10, "Size100": 12, "Size200": 13, "Size300": 14, "Size400": 16, "Size500": 18, "Size600": 20, "Size700": 22, "Size800": 25, "Size900": 28},
+  "default": {"token": "Size100", "sp": 12, "symbol": "SushiIconDefaults.size"},
+  "dp_escape_hatch": "Dp.asIconSizeSpec() converts a Dp to sp at composition time via toSp()",
+  "contextual_defaults": {
+   "button_small": 13, "button_medium": 14, "button_large": 18,
+   "button_override": "If props.fontType is set, the icon size follows that style's fontSize instead of the size lookup",
+   "tag_nano": 10, "tag_tiny": 12, "tag_small": 13, "tag_medium": 14, "tag_large": 16, "tag_extraLarge": 16,
+   "stepper_small": "Size100 (12sp)", "stepper_smallV2": "Size100", "stepper_medium": "Size100", "stepper_normal": "Size300 (14sp)", "stepper_large": "Size500 (18sp)"
+  }
+ },
+
+ "widths": {
+  "tooltip_max_width": {"formula": "0.8 x container width", "symbol": "SushiTooltipDefaults.maxWidth"},
+  "tooltip_caret": {"width": 16, "height": 8, "symbol": "SushiTooltipDefaults.caretSize"},
+  "tooltip_shape_pointer_default": {"width": 24, "height": 12, "symbol": "TooltipShape default pointerWidth/pointerHeight",
+                                    "note": "TooltipShape's own pointer defaults (24x12) differ from SushiTooltipDefaults.caretSize (16x8). They are two separate mechanisms."},
+  "shimmer_gradient_width": {"value": 500, "unit": "px (float)", "symbol": "SushiShimmerDefaults.Width"}
+ },
+
+ "divider_thickness": {
+  "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/atoms/separator/SushiDividerDefaults.kt", "symbol": "getDividerHeight"},
+  "by_type": {
+   "Straight": 1, "Dashed": 1, "DashedMedium": 1,
+   "StraightThick": 8,
+   "Dotted": 3, "DottedSpaced": 0.8,
+   "Vertical": 1, "VerticalDotted": 3,
+   "ZigZag": "type.height ?: 24"
+  },
+  "note": "For Dotted/DottedSpaced the 'height' is the stroke width of a round-capped dashed line, so it reads as dot diameter, not line thickness."
+ },
+
+ "elevation_values": {
+  "card_default": 0,
+  "tooltip_container": 3,
+  "dropdown_shadow": 3,
+  "dropdown_tonal": 0,
+  "bottom_sheet_tonal": 0,
+  "switch_thumb_default": 1,
+  "switch_thumb_pressed": 6,
+  "note": "See foundations/elevation.md — Sushi's elevation vocabulary is extremely shallow (0 / 3) plus Material-inherited switch thumb values."
+ },
+
+ "touch_targets": {
+  "evidence": "SOURCE",
+  "finding": "Sushi actively DISABLES Material's minimum interactive size. ButtonImpl and SushiCheckBox both wrap their content in `CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp)`.",
+  "consequence": "Nothing in Sushi guarantees a 48dp target. Small button (25dp), Medium button (32dp), Small stepper (26dp) and Mini checkbox (~16dp drawn) are all below it.",
+  "rationale_inferred": "Sushi is built for dense commerce/listing UI where a 48dp floor would wreck the layout; the responsibility for expanding the hit area is pushed onto the caller.",
+  "porting_rule": "A Flutter port MUST re-introduce an explicit touch-target expansion at the call site (see flutter/flutter-porting-guide.md), or it will ship an accessibility regression."
+ },
+
+ "media": {
+  "image_defaults": {"contentScale": "Fit", "alignment": "Center", "alpha": 1.0, "colorFilter": null,
+                     "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/atoms/image/SushiImageDefaults.kt"}},
+  "sizing_model": "SushiImageProps exposes width, height, aspectRatio and scaleFactor. No fixed image sizes are defined by the design system — media sizing is a caller/product decision."
+ }
+}

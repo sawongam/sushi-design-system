@@ -1,0 +1,113 @@
+{
+ "$schema_version": "1.0",
+ "design_system": "Sushi (Zomato) — Compose Multiplatform",
+ "evidence": "SOURCE unless a field says otherwise",
+ "source": {
+  "primitives": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/Dimen.kt", "symbol": "SushiSpacing*"},
+  "theme_object": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/SushiDimension.kt", "symbol": "SushiDimension.Spacing"},
+  "accessor": "SushiTheme.dimens.spacing.<name>"
+ },
+
+ "unit": "dp",
+
+ "base_unit": {
+  "value": null,
+  "statement": "Sushi does NOT use a single multiplier grid. The scale is a hand-picked, named T-shirt ramp, not 4pt or 8pt steps.",
+  "evidence": "SOURCE",
+  "detail": "Values are 0,1,2,4,6,8,10,12,16,24,32. That includes 1, 2, 6 and 10 — none of which are multiples of 4 or 8 in a way that would fall out of a strict grid. 12 (not 8 or 16) is the page-side default.",
+  "for_porters": "Do not 'clean up' this ramp to a 4pt grid. The 1/2/6 steps are load-bearing: 1dp = hairline borders, 2dp = icon-to-text gap in medium buttons, 6dp = medium tag padding."
+ },
+
+ "scale": [
+  {"name": "femto",  "symbol": "SushiSpacingFemto",  "dp": 0,  "kdoc": "No spacing"},
+  {"name": "pico",   "symbol": "SushiSpacingPico",   "dp": 1,  "kdoc": "Minimal spacing"},
+  {"name": "nano",   "symbol": "SushiSpacingNano",   "dp": 2,  "kdoc": "Very small spacing"},
+  {"name": "micro",  "symbol": "SushiSpacingMicro",  "dp": 4,  "kdoc": "Small spacing"},
+  {"name": "mini",   "symbol": "SushiSpacingMini",   "dp": 6,  "kdoc": "Medium-small spacing"},
+  {"name": "macro",  "symbol": "SushiSpacingMacro",  "dp": 8,  "kdoc": "Medium spacing"},
+  {"name": "large",  "symbol": "SushiSpacingLarge",  "dp": 10, "kdoc": "Medium-large spacing"},
+  {"name": "base",   "symbol": "SushiSpacingBase",   "dp": 12, "kdoc": "Standard spacing"},
+  {"name": "extra",  "symbol": "SushiSpacingExtra",  "dp": 16, "kdoc": "Large spacing"},
+  {"name": "loose",  "symbol": "SushiSpacingLoose",  "dp": 24, "kdoc": "Extra-large spacing"},
+  {"name": "alone",  "symbol": "SushiSpacingAlone",  "dp": 32, "kdoc": "Maximum spacing"}
+ ],
+
+ "naming_convention": {
+  "evidence": "SOURCE",
+  "system": "SI-prefix-inspired ramp for the small end (femto < pico < nano < micro), then descriptive names for the working range (mini, macro, large, base, extra, loose, alone).",
+  "warning_for_porters": "The ordering is NOT intuitive from the names alone. 'macro' (8) is SMALLER than 'large' (10), which is smaller than 'base' (12). 'base' is not the base unit — it is the page-side default. Port the numbers, and consider renaming to an ordered scheme (see flutter/recommended-flutter-architecture.md)."
+ },
+
+ "semantic_aliases": [
+  {"name": "pageSide",      "symbol": "SushiSpacingPageSide",      "dp": 12, "aliases": "base",  "purpose": "Standard screen/page horizontal margin"},
+  {"name": "between",       "symbol": "SushiSpacingBetween",       "dp": 4,  "aliases": "micro", "purpose": "Standard gap between sibling items"},
+  {"name": "betweenLarge",  "symbol": "SushiSpacingBetweenLarge",  "dp": 6,  "aliases": "mini",  "purpose": "Larger gap between sibling items"},
+  {"name": "betweenSmall",  "symbol": "SushiSpacingBetweenSmall",  "dp": 2,  "aliases": "nano",  "purpose": "Tighter gap between sibling items"}
+ ],
+
+ "observed_usage": {
+  "evidence": "SOURCE — collected from component implementations",
+  "screen_margin": {"dp": 12, "token": "pageSide", "note": "The sample app applies SushiTheme.dimens.spacing.base to screen content."},
+  "button_content_padding": {
+   "small":  {"horizontal_token": "extra", "horizontal_dp": 16, "vertical_token": "mini",  "vertical_dp": 6},
+   "medium": {"horizontal_token": "extra", "horizontal_dp": 16, "vertical_token": "macro", "vertical_dp": 8},
+   "large":  {"horizontal_token": "extra", "horizontal_dp": 16, "vertical_token": "macro", "vertical_dp": 8},
+   "note": "Horizontal padding is a constant 16dp across all three sizes; only vertical padding and minHeight change.",
+   "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/atoms/button/SushiSurfaceButtonImpl.kt"}
+  },
+  "button_icon_gap": {
+   "small": {"token": "pico", "dp": 1}, "medium": {"token": "nano", "dp": 2}, "large": {"token": "micro", "dp": 4},
+   "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/atoms/button/SushiButtonDefaults.kt", "symbol": "getButtonIconPadding"}
+  },
+  "text_icon_gap": {
+   "prefix": {"token": "micro", "dp": 4}, "suffix": {"token": "micro", "dp": 4},
+   "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/atoms/text/SushiTextDefaults.kt"}
+  },
+  "tag_content_padding": {
+   "extraLarge": {"vertical_token": "base",  "vertical_dp": 12, "horizontal_token": "extra", "horizontal_dp": 16},
+   "large":      {"all_token": "macro", "all_dp": 8},
+   "medium":     {"all_token": "mini",  "all_dp": 6},
+   "small":      {"all_token": "micro", "all_dp": 4},
+   "tiny":       {"vertical_token": "femto", "vertical_dp": 0, "horizontal_token": "nano", "horizontal_dp": 2},
+   "nano":       {"vertical_token": "femto", "vertical_dp": 0, "horizontal_token": "nano", "horizontal_dp": 2},
+   "capsule_rule": "For Capsule and CapsuleOutline types, horizontal padding is multiplied by 1.5 so the pill reads as a pill rather than a squashed rectangle.",
+   "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/atoms/tag/SushiTagUtils.kt", "symbol": "getTagPaddingForSize"}
+  },
+  "tag_icon_gap": {"rule": "Defaults to the tag's own left content padding (iconSpacing ?: contentPadding.left)"},
+  "selection_control_padding": {
+   "checkbox": {"token": "macro", "dp": 8}, "radio": {"token": "macro", "dp": 8}, "switch": {"token": "extra", "dp": 16},
+   "note": "This is the gap between the control and its label, applied on the side facing the label (direction-aware)."
+  },
+  "selection_control_text_padding": {
+   "primary_text": {"top_token": "mini", "top_dp": 6, "bottom_token": "mini", "bottom_dp": 6},
+   "sub_text": {"top_token": "nano", "top_dp": 2, "bottom_token": "mini", "bottom_dp": 6}
+  },
+  "bottom_sheet_internal": {"section_gap_token": "base", "section_gap_dp": 12, "grabber_height_token": "base", "grabber_height_dp": 12},
+  "snackbar": {"content_padding_token": "mini", "content_padding_dp": 6, "corner_token": "large", "corner_dp": 10},
+  "indicator_dot_spacing": {"token": "base", "dp": 12, "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/atoms/indicators/SushiIndicator.kt"}},
+  "rating_star_gap": {"dp": 10, "note": "Hard-coded 10dp in SushiRatingBarDefaults.betweenSpacing — equals the 'large' token but is not expressed through the theme."},
+  "otp_item_spacing": {"dp": 8, "note": "Hard-coded in SushiOTPTextFieldDefaults.itemSpacing"},
+  "tooltip_anchor_gap": {"dp": 4, "note": "SpacingBetweenTooltipAndAnchor"},
+  "tooltip_content_padding": {"dp": 4, "note": "Default PaddingValues(4.dp)"},
+  "sample_app_grid_gap": {"dp": 12, "token": "base", "note": "Arrangement.spacedBy(SushiTheme.dimens.spacing.base) both axes"}
+ },
+
+ "hard_coded_leaks": {
+  "evidence": "SOURCE",
+  "description": "Some component dimensions bypass SushiTheme.dimens and use literal dp. A port should decide whether to promote these into tokens.",
+  "examples": [
+   {"value": "10.dp", "where": "SushiRatingBarDefaults.betweenSpacing"},
+   {"value": "8.dp",  "where": "SushiOTPTextFieldDefaults.itemSpacing"},
+   {"value": "4.dp",  "where": "SushiTooltip SpacingBetweenTooltipAndAnchor / contentPadding"},
+   {"value": "10.dp", "where": "SushiDropDown item horizontal padding"},
+   {"value": "0.7.dp","where": "SushiStepper border width"},
+   {"value": "0.5.dp","where": "SushiBottomSheet internal HorizontalDivider thickness"},
+   {"value": "2.dp",  "where": "SwitchImpl DefaultSwitchPadding"}
+  ]
+ },
+
+ "customisation": {
+  "how": "SushiDimension.Spacing is a data class with a default for every field; sushiDimension(spacing = SushiDimension.Spacing(base = 16.dp)) re-skins density globally.",
+  "what_it_does_NOT_cover": "Component-internal hard-coded dp (see hard_coded_leaks) and per-size lookup tables such as button minHeight or stepper Dimensions."
+ }
+}

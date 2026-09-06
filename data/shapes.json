@@ -1,0 +1,114 @@
+{
+ "$schema_version": "1.0",
+ "design_system": "Sushi (Zomato) — Compose Multiplatform",
+ "evidence": "SOURCE unless a field says otherwise",
+
+ "theme_token": {
+  "symbol": "SushiCornerRadius / SushiTheme.dimens.cornerRadius",
+  "dp": 8,
+  "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/Dimen.kt", "symbol": "SushiCornerRadius"},
+  "IMPORTANT": "This is the ONLY corner-radius value exposed through the theme, and almost no component actually reads it. Components either hard-code a radius in their *Defaults object or derive one from a spacing token. Treat SushiTheme.dimens.cornerRadius as a hook for consumer code, not as the source of Sushi's own radii."
+ },
+
+ "no_named_shape_scale": {
+  "evidence": "SOURCE",
+  "statement": "Sushi ships NO Shapes object (no small/medium/large shape scale, no SushiShapes type). SushiTheme forwards MaterialTheme.shapes unchanged to the wrapped MaterialTheme.",
+  "consequence": "Shape is a per-component decision, not a foundation token set. The observed radii below are the de-facto scale.",
+  "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/Theme.kt", "symbol": "SushiTheme() -> MaterialTheme(shapes = MaterialTheme.shapes)"}
+ },
+
+ "observed_radius_scale": {
+  "evidence": "SOURCE — aggregated from component Defaults",
+  "values_dp": [3, 4, 6, 8, 10, 12, 20, 28, 30],
+  "bindings": [
+   {"dp": 3,  "where": "SushiTag — Rounded / RoundedOutline / RoundedDashed (all sizes except Nano)", "symbol": "getTagCornerRadiusForType"},
+   {"dp": 4,  "where": "SushiTag — Rounded when size == Nano", "symbol": "getTagCornerRadiusForType"},
+   {"dp": 4,  "where": "SushiDropDown container", "symbol": "SushiDropDown default shape"},
+   {"dp": 6,  "where": "SushiStepper size == Small (spacing.mini)", "symbol": "rememberDefaultStepperShape"},
+   {"dp": 8,  "where": "SushiButton (all types/sizes)", "symbol": "SushiButtonDefaults.shape"},
+   {"dp": 8,  "where": "SushiOTPTextField cell", "symbol": "SushiOTPTextFieldDefaults.otpTextFieldShape"},
+   {"dp": 8,  "where": "SushiStepper, all sizes except Small (spacing.macro)", "symbol": "rememberDefaultStepperShape"},
+   {"dp": 10, "where": "SushiSnackbar container (spacing.large)", "symbol": "SushiSnackbar"},
+   {"dp": 12, "where": "SushiCard default (spacing.base)", "symbol": "SushiCard shape param default"},
+   {"dp": 12, "where": "SushiTextField container", "symbol": "SushiTextFieldDefaults.shape"},
+   {"dp": 12, "where": "SushiTooltip container", "symbol": "SushiTooltipDefaults.containerShape"},
+   {"dp": 12, "where": "SushiAlertDialog container (spacing.base)", "symbol": "SushiAlertDialog"},
+   {"dp": 20, "where": "Shimmer 'Shape' type default", "symbol": "SushiShimmerType.Shape(shape = RoundedCornerShape(20.dp))"},
+   {"dp": 28, "where": "SushiBottomSheet top corners only (topStart/topEnd)", "symbol": "SushiBottomSheet"},
+   {"dp": 30, "where": "SushiTag — Capsule / CapsuleOutline / CapsuleDashed (pill)", "symbol": "getTagCornerRadiusForType"}
+  ],
+  "reading": "Two clusters. Compact inline chrome (tags, dropdown, small stepper) sits at 3-6dp. Everything the user reads as a 'surface' — button, card, field, tooltip, dialog — sits at 8-12dp. Overlays that meet the screen edge go larger (28dp bottom sheet).",
+  "evidence_for_reading": "INFERRED"
+ },
+
+ "pill_and_circle": {
+  "pill": {"mechanism": "RoundedCornerShape(30.dp) — a fixed large radius, NOT CornerSize(50%)",
+           "consequence": "A Sushi 'capsule' is only a true pill while the element is <= 60dp tall. Above that it reads as a heavily rounded rectangle.",
+           "where": "SushiTag Capsule variants"},
+  "circle": {"mechanism": "CircleShape", "where": "Indicator dots (DotGraphic.shape default), Switch thumb"},
+  "percent_squircle": {"mechanism": "SquircleShape(percent = 100) produces a fully-rounded squircle"}
+ },
+
+ "custom_shapes": {
+  "squircle": {
+   "symbol": "SquircleShape",
+   "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/shapes/squircle/SquircleShape.kt"},
+   "what": "iOS-style continuous-curvature rounded rectangle built from cubic Bezier segments rather than circular arcs.",
+   "factories": ["SquircleShape(percent: Int = 100)", "SquircleShape(radius: Dp)", "SquircleShape(radius: Float /*px*/)", "SquircleShape(topStart, topEnd, bottomStart, bottomEnd) in Int %, Dp or Float px", "SquircleShape(topStartCorner: CornerSize, …)"],
+   "smoothing": {
+    "symbol": "SquircleCornerSmoothing",
+    "values": {"None": 0.55, "Small": 0.67, "Medium": 0.72, "High": 0.8, "Full": 1.0},
+    "default": "Medium (0.72)",
+    "semantics": "0.55 degenerates to a plain RoundedCornerShape; 1.0 is a fully pronounced squircle."
+   },
+   "used_by": "SushiStepper previews and app code. Not the default for any shipped component — it is an opt-in expressive shape."
+  },
+  "ticket": {
+   "symbol": "TicketShape",
+   "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/shapes/ticket/TicketShape.kt"},
+   "params": {"circleRadius": "Float (pixels, not Dp)", "offsetPercentFromTop": "0.0..1.0 — vertical position of the notches"},
+   "what": "Rectangle with a semi-circular notch cut from the left and right edges at the same height. Coupon / voucher / boarding-pass affordance.",
+   "asymmetric": true,
+   "commerce_relevance": "The one shape in Sushi that exists purely for a commerce concept (offers/coupons). See patterns/food-commerce.md."
+  },
+  "tooltip": {
+   "symbol": "TooltipShape",
+   "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/shapes/tooltip/TooltipShape.kt"},
+   "params": {"corners": "topStart/topEnd/bottomEnd/bottomStart as CornerSize", "pointerWidth": "24dp default", "pointerHeight": "12dp default", "pointerPosition": "Top | Bottom | Left | Right", "pointerBias": "0.0 start .. 0.5 centre .. 1.0 end"},
+   "what": "Rounded rectangle with an integrated triangular pointer, so container and caret are ONE path — which is what makes a single continuous border around a tooltip possible.",
+   "corner_clamping": "If topStart+bottomStart (or topEnd+bottomEnd) exceeds the min dimension, both are scaled down proportionally."
+  },
+  "caret": {
+   "symbol": "DefaultTooltipCaretShape",
+   "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/components/tooltip/base/BaseSushiTooltip.kt"},
+   "size": {"width": 16, "height": 8},
+   "opt_out": "SushiTooltipDefaults.noCaretShape renders an empty rect",
+   "note": "SushiTooltipDefaults.caretSize (16x8) and TooltipShape's own pointer defaults (24x12) are two separate mechanisms with different numbers."
+  }
+ },
+
+ "corner_config": {
+  "symbol": "CornerConfig",
+  "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/CornerConfig.kt"},
+  "what": "Nullable per-corner Dp holder (topStart/topEnd/bottomEnd/bottomStart) that composes additively.",
+  "operations": ["CornerConfig? + CornerConfig -> per-corner sum", "CornerConfig? + Dp -> uniform inflation of every corner", "CornerConfig.toShape(defaultRadius) -> RoundedCornerShape, null corners falling back to defaultRadius"],
+  "why_it_matters": "The `+ Dp` operator is how nested rounded surfaces stay concentric: an outer container's radius = inner radius + the padding between them. Port this helper, not just the values."
+ },
+
+ "clipping_rules": {
+  "buttons": "SushiSurfaceButtonImpl applies Modifier.clip(shape) BEFORE .clickable, so the ripple is clipped to the button shape.",
+  "text_button": "SushiTextButton does not clip and passes indication = null — a Text button has no ripple and no clipped surface.",
+  "cards": "SushiCard delegates clipping to Material3 Card via its shape param; the border is drawn by Modifier.border(BorderSpec) outside it.",
+  "border_shape_must_match": "BorderSpec carries its own `shape`. For non-rectangular shapes (Ticket, Squircle) the caller must pass the SAME shape to both the surface and the BorderSpec, otherwise outline and fill diverge. The SushiCard ticket preview does exactly this.",
+  "partial_clip_modifier": {"symbol": "Modifier.clip(percentage, ClipDirection)", "directions": ["Start", "End", "Top", "Bottom"], "use": "partial-reveal / progress-fill effects"}
+ },
+
+ "porting_notes": {
+  "evidence": "RECOMMENDED",
+  "rounded_rect": "RoundedCornerShape(dp) -> BorderRadius.circular(dp) / RoundedRectangleBorder",
+  "per_corner": "Compose uses start/end (RTL-aware); Flutter's BorderRadius.only uses left/right. Use BorderRadiusDirectional to preserve RTL behaviour.",
+  "squircle": "Flutter has no built-in continuous-corner shape matching SquircleCornerSmoothing. Either implement a custom ShapeBorder with the same Bezier smoothing factor, or accept BorderRadius and document the divergence. Do not silently substitute ContinuousRectangleBorder — its curvature is a different function.",
+  "ticket": "Custom ShapeBorder using Path.combine(PathOperation.difference, rect, circles), or an even-odd path.",
+  "tooltip": "Custom ShapeBorder that emits container + pointer as one Path so the border stroke stays continuous."
+ }
+}

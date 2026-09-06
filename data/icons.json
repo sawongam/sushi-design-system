@@ -1,0 +1,5939 @@
+{
+ "$schema_version": "1.0",
+ "evidence": "SOURCE",
+ "source": {
+  "file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/atoms/icon/SushiIconCodes.kt",
+  "symbol": "SushiIconCodes",
+  "generated_by": "dev-tools/wasabi (Main.kt) from a Fontello-style config.json",
+  "note": "File header states 'Generated file. DO NOT EDIT.'"
+ },
+ "font": {
+  "family": "Wasabicons",
+  "asset": "sushi/sushi-compose/src/commonMain/composeResources/font/wasabicons.ttf",
+  "rendering": "Icons are glyphs in an icon font rendered through a Text composable; codepoint hex string -> Char via SushiIconCode.parsedValue"
+ },
+ "counts": {
+  "total_icons": 1179,
+  "distinct_codepoints": 1179,
+  "by_inferred_category": {
+   "uncategorised": 281,
+   "navigation_and_chevrons": 144,
+   "commerce_and_payments": 138,
+   "status_and_feedback": 121,
+   "social_and_communication": 121,
+   "delivery_and_logistics": 87,
+   "layout_and_ui": 74,
+   "food_and_dining": 71,
+   "rating_and_emotion": 66,
+   "media_and_files": 45,
+   "user_and_account": 31
+  },
+  "by_style_suffix": {
+   "(none)": 963,
+   "fill": 86,
+   "line": 50,
+   "circle": 42,
+   "outline": 21,
+   "thick": 16,
+   "sharp": 1
+  }
+ },
+ "category_note": "category_inferred is INFERRED from the icon's name tokens. The repository does NOT ship an official icon taxonomy.",
+ "icons": [
+  {
+   "name": "IconBookTable",
+   "codepoint": "e800",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconDelivery",
+   "codepoint": "e801",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconBellFill",
+   "codepoint": "e802",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconBell",
+   "codepoint": "e803",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconBackThick",
+   "codepoint": "e804",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconInfoLine",
+   "codepoint": "e805",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconLogout",
+   "codepoint": "e807",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconLanguage1",
+   "codepoint": "e808",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSquare",
+   "codepoint": "e809",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconSquareCheck",
+   "codepoint": "e80a",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconIdInfinity",
+   "codepoint": "e80b",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconIdUnlimited",
+   "codepoint": "e80c",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconOk",
+   "codepoint": "e80d",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconDoubleTick",
+   "codepoint": "e80e",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconSingleTick",
+   "codepoint": "e80f",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconLink",
+   "codepoint": "e810",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconPayDollar",
+   "codepoint": "e811",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconPayRupee",
+   "codepoint": "e812",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconArrowUpCircle",
+   "codepoint": "e813",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconBuilding",
+   "codepoint": "e827",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconLockLine",
+   "codepoint": "e826",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconTrophy",
+   "codepoint": "e825",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconChevronUpLarge",
+   "codepoint": "e824",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconChevronLeftLarge",
+   "codepoint": "e823",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconChevronRightLarge",
+   "codepoint": "e822",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconChevronDownLarge",
+   "codepoint": "e821",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconSend",
+   "codepoint": "e820",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconDragLine",
+   "codepoint": "e81f",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconCoomments",
+   "codepoint": "e81e",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconBookmarkLine",
+   "codepoint": "e81d",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconEmoWink2",
+   "codepoint": "e81c",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconEmoWink",
+   "codepoint": "e81b",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconEmoSleep",
+   "codepoint": "e81a",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconEmoLaugh",
+   "codepoint": "e819",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconEmoHappy",
+   "codepoint": "e818",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconEmoGrin",
+   "codepoint": "e817",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconEmoCry",
+   "codepoint": "e816",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconPlugInLine2",
+   "codepoint": "e815",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconPlugInLine",
+   "codepoint": "e814",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconPoundLine",
+   "codepoint": "e994",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconPoundFill",
+   "codepoint": "e993",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconLiraLine",
+   "codepoint": "e992",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconEuroLine",
+   "codepoint": "e990",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconEuroFill",
+   "codepoint": "e8d2",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconDollarLine",
+   "codepoint": "e8d3",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconDollarFill",
+   "codepoint": "e8d4",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconUserFill",
+   "codepoint": "ec87",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconTickets",
+   "codepoint": "ec86",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconSpoonForkLine",
+   "codepoint": "ec85",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconSpeakerOnFill",
+   "codepoint": "ec84",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconShowCard",
+   "codepoint": "ec83",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconRightArrow",
+   "codepoint": "ec82",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconRankings",
+   "codepoint": "ec80",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPending",
+   "codepoint": "ec7f",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMicrophone",
+   "codepoint": "ec7e",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconLightningLine",
+   "codepoint": "ec7d",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconLightningFill",
+   "codepoint": "ec7c",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconInsurance",
+   "codepoint": "ec7b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconImageBox",
+   "codepoint": "ec7a",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconHelpSquare",
+   "codepoint": "ec79",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconFilterLine",
+   "codepoint": "ec78",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconExpand",
+   "codepoint": "ec77",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMultiply",
+   "codepoint": "e986",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPercent",
+   "codepoint": "e987",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPlus1",
+   "codepoint": "e988",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMinus",
+   "codepoint": "e989",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDivision",
+   "codepoint": "e98a",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDivide",
+   "codepoint": "e98b",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconEqual",
+   "codepoint": "e98c",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconEnable",
+   "codepoint": "e98d",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconOfficeBag",
+   "codepoint": "e98e",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconPencilEdit",
+   "codepoint": "e98f",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconArrowUpDown",
+   "codepoint": "ec6d",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconBlock",
+   "codepoint": "ec6e",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconCallEnd",
+   "codepoint": "ec6f",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconCallFill",
+   "codepoint": "ec70",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconCash",
+   "codepoint": "ec71",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconCloudOffline",
+   "codepoint": "ec73",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconClock",
+   "codepoint": "ec72",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconCloudOnline",
+   "codepoint": "ec74",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconEmergency",
+   "codepoint": "ec75",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconExclamationOnly",
+   "codepoint": "ec76",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconFingerDrag",
+   "codepoint": "e984",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconCarOutline",
+   "codepoint": "e982",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconCrop",
+   "codepoint": "e980",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconAtTheRate",
+   "codepoint": "e97f",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFlashAuto",
+   "codepoint": "e97e",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMagicWand",
+   "codepoint": "e97d",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconCameraRotate",
+   "codepoint": "e97c",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconLevel",
+   "codepoint": "e97b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFlashOnly",
+   "codepoint": "e97a",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFlashNo",
+   "codepoint": "e979",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPriceTag",
+   "codepoint": "e978",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconCrown",
+   "codepoint": "e977",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconRotate",
+   "codepoint": "e976",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWhatsapp",
+   "codepoint": "e975",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconWhatsappFill",
+   "codepoint": "e974",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconShareBox",
+   "codepoint": "e973",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconCurrentLocationArrow",
+   "codepoint": "e972",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconFoodBowl",
+   "codepoint": "e971",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconFoodBag",
+   "codepoint": "e970",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconBurger",
+   "codepoint": "e96f",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconCheckLineThin",
+   "codepoint": "e95b",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconProIconFill",
+   "codepoint": "e95c",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconProIconLine",
+   "codepoint": "e95d",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconForkSpoon",
+   "codepoint": "e95e",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconCollectionCard",
+   "codepoint": "e95f",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconStore",
+   "codepoint": "e960",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconZomatoCurrencyFill",
+   "codepoint": "e961",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconZomatoCurrency",
+   "codepoint": "e962",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconProIconThick",
+   "codepoint": "e963",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconDoubleQuoteDown",
+   "codepoint": "e964",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconDoubleQuoteUp",
+   "codepoint": "e965",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconWifiRouter",
+   "codepoint": "e966",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMicrophoneFill",
+   "codepoint": "e967",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconLocationPin",
+   "codepoint": "e968",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconPreciseLocation",
+   "codepoint": "e969",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconPlayOutline",
+   "codepoint": "e96a",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconCar",
+   "codepoint": "e96b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFoodPlatterFill",
+   "codepoint": "e96c",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconFoodPlatter",
+   "codepoint": "e96d",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconWallet",
+   "codepoint": "e96e",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconCrossLineThin",
+   "codepoint": "e95a",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconCopy",
+   "codepoint": "e959",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconCall",
+   "codepoint": "e958",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconHealthyHeart",
+   "codepoint": "e995",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconDeliveryLine",
+   "codepoint": "e996",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconStreamZ",
+   "codepoint": "e947",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconUpArrowCircleFill",
+   "codepoint": "e933",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconYoutubeCircle",
+   "codepoint": "e91f",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconAppstoreFill",
+   "codepoint": "e90b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSmileyVeryHappyFill",
+   "codepoint": "e8f7",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconHeartHand",
+   "codepoint": "e8c8",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconInfinityCircle",
+   "codepoint": "e8b4",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconIdMenu",
+   "codepoint": "e8a0",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconChat",
+   "codepoint": "e88c",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconGear",
+   "codepoint": "e878",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconSoundOn",
+   "codepoint": "e864",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDiningTable",
+   "codepoint": "e850",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconHygieneShield",
+   "codepoint": "e83c",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconHomeLine",
+   "codepoint": "e828",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconHotelBed",
+   "codepoint": "e829",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconOfficeBagThin",
+   "codepoint": "e82a",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconReportFlag",
+   "codepoint": "e82b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconExclamationTriangleLine",
+   "codepoint": "e82c",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconIdeaBulb",
+   "codepoint": "e82d",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconPauseCircle",
+   "codepoint": "e82e",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconExclamation",
+   "codepoint": "e82f",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMerCancel",
+   "codepoint": "e830",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMerPause",
+   "codepoint": "e831",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconMerReset",
+   "codepoint": "e832",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconGearThick",
+   "codepoint": "e833",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconNotificationLine",
+   "codepoint": "e834",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconTrendingCircleFill",
+   "codepoint": "e835",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconTrendingCircleLine",
+   "codepoint": "e836",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconTrendingLine",
+   "codepoint": "e837",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconGoldTag",
+   "codepoint": "e838",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconFollowedFill",
+   "codepoint": "e839",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFollow",
+   "codepoint": "e83a",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFollowed",
+   "codepoint": "e83b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSearchCircle",
+   "codepoint": "e84f",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconOfficeBuilding",
+   "codepoint": "e84e",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconStarBox",
+   "codepoint": "e84d",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconCircleMinus",
+   "codepoint": "e84c",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconHealth",
+   "codepoint": "e84b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSaturation",
+   "codepoint": "e84a",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconContrast",
+   "codepoint": "e849",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconBrightness",
+   "codepoint": "e848",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconPolice",
+   "codepoint": "e847",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconTicket",
+   "codepoint": "e846",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconTickLarge",
+   "codepoint": "e845",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconEyeOpen",
+   "codepoint": "e844",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconEyeClose",
+   "codepoint": "e843",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconSafteySheild",
+   "codepoint": "e842",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconRefreshThick",
+   "codepoint": "e841",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconBlackDot",
+   "codepoint": "e840",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconCalender",
+   "codepoint": "e83f",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPhoneLine",
+   "codepoint": "e83e",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconHyperpure",
+   "codepoint": "e83d",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconQrCode2",
+   "codepoint": "e851",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconOrderHistory2",
+   "codepoint": "e865",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconInfo",
+   "codepoint": "e879",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconInvitePeople",
+   "codepoint": "e88d",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconIdRupee",
+   "codepoint": "e8a1",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconOrderBagFill",
+   "codepoint": "e8b5",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconCloudRain",
+   "codepoint": "e8c9",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSmileyVeryHappy",
+   "codepoint": "e8f8",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconFacebookCircle",
+   "codepoint": "e90c",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconYoutubeFill",
+   "codepoint": "e920",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconDownArrowCircleFill",
+   "codepoint": "e934",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconFeed",
+   "codepoint": "e948",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconBookmarkStack",
+   "codepoint": "e949",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconBookmarkAdd",
+   "codepoint": "e94a",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconShareFill",
+   "codepoint": "e94b",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconShare",
+   "codepoint": "e94c",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconCameraAdd",
+   "codepoint": "e94f",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconStarHalf",
+   "codepoint": "e950",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconStarAdd",
+   "codepoint": "e951",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconBookmarkAddFill",
+   "codepoint": "e952",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconBookmarkFill",
+   "codepoint": "e953",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconHeart",
+   "codepoint": "e954",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconHeartEmpty",
+   "codepoint": "e955",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconDirectionLine",
+   "codepoint": "e956",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconDirection",
+   "codepoint": "e957",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconVideoTv",
+   "codepoint": "e946",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconGold",
+   "codepoint": "e945",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconExplore",
+   "codepoint": "e944",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconUsers",
+   "codepoint": "e943",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconCommuities3Face",
+   "codepoint": "e942",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDinning",
+   "codepoint": "e941",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconCommunitiesCircles",
+   "codepoint": "e940",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconContactlessDining",
+   "codepoint": "e93f",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconCrossCircle",
+   "codepoint": "e93e",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconCrossCircleFill",
+   "codepoint": "e93d",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconCheckCircle",
+   "codepoint": "e93c",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconCheckCircleFill",
+   "codepoint": "e93b",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconPlusCircle",
+   "codepoint": "e93a",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconPlusCircleFill",
+   "codepoint": "e939",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconDownArrowCircle",
+   "codepoint": "e938",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconUpArrowCircle",
+   "codepoint": "e937",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconNextArrowCircle",
+   "codepoint": "e936",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconBackArrowCircle",
+   "codepoint": "e935",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconCross",
+   "codepoint": "e921",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconFacebookFill",
+   "codepoint": "e90d",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconOfferLine",
+   "codepoint": "e8f9",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconZPay",
+   "codepoint": "e8ca",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconOfferDiscount",
+   "codepoint": "e8b6",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconVideoLine",
+   "codepoint": "e8a2",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconTimeFill",
+   "codepoint": "e87a",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMenuLine",
+   "codepoint": "e866",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconFlashOn",
+   "codepoint": "e852",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFlashOff",
+   "codepoint": "e853",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconStarBoxLine",
+   "codepoint": "e854",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconAttachment",
+   "codepoint": "e855",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconScan",
+   "codepoint": "e856",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconAlcoholLine",
+   "codepoint": "e857",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconGroceryLine",
+   "codepoint": "e858",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconBellFillRang",
+   "codepoint": "e859",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconDown",
+   "codepoint": "e85a",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconUp",
+   "codepoint": "e85b",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconOrder",
+   "codepoint": "e85c",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconPay",
+   "codepoint": "e85d",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMaxArrow",
+   "codepoint": "e85e",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMaxFrame",
+   "codepoint": "e85f",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMinArrow",
+   "codepoint": "e860",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMinFrame",
+   "codepoint": "e861",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconCropRotate",
+   "codepoint": "e862",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconSoundNo",
+   "codepoint": "e863",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFilter",
+   "codepoint": "e877",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconAddEdit",
+   "codepoint": "e88b",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "Icon3DotVertical",
+   "codepoint": "e89f",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconFourSquare",
+   "codepoint": "e8b3",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconGold1",
+   "codepoint": "e8c7",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconSmileySad",
+   "codepoint": "e8f6",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconAppstoreCircle",
+   "codepoint": "e90a",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconWindowsFill",
+   "codepoint": "e91e",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconNextArrowCircleFill",
+   "codepoint": "e932",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconBackArrowCircleFill",
+   "codepoint": "e931",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconChevronUp",
+   "codepoint": "e930",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconChevronRight",
+   "codepoint": "e92f",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconChevronLeft",
+   "codepoint": "e92e",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconChevronDown",
+   "codepoint": "e92d",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconLocation",
+   "codepoint": "e92c",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconLocationFill",
+   "codepoint": "e92b",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconCheck",
+   "codepoint": "e92a",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconSearch",
+   "codepoint": "e929",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconEnvelope",
+   "codepoint": "e928",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMoonEmpty",
+   "codepoint": "e927",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMoon",
+   "codepoint": "e926",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconDownload",
+   "codepoint": "e925",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconUpload",
+   "codepoint": "e924",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconBack",
+   "codepoint": "e923",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconPlus",
+   "codepoint": "e922",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFacebookSquare",
+   "codepoint": "e90e",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconOfferFill",
+   "codepoint": "e8fa",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconInfoFlag",
+   "codepoint": "e8b7",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconFastDelivery",
+   "codepoint": "e8a3",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconProfileUser",
+   "codepoint": "e88f",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconTime",
+   "codepoint": "e87b",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconSmileyHappyNormalFill",
+   "codepoint": "e868",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconSmileyHappyNormal",
+   "codepoint": "e869",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconInstruction",
+   "codepoint": "e86a",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPickup",
+   "codepoint": "e86b",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconRepeat",
+   "codepoint": "e86c",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconReplyFill",
+   "codepoint": "e86d",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconReply",
+   "codepoint": "e86e",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconSmileySadNormalFill",
+   "codepoint": "e86f",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconThumbUpFill",
+   "codepoint": "e870",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconThumbUp1",
+   "codepoint": "e871",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconUnlock",
+   "codepoint": "e872",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconUpTriangleSmall",
+   "codepoint": "e873",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconDownTriangleSmall",
+   "codepoint": "e874",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconLeftTriangleSmall",
+   "codepoint": "e875",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconRightTriangleSmall",
+   "codepoint": "e876",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconOrderHistory1",
+   "codepoint": "e88a",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "Icon3DotHorizontal",
+   "codepoint": "e89e",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconCallLine",
+   "codepoint": "e8b2",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconSecure",
+   "codepoint": "e8c6",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconSmileySadFill",
+   "codepoint": "e8f5",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconAppleFill",
+   "codepoint": "e909",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWindowsCircle",
+   "codepoint": "e91d",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconTwitterFill",
+   "codepoint": "e91c",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconTwitterCircle",
+   "codepoint": "e91b",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconPlaystoreFill",
+   "codepoint": "e91a",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconPlaystoreCircle",
+   "codepoint": "e919",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconPinterestFill",
+   "codepoint": "e918",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconPinterestCircle",
+   "codepoint": "e917",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMailFill",
+   "codepoint": "e916",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMailCircle",
+   "codepoint": "e915",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconLinkedinFill",
+   "codepoint": "e914",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconLinkedinCircle",
+   "codepoint": "e913",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconInstagramFill",
+   "codepoint": "e912",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconInstagramCircle",
+   "codepoint": "e911",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconGoogleFill",
+   "codepoint": "e910",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconGoogleCircle",
+   "codepoint": "e90f",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconPayDollar2",
+   "codepoint": "e8fb",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconFoodMenuLine",
+   "codepoint": "e8cc",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconWrite",
+   "codepoint": "e8b8",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconCrossLarge",
+   "codepoint": "e8a4",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconRemove",
+   "codepoint": "e890",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconExploreFill",
+   "codepoint": "e87c",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconBookmarkAddThick",
+   "codepoint": "e87d",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconZomatoRunnr",
+   "codepoint": "e891",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconThumbDownFill",
+   "codepoint": "e8a5",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconDineHand",
+   "codepoint": "e8b9",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMicAnnounceLine",
+   "codepoint": "e8cd",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconPayRupee2",
+   "codepoint": "e8fc",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconArrowBackCircle",
+   "codepoint": "e8fd",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconArrowDownCircle",
+   "codepoint": "e8fe",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconArrowNextCircle",
+   "codepoint": "e8ff",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconDownTriangle",
+   "codepoint": "e900",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconUpTriangle",
+   "codepoint": "e901",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconRightTriangle",
+   "codepoint": "e902",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconLeftTriangle",
+   "codepoint": "e903",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconStarEmpty",
+   "codepoint": "e904",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconStarFill",
+   "codepoint": "e905",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconAndroidCircle",
+   "codepoint": "e906",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconAndroidFill",
+   "codepoint": "e907",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconAppleCircle",
+   "codepoint": "e908",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconSmileyNormal",
+   "codepoint": "e8f4",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconHourglassError",
+   "codepoint": "e8c5",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconRupeeLine",
+   "codepoint": "e8b1",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconRewind",
+   "codepoint": "e89d",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFavHeart",
+   "codepoint": "e889",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconAddress",
+   "codepoint": "e888",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconTableBooking",
+   "codepoint": "e887",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconPullDownThick",
+   "codepoint": "e886",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMenuThick",
+   "codepoint": "e885",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconZomatoRunnrFill",
+   "codepoint": "e884",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSmileySadNormal",
+   "codepoint": "e883",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconBookmarkAddStackThick",
+   "codepoint": "e882",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconExclamationTriangle",
+   "codepoint": "e881",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconExclamationLine",
+   "codepoint": "e880",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconShareThick",
+   "codepoint": "e87e",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconGift",
+   "codepoint": "e892",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconThumbDown",
+   "codepoint": "e8a6",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconQrCode",
+   "codepoint": "e8ba",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconOrderDiningLine",
+   "codepoint": "e8ce",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconTabMenuLine",
+   "codepoint": "e8cf",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconBookmarksFill",
+   "codepoint": "e8bb",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconWifi",
+   "codepoint": "e8a7",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconLanguageGlobe",
+   "codepoint": "e893",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconCurrentLocation",
+   "codepoint": "e894",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconFoodIcon",
+   "codepoint": "e8a8",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconNearby",
+   "codepoint": "e8bc",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconIndexFinger",
+   "codepoint": "e8d0",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconDiamondGourmet",
+   "codepoint": "e8d1",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconRocketFill",
+   "codepoint": "e8bd",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconLock",
+   "codepoint": "e8a9",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconRadioCircle",
+   "codepoint": "e895",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconRadioActive",
+   "codepoint": "e896",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconRupee",
+   "codepoint": "e8aa",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconVideosFill",
+   "codepoint": "e8be",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconZPay2",
+   "codepoint": "e8eb",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconOrderBag",
+   "codepoint": "e8ec",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconSmileyEnjoyFill",
+   "codepoint": "e8ef",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconSmileyEnjoy",
+   "codepoint": "e8f0",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconSmileyHappyFill",
+   "codepoint": "e8f1",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconSmileyHappy",
+   "codepoint": "e8f2",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconSmileyNormalFill",
+   "codepoint": "e8f3",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconPaymentCard",
+   "codepoint": "e8c4",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconPenLeaf",
+   "codepoint": "e8b0",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconPlay",
+   "codepoint": "e89c",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconForward",
+   "codepoint": "e89b",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconPro",
+   "codepoint": "e89a",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconSpoonForkFill",
+   "codepoint": "e899",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconHeadphone",
+   "codepoint": "e898",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMask",
+   "codepoint": "e897",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSeat",
+   "codepoint": "e8ab",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconChevronBackCircle",
+   "codepoint": "e8bf",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconChevronDownCircle",
+   "codepoint": "e8c0",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconSeatFill",
+   "codepoint": "e8ad",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconChevronNextCircle",
+   "codepoint": "e8c1",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconChevronUpCircle",
+   "codepoint": "e8c2",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconVerifyCheck",
+   "codepoint": "e8ae",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconVerifyStar",
+   "codepoint": "e8af",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconMenuRupee",
+   "codepoint": "e8c3",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconPowerButton",
+   "codepoint": "e997",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDinnerLogin",
+   "codepoint": "e998",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconOnTimeOrder",
+   "codepoint": "e999",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconCallTime",
+   "codepoint": "e99a",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconPro2_0",
+   "codepoint": "e99b",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconDeliveryThickLine",
+   "codepoint": "e99c",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconTimeThick",
+   "codepoint": "e99d",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconUnlockHistory",
+   "codepoint": "e88e",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconReturn",
+   "codepoint": "e99e",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconNonVegTriangle",
+   "codepoint": "e99f",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconNutrition",
+   "codepoint": "e9a0",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconBagTshirt",
+   "codepoint": "e9a1",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconBookmarkNewFill",
+   "codepoint": "e9a2",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconBookmarkLineNew",
+   "codepoint": "e9a3",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconGrowthGraph",
+   "codepoint": "e9a4",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconAtm",
+   "codepoint": "e9a5",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMerchantShop",
+   "codepoint": "e9a6",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconHpFill",
+   "codepoint": "e9a7",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconHpLine",
+   "codepoint": "e9a8",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconSearchCross",
+   "codepoint": "e9a9",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconGrowth",
+   "codepoint": "e9aa",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconNote",
+   "codepoint": "e9ab",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconMoreCircle",
+   "codepoint": "e9ac",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconSendCircle",
+   "codepoint": "e9ad",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconTrophyFill",
+   "codepoint": "e9ae",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconOliveLeft",
+   "codepoint": "e9af",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconOliveRight",
+   "codepoint": "e9b0",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconTrophyFillNew",
+   "codepoint": "e9b1",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconTrophyNew",
+   "codepoint": "e9b2",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconCameraAddFill",
+   "codepoint": "e9b3",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconPictureAddFill",
+   "codepoint": "e9b4",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconNoWifi",
+   "codepoint": "e9b5",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPlusBox",
+   "codepoint": "e9b6",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconSendArrowFill",
+   "codepoint": "e9b7",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconSquareBox",
+   "codepoint": "e9b8",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconDownloadDown",
+   "codepoint": "e9b9",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconUploadUp",
+   "codepoint": "e9ba",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconFilterThick",
+   "codepoint": "e9bb",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconGraphInsight",
+   "codepoint": "e9bd",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconHyperpureHp",
+   "codepoint": "e9be",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSandTimer",
+   "codepoint": "e9bf",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMicFill",
+   "codepoint": "e9c0",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconDashCircle",
+   "codepoint": "e9c1",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconCutlery",
+   "codepoint": "e9c2",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconReplyCircle",
+   "codepoint": "e9c3",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconBillStatement",
+   "codepoint": "e9c4",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconSetPin",
+   "codepoint": "e9c5",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconTransaction",
+   "codepoint": "e9c6",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconShield",
+   "codepoint": "e9c7",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconHelpCircle",
+   "codepoint": "e9c8",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconThumbDownCircle",
+   "codepoint": "e9c9",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconThumbUpCircle",
+   "codepoint": "e9ca",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconPlusText",
+   "codepoint": "e9cc",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconProPlusLogo",
+   "codepoint": "e8d5",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconSmallDot",
+   "codepoint": "e9cd",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconEditionCard",
+   "codepoint": "e9ce",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconTimer",
+   "codepoint": "e9cf",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconTarget",
+   "codepoint": "e9d0",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconGroceryCart",
+   "codepoint": "e9d2",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconGroceryLine1",
+   "codepoint": "e9d3",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconFoodBowlLine",
+   "codepoint": "e9d1",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconGroceryCartFill",
+   "codepoint": "e9d4",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconRefundRupee",
+   "codepoint": "e9d5",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconTarget1",
+   "codepoint": "e9d6",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconEditionCard2",
+   "codepoint": "e9d7",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconArena",
+   "codepoint": "e9d8",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconCoach",
+   "codepoint": "e9d9",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconStrength",
+   "codepoint": "e9da",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSwimming",
+   "codepoint": "e9db",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWorkout",
+   "codepoint": "e9dc",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconCameraFill",
+   "codepoint": "e94d",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconCameraLine",
+   "codepoint": "e94e",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconLanguageHindi",
+   "codepoint": "e9de",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconContactlessPay",
+   "codepoint": "e9df",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconIdeaBulb1",
+   "codepoint": "e9e0",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconLiraFill",
+   "codepoint": "e991",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconPinBookmarkFill",
+   "codepoint": "e9e1",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconPinBookmark",
+   "codepoint": "e9e2",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconPhoneCall",
+   "codepoint": "e9e3",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconPlusCircleFillThick",
+   "codepoint": "e9e4",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconPauseHold",
+   "codepoint": "e9e5",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconSpeakerUp",
+   "codepoint": "e9e6",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconLeafVeg",
+   "codepoint": "e9e7",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconShareUpThick",
+   "codepoint": "e9e8",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconCallRinging",
+   "codepoint": "e9ea",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconOutletFill",
+   "codepoint": "e9eb",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWhatappFill",
+   "codepoint": "e9ec",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconHelpCircleFill",
+   "codepoint": "e9ed",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconRushBolt",
+   "codepoint": "e9ee",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconTrophyRank",
+   "codepoint": "e9ef",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconPencilEditFill",
+   "codepoint": "e9f0",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconPrinter",
+   "codepoint": "e9f1",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconSearchThick",
+   "codepoint": "e806",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconSearchThicker",
+   "codepoint": "e9f3",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconEmergencyLine",
+   "codepoint": "e8d6",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconHospitalCross",
+   "codepoint": "e9f4",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconTapeLine",
+   "codepoint": "e9f5",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconSquareCheckFill",
+   "codepoint": "e9f6",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconArrowTopRight",
+   "codepoint": "e9f7",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconArrowTopLeft",
+   "codepoint": "e9f8",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconPauseCircleOutline",
+   "codepoint": "e9f9",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconCollectionLikes",
+   "codepoint": "e9fa",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconDesktop",
+   "codepoint": "e9fb",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconLaptop",
+   "codepoint": "e9fc",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconGig",
+   "codepoint": "e9fe",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSafeShieldFill",
+   "codepoint": "e9ff",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconTicketsCircle",
+   "codepoint": "ea00",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconInjection",
+   "codepoint": "e8d7",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconChatFill",
+   "codepoint": "ea01",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconLinePrinter",
+   "codepoint": "ea02",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconSpeakerMute",
+   "codepoint": "ea03",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconTrash",
+   "codepoint": "e8ac",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDeleteFillBlack",
+   "codepoint": "ea04",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconGasPump",
+   "codepoint": "ea05",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPdf",
+   "codepoint": "ea06",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconAppIcon",
+   "codepoint": "ea07",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMicrowave",
+   "codepoint": "ea08",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconRateNow",
+   "codepoint": "ea09",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconHighDemand",
+   "codepoint": "ea0a",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPayText",
+   "codepoint": "ea0b",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconCloudOfflineFilled",
+   "codepoint": "ea0c",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconServingInfoFilled",
+   "codepoint": "ea0d",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconSecurityAlert",
+   "codepoint": "ea0e",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconSecurityCheck",
+   "codepoint": "ea0f",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconDownloadReceipt",
+   "codepoint": "ea11",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconDownloadInvoice",
+   "codepoint": "ea10",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconNewPay",
+   "codepoint": "ea12",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconPauseButton",
+   "codepoint": "ea17",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconStopButton",
+   "codepoint": "ea18",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconZplIcon",
+   "codepoint": "ea1b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconGig1",
+   "codepoint": "e8d8",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWalletFill",
+   "codepoint": "ea1c",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconPlane",
+   "codepoint": "ea1e",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconRefresh",
+   "codepoint": "ec81",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconIntercityTruck",
+   "codepoint": "ea1f",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconNewStarRating",
+   "codepoint": "ea20",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconOrderReminders",
+   "codepoint": "ea21",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconSeparatorLeft",
+   "codepoint": "ea24",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconSeparatorRight",
+   "codepoint": "ea25",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconDrawer",
+   "codepoint": "ea26",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconReturnHome",
+   "codepoint": "e8d9",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconTshirt",
+   "codepoint": "ea27",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconScanPay",
+   "codepoint": "e8da",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMxCustomerComplaintsLine",
+   "codepoint": "ea28",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMxCustomerComplaintsFill",
+   "codepoint": "ea29",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMxHomeFilled",
+   "codepoint": "ea2a",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMxMarketingFilled",
+   "codepoint": "ea2b",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMxManageUsers",
+   "codepoint": "ea2c",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMxHomeLined",
+   "codepoint": "ea2d",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMxMarketingLined",
+   "codepoint": "ea2e",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMxPayoutsLined",
+   "codepoint": "ea2f",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMxPocOutline",
+   "codepoint": "ea30",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMxRushHour",
+   "codepoint": "ea31",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMxSwitchFilled",
+   "codepoint": "ea32",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMxHistoryFilled",
+   "codepoint": "ea33",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconFerrisWheel",
+   "codepoint": "ea34",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconCalendarEventLine",
+   "codepoint": "ea35",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconFoodPhoto",
+   "codepoint": "ea36",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconLanguageNew",
+   "codepoint": "ea37",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconHeartLineThick",
+   "codepoint": "e9e9",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconWalletLine",
+   "codepoint": "ea38",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconHealthyIconFull",
+   "codepoint": "ea39",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFeedingIndia",
+   "codepoint": "ea3a",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconDiamondBullet",
+   "codepoint": "ea3b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconTimeOut",
+   "codepoint": "ea3d",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconNoCutlery",
+   "codepoint": "ea3c",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconMerchantHubs",
+   "codepoint": "ea3e",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconZoomIn",
+   "codepoint": "ea40",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconZoomOut",
+   "codepoint": "ea41",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconSortHl",
+   "codepoint": "ea42",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconSortLh",
+   "codepoint": "ea43",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconOutletSetting",
+   "codepoint": "ea3f",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconBusinessGraphLine",
+   "codepoint": "e8cb",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconIntercityPackage",
+   "codepoint": "ea1d",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconCartDroid",
+   "codepoint": "ea44",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconShareDroid",
+   "codepoint": "ea54",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconContactsDroid",
+   "codepoint": "ec53",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconCallChat",
+   "codepoint": "ea47",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconFastTime",
+   "codepoint": "ea48",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconVerifiedLine",
+   "codepoint": "ea49",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconGoldFull",
+   "codepoint": "ea4a",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconGoldIcon",
+   "codepoint": "ea4b",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconUpi",
+   "codepoint": "ea4c",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconDontPhone",
+   "codepoint": "ea4e",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconDontDeveloperMode",
+   "codepoint": "ea4f",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDontEmulator",
+   "codepoint": "ea50",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSumTax",
+   "codepoint": "ea51",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconDontLocation",
+   "codepoint": "ea4d",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconGoldOutline",
+   "codepoint": "ea52",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMoneyHandOutline",
+   "codepoint": "ea53",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconDog",
+   "codepoint": "e8dc",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconLockFill",
+   "codepoint": "ea55",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconDogSide",
+   "codepoint": "ea56",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconOtpMobile",
+   "codepoint": "ea57",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWeatherBreakfast",
+   "codepoint": "ea58",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWeatherEvening",
+   "codepoint": "ea59",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWeatherLatenight",
+   "codepoint": "ea5a",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWeatherDinner",
+   "codepoint": "ea5b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWeatherLunch",
+   "codepoint": "ea5c",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMeterScore",
+   "codepoint": "ea62",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconAudioFull",
+   "codepoint": "ea61",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconAudioMute",
+   "codepoint": "ea60",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconNoAudio",
+   "codepoint": "ea5f",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconFireStreak",
+   "codepoint": "ea63",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconQuizChat",
+   "codepoint": "ea64",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconQuizCrown",
+   "codepoint": "ea65",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconNewGiftCard",
+   "codepoint": "ea66",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconStarRounded",
+   "codepoint": "ea5d",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconStarFillRounded",
+   "codepoint": "ea5e",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconCookingInstruction",
+   "codepoint": "ea67",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconDogFace",
+   "codepoint": "ea68",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconHandshake",
+   "codepoint": "ea69",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconNewDog2",
+   "codepoint": "ea6a",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPaylater",
+   "codepoint": "ecd4",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconAudioFilled",
+   "codepoint": "ea6d",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconDoNotRingBell",
+   "codepoint": "ea15",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconLeaveAtDoor",
+   "codepoint": "ea1a",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconLeaveAtGuard",
+   "codepoint": "ea16",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconNoCall",
+   "codepoint": "ea14",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconAudioLine",
+   "codepoint": "ea13",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconBeAwarePet",
+   "codepoint": "ea6c",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconArrowExpandCollapse",
+   "codepoint": "ea6f",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconArrowExpandCollapse2",
+   "codepoint": "e8dd",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMinFrameSmall",
+   "codepoint": "ece2",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMaxFrameSmall",
+   "codepoint": "ece1",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconWbSearch",
+   "codepoint": "ece8",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconWbLikeEmpty",
+   "codepoint": "ece9",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconWbShare",
+   "codepoint": "ecea",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconWbCake",
+   "codepoint": "ecec",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconWbBatteryCharging",
+   "codepoint": "ea77",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbLocalDrink",
+   "codepoint": "ea78",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconWbWashroomSign",
+   "codepoint": "ea79",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbDot",
+   "codepoint": "eced",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconWbAddMoney",
+   "codepoint": "ecee",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconWbUnlink",
+   "codepoint": "e8de",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconWbFoodPass",
+   "codepoint": "ea7c",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconWbArIcon",
+   "codepoint": "ea7e",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbHomeFilled1",
+   "codepoint": "ea7f",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconWbCutlery",
+   "codepoint": "e8df",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconWbParking",
+   "codepoint": "ea80",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSimilarRes",
+   "codepoint": "ecf1",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconGiftBold",
+   "codepoint": "ea82",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconBasketBold",
+   "codepoint": "ea84",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPlusAdd",
+   "codepoint": "ea85",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconShirtBold",
+   "codepoint": "ea86",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFastNScooter",
+   "codepoint": "e8e0",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconLegendsRight",
+   "codepoint": "ea89",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconLegendsLeft",
+   "codepoint": "ea88",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconOvalArrow",
+   "codepoint": "ea87",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconWbDistance",
+   "codepoint": "ea8a",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconPaperBag",
+   "codepoint": "ea8b",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconWbAttendence",
+   "codepoint": "ed18",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbBatterySwap",
+   "codepoint": "ed19",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconWbDrinkingWater",
+   "codepoint": "ed1a",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconWbSeating",
+   "codepoint": "ed1b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbTimer",
+   "codepoint": "ea91",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconWbLocationCircle",
+   "codepoint": "ea92",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconWbBuildingNew",
+   "codepoint": "ea97",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbHomeNew",
+   "codepoint": "ea93",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconWbOfficeBagNew",
+   "codepoint": "ea95",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconWbUserNew",
+   "codepoint": "ea96",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconWbLocationNew",
+   "codepoint": "ea94",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconWbAdd",
+   "codepoint": "ed28",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbBank",
+   "codepoint": "ed29",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconWbBill",
+   "codepoint": "ed2a",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconWbCall",
+   "codepoint": "ed2b",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconWbCookingInstruction",
+   "codepoint": "ed2c",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconWbCutleryNew",
+   "codepoint": "ed2d",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconWbDog",
+   "codepoint": "ed2e",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbDonation",
+   "codepoint": "ed2f",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbDownArrow",
+   "codepoint": "ed30",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconWbGift",
+   "codepoint": "ed31",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconWbGiftNew",
+   "codepoint": "ed32",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconWbShop",
+   "codepoint": "ed33",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbTag",
+   "codepoint": "ed34",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconSparkleStars",
+   "codepoint": "eaa4",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconStarRefresh",
+   "codepoint": "ed4a",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconWbRotateFrame",
+   "codepoint": "eaa6",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbDoubleDownArrow",
+   "codepoint": "eaa7",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconWbCricket",
+   "codepoint": "eaa9",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbCallDecline",
+   "codepoint": "eaaa",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconWbDotFilled",
+   "codepoint": "eaab",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconWbWrongLocation",
+   "codepoint": "eaac",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconWbDeniedDelivery",
+   "codepoint": "eaad",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconWbUserHelp",
+   "codepoint": "eaae",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconWbWrongDrop",
+   "codepoint": "eaaf",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbWrongPickup",
+   "codepoint": "eab0",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconWbWrongUser",
+   "codepoint": "eab1",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconFleetTickets",
+   "codepoint": "ed58",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconFleetProfile",
+   "codepoint": "ed59",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconFleetNotes",
+   "codepoint": "ed5a",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconFleetCall",
+   "codepoint": "ed5b",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconFleetScooter",
+   "codepoint": "ed5c",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconFcMarkTask",
+   "codepoint": "eab7",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFcNotesBig",
+   "codepoint": "eab8",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconAddBorder",
+   "codepoint": "eab9",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconWbGrid",
+   "codepoint": "eaba",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconWbGrowth",
+   "codepoint": "eabb",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFcRank",
+   "codepoint": "ed76",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFcmarkTask",
+   "codepoint": "ed77",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFcCalendar",
+   "codepoint": "ed78",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconWbConfetti",
+   "codepoint": "eabf",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbNotified",
+   "codepoint": "eac0",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconKnife",
+   "codepoint": "eac2",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMatchbox",
+   "codepoint": "eac3",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconCandles",
+   "codepoint": "eac1",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWbBox",
+   "codepoint": "eac5",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconWbPureVeg",
+   "codepoint": "eac8",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconTrain",
+   "codepoint": "eac6",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSchedule",
+   "codepoint": "eac7",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconUploadImage",
+   "codepoint": "e8e1",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconAxisLogo",
+   "codepoint": "ed90",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconBlLogout",
+   "codepoint": "ed91",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconPlayRounded",
+   "codepoint": "eacc",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconPauseRounded",
+   "codepoint": "eacd",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconNoBattery",
+   "codepoint": "eacb",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMaximizeNew",
+   "codepoint": "eace",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMinimizeNew",
+   "codepoint": "eacf",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconPriceVerified",
+   "codepoint": "ead0",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconIcecream",
+   "codepoint": "ead1",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconNearAndFast",
+   "codepoint": "ead2",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconNewFlashlight",
+   "codepoint": "ead3",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconBrandClub",
+   "codepoint": "ead4",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconGroupOrder",
+   "codepoint": "edaa",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "Icon360View",
+   "codepoint": "ead6",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconTheme",
+   "codepoint": "ead7",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconScooterSharp",
+   "codepoint": "edae",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconForkKnife",
+   "codepoint": "edaf",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconStoreFilled",
+   "codepoint": "edb0",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconCashFilled",
+   "codepoint": "eadc",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconStorefrontFilled",
+   "codepoint": "eadd",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconInventory",
+   "codepoint": "eade",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconHpIcon",
+   "codepoint": "eae0",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconConnectedSwitch",
+   "codepoint": "eae1",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconOrderHistory",
+   "codepoint": "eae2",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconLocationDrop",
+   "codepoint": "eae3",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconGasStation",
+   "codepoint": "eae4",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconHyperpureAppicon",
+   "codepoint": "eae5",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconChatBubble",
+   "codepoint": "eae6",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconLockNewOpen",
+   "codepoint": "eae7",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconLockNewClosed",
+   "codepoint": "eae8",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconNavigationArrow",
+   "codepoint": "eae9",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconIconLowBattery",
+   "codepoint": "eaea",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconRecommendation",
+   "codepoint": "edd5",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconLocationMaps",
+   "codepoint": "eaf2",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconCalenderDate",
+   "codepoint": "eaf3",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconRecommendationFill",
+   "codepoint": "eaf4",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSupportAgent",
+   "codepoint": "eaef",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconPhotoMiss",
+   "codepoint": "ea22",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconCelebration",
+   "codepoint": "eaf0",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconGigsCancellation",
+   "codepoint": "eaec",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconOrderCancellation",
+   "codepoint": "eaed",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMWarning01",
+   "codepoint": "e8e2",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMTicksuccess01",
+   "codepoint": "eaf5",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMGigs",
+   "codepoint": "eaf6",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMPhonelock",
+   "codepoint": "eaf7",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMZeecare",
+   "codepoint": "eaf8",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMCloud",
+   "codepoint": "eafa",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMRupee1",
+   "codepoint": "eafb",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMChat",
+   "codepoint": "eafc",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMFire",
+   "codepoint": "eafd",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconMCall",
+   "codepoint": "eafe",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMShield",
+   "codepoint": "eaff",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMFlashOn",
+   "codepoint": "eb01",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMElectricScooter",
+   "codepoint": "eb02",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMUser",
+   "codepoint": "eb04",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconMDocumentVerified01",
+   "codepoint": "eb06",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconOilChange",
+   "codepoint": "ee08",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMBuilding",
+   "codepoint": "ee09",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMAudioSuppport",
+   "codepoint": "ee0b",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMRestpoint",
+   "codepoint": "ee0c",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMId",
+   "codepoint": "ee0d",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconMEmergency",
+   "codepoint": "ee0e",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMMedical",
+   "codepoint": "ee0f",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMBook",
+   "codepoint": "ee10",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMTickets",
+   "codepoint": "ee11",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMStatement01",
+   "codepoint": "eb05",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconCreditFilled",
+   "codepoint": "edad",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconFoodMenuFill",
+   "codepoint": "e9bc",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconCopyText",
+   "codepoint": "edf6",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconHeartLiked",
+   "codepoint": "edf8",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconHeartLike",
+   "codepoint": "edf7",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconMorning",
+   "codepoint": "edf9",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconRemindBell",
+   "codepoint": "edfa",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconSubtitle",
+   "codepoint": "edfb",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMMoneyadd",
+   "codepoint": "ee25",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconOpenbox",
+   "codepoint": "ee26",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMSpray",
+   "codepoint": "ee27",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMBag",
+   "codepoint": "ee28",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconLanguageHindi2",
+   "codepoint": "e9dd",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMDeduction",
+   "codepoint": "eb0e",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMGift",
+   "codepoint": "eb19",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMOpengift",
+   "codepoint": "eb1a",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMLanguage",
+   "codepoint": "eb1b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMVideofilled",
+   "codepoint": "ee0a",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMArticleline",
+   "codepoint": "eb1c",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMCardfilled",
+   "codepoint": "eb1d",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMCardline",
+   "codepoint": "eb1e",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMCertificatefilled",
+   "codepoint": "eb1f",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMCertificateline",
+   "codepoint": "eb20",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMDoctor",
+   "codepoint": "eb21",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMEmergencyfilled",
+   "codepoint": "eb22",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMEmergencyline",
+   "codepoint": "eb23",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMGameline",
+   "codepoint": "eb24",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMHelpfilled",
+   "codepoint": "eb25",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMHelpline",
+   "codepoint": "eb26",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMMedicalfilled",
+   "codepoint": "eb29",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMMedicalline",
+   "codepoint": "eb2a",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMMoonfilled",
+   "codepoint": "eb2b",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMMoonline",
+   "codepoint": "eb2c",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMVideoline",
+   "codepoint": "eb36",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMTicketline",
+   "codepoint": "eb34",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMTagline",
+   "codepoint": "eb33",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMTagfilled",
+   "codepoint": "eb32",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMStarline",
+   "codepoint": "eb31",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconMStarfilled",
+   "codepoint": "eb30",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconMScootertline",
+   "codepoint": "eb2f",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMRestline",
+   "codepoint": "eb2e",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMPregnantfilled",
+   "codepoint": "eb2d",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMBazaarfilled",
+   "codepoint": "eb37",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMBazaaroutline",
+   "codepoint": "eb38",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMFeedfilled",
+   "codepoint": "eb39",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMBellfilled",
+   "codepoint": "eb3a",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMFeedoutline",
+   "codepoint": "eb3b",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMBelloutline",
+   "codepoint": "eb3c",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMLocationfilled1",
+   "codepoint": "eb28",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMMore",
+   "codepoint": "eb3e",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMLocationoutline",
+   "codepoint": "eb27",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMWalletfilled",
+   "codepoint": "eb40",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMWalletoutline",
+   "codepoint": "eb41",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconCollections",
+   "codepoint": "eb48",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPizzaCrust",
+   "codepoint": "eb49",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconCoffeeRoast",
+   "codepoint": "eb4a",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconSauceDressing",
+   "codepoint": "eb4b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconCurry",
+   "codepoint": "eb4c",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDietaryPreference",
+   "codepoint": "eb4d",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconPrice",
+   "codepoint": "eb4e",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconFlavour",
+   "codepoint": "eb4f",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconGrains",
+   "codepoint": "eb50",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPackaging",
+   "codepoint": "eb51",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconOfferThin",
+   "codepoint": "eb52",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconRegion",
+   "codepoint": "eb53",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconCooking",
+   "codepoint": "eb54",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconIngredients",
+   "codepoint": "eb55",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconPasta",
+   "codepoint": "eb56",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconAccompaniments",
+   "codepoint": "eb3f",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconAddOns",
+   "codepoint": "e8e3",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconAdditive",
+   "codepoint": "e8e4",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDough",
+   "codepoint": "eb42",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconBread",
+   "codepoint": "eb43",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconMilk",
+   "codepoint": "eb44",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconBun",
+   "codepoint": "eb45",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconBurgerPatty",
+   "codepoint": "eb46",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconCheese",
+   "codepoint": "eb47",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconSandwich",
+   "codepoint": "eb57",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconIceCream",
+   "codepoint": "eb58",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconShieldCheck",
+   "codepoint": "eb59",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconSize",
+   "codepoint": "eb5a",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconSpices",
+   "codepoint": "eb5b",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconStarThin",
+   "codepoint": "eb5c",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconTimerStopwatch",
+   "codepoint": "eb5d",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMenuType",
+   "codepoint": "eb5e",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "Icon15Mins",
+   "codepoint": "eb5f",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMCalendarfilled1",
+   "codepoint": "eea5",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMCalendarline",
+   "codepoint": "eea6",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMCirclefilled",
+   "codepoint": "eea9",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMCircleline",
+   "codepoint": "eeaa",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMDiamondoutline",
+   "codepoint": "eeac",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconExclamationCircle",
+   "codepoint": "e87f",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMDogoutline",
+   "codepoint": "eeae",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMDoorline",
+   "codepoint": "eeaf",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMDooroutline",
+   "codepoint": "eeb0",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMGuardline",
+   "codepoint": "eeb1",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMGuardoutline",
+   "codepoint": "eeb2",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMOfferfilled",
+   "codepoint": "eeb3",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMOfferlline",
+   "codepoint": "eeb4",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMMoneyfilled01",
+   "codepoint": "eeb5",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMTimefilled01",
+   "codepoint": "eeb6",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMCallfilled",
+   "codepoint": "eea7",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMCallcutoutline",
+   "codepoint": "eeb8",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMRupee",
+   "codepoint": "eeb9",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMCalendarfilled",
+   "codepoint": "eeba",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMCalendaroutline",
+   "codepoint": "eebb",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMShieldoutline",
+   "codepoint": "eebc",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMShieldfilled",
+   "codepoint": "eebd",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMCartoutline",
+   "codepoint": "eebe",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMCartfilled",
+   "codepoint": "eebf",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMTeaLine",
+   "codepoint": "eb78",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconMTeaFilled",
+   "codepoint": "eb79",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconMBarcode",
+   "codepoint": "eb7a",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconRightbackThick",
+   "codepoint": "eadf",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconWbHomeFilled",
+   "codepoint": "eaa8",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMBarChartFilled",
+   "codepoint": "eb7b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMArrowForward",
+   "codepoint": "eb7c",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMAnnouncementFilled",
+   "codepoint": "eb7d",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMArrowDownward",
+   "codepoint": "eb7e",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMExclamationFilled",
+   "codepoint": "eb7f",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMExclamationOutline",
+   "codepoint": "eb80",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMInfoOutline",
+   "codepoint": "eb81",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMInfoFilled",
+   "codepoint": "eb83",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconImageFill",
+   "codepoint": "e867",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconMLiveHelpOutline",
+   "codepoint": "eb84",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMMailFilled",
+   "codepoint": "eb85",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMOutgoingmailFilled",
+   "codepoint": "eb86",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMMailOutline",
+   "codepoint": "eb87",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMOutgoingmailOutline",
+   "codepoint": "eb88",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMSearch",
+   "codepoint": "eb89",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMSparkleai",
+   "codepoint": "eb8a",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconMSyncArrow",
+   "codepoint": "eb8b",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMTagFilled",
+   "codepoint": "eb8c",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMTagOutline",
+   "codepoint": "eb8d",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMTrashOutline",
+   "codepoint": "eb8f",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMTrashFilled",
+   "codepoint": "eb8e",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMWebshareOutline",
+   "codepoint": "eb90",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMReport",
+   "codepoint": "eb91",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMToggleOff",
+   "codepoint": "eb92",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconLargeOrder",
+   "codepoint": "eb94",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMLocation",
+   "codepoint": "e8e5",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMRack01",
+   "codepoint": "eb95",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMHome",
+   "codepoint": "eb96",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMPayments",
+   "codepoint": "eb97",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconPizzaStyle",
+   "codepoint": "eb98",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconMLightbulbFilled",
+   "codepoint": "eb99",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMStoreOutline",
+   "codepoint": "eb9a",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconLocationRestaurantFilled",
+   "codepoint": "eb9d",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconRupeeSquare",
+   "codepoint": "eb9c",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMHomeOutline",
+   "codepoint": "eb9b",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMenuRestaurantFilled",
+   "codepoint": "eb9e",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconMInfoRounded",
+   "codepoint": "eb9f",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMLogoutFilled",
+   "codepoint": "eba0",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconArrowBottomLeft",
+   "codepoint": "eba1",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMMedalOutline",
+   "codepoint": "ef40",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconMMedalFilled",
+   "codepoint": "ef3f",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconMIceCream",
+   "codepoint": "ef3e",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconMChart",
+   "codepoint": "eba5",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMMarketing",
+   "codepoint": "eba6",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMFeedbacks",
+   "codepoint": "eba7",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMReports",
+   "codepoint": "eba8",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMTshirtFilled01",
+   "codepoint": "eba9",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMHelmetFilled01",
+   "codepoint": "ebaa",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMHelmetOutline01",
+   "codepoint": "ebab",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMTshirtOutline01",
+   "codepoint": "ebac",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconDeliveryTabSelected",
+   "codepoint": "ebad",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconDeliveryTab",
+   "codepoint": "ebae",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconDiningTabSelected",
+   "codepoint": "ebaf",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconDiningTab",
+   "codepoint": "ebb0",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconLiveTabSelected",
+   "codepoint": "ebb1",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconHistoryTabSelected",
+   "codepoint": "ebb2",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconHistoryTab",
+   "codepoint": "ebb3",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconPeopleGroup",
+   "codepoint": "ebb4",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconLiveTab",
+   "codepoint": "ebb5",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconQuickFilled",
+   "codepoint": "ebb6",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconQuickTab",
+   "codepoint": "ebb7",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconQuickTabSelected",
+   "codepoint": "ebb8",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconReorderTabSelected",
+   "codepoint": "ebb9",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconReorderTab",
+   "codepoint": "ebba",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconWalletTabSelected",
+   "codepoint": "ebbb",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconWalletTab",
+   "codepoint": "ebbc",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconGoldTabSelected",
+   "codepoint": "ebbd",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconGoldTab",
+   "codepoint": "ebbe",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMFaceScan01",
+   "codepoint": "ef6d",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconMAddNominee",
+   "codepoint": "ef81",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMAmbulance",
+   "codepoint": "ef82",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMDoctor1",
+   "codepoint": "ef83",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMFamily",
+   "codepoint": "ef84",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMFlash",
+   "codepoint": "ef85",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMHospital",
+   "codepoint": "ef86",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMNote",
+   "codepoint": "ef87",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconMPhoneExlamation",
+   "codepoint": "ef88",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMReport1",
+   "codepoint": "ef89",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMAddDependants",
+   "codepoint": "ef80",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconStarToggle",
+   "codepoint": "ebca",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconMBigbox",
+   "codepoint": "ef95",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconHandHeartFilled",
+   "codepoint": "ef97",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconLeftExit",
+   "codepoint": "eee2",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMShareDroid",
+   "codepoint": "ef9b",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconTwitterX",
+   "codepoint": "ef9c",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMxHourglassBottom",
+   "codepoint": "ebd0",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMxSmartlink",
+   "codepoint": "ebd2",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconRupeeSquareFilled",
+   "codepoint": "ebd4",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconSquareCheckPartial",
+   "codepoint": "efaa",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconRecommendationHeart",
+   "codepoint": "efac",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconDocumentScan",
+   "codepoint": "efad",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconLocationAdd",
+   "codepoint": "efb0",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconImagePlaceholderFilled",
+   "codepoint": "efb2",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconSlideshow",
+   "codepoint": "efb3",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconRenew",
+   "codepoint": "efb4",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconImagePlaceholderOutline",
+   "codepoint": "efb5",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconHotlistIcon",
+   "codepoint": "efab",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconUploadFile",
+   "codepoint": "efbb",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconEyeOpenFilled",
+   "codepoint": "efbe",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconRoomServiceMx",
+   "codepoint": "efbf",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconFilterFilled",
+   "codepoint": "efc1",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconLocationLineMx",
+   "codepoint": "efc2",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconWatchMx",
+   "codepoint": "efc3",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconOfferTag",
+   "codepoint": "efc4",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconTableView",
+   "codepoint": "efc5",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconThumbsUp",
+   "codepoint": "efc6",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconReceiptRounded",
+   "codepoint": "efc7",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMenuBook",
+   "codepoint": "efc8",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconReport",
+   "codepoint": "efc9",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMinusCircleFill",
+   "codepoint": "efca",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconTimeLater",
+   "codepoint": "efd6",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconWalletMx",
+   "codepoint": "efd7",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMxTriangleDown",
+   "codepoint": "ebd3",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMxTriangleUp",
+   "codepoint": "ebd1",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMxChartFilled",
+   "codepoint": "efdc",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMxPieChartFilled",
+   "codepoint": "efdd",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconGraphInsightDown",
+   "codepoint": "efde",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconFirecracker",
+   "codepoint": "efe5",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconMxCalendarEmpty",
+   "codepoint": "efe6",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMxHourglassTop",
+   "codepoint": "efe7",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconNoFood",
+   "codepoint": "efe8",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconRuleSelect",
+   "codepoint": "efe9",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconBoxArrowDown",
+   "codepoint": "f3df",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconBoxArrowUp",
+   "codepoint": "f3e0",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconRxFlag",
+   "codepoint": "f3e1",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconAccessibility",
+   "codepoint": "eff2",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconOfferFile",
+   "codepoint": "eff3",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconDistUsers",
+   "codepoint": "efd8",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconDistCalendarClock",
+   "codepoint": "efda",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconDistCalendarDate",
+   "codepoint": "efdb",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconDistCar",
+   "codepoint": "e8e6",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistCrown",
+   "codepoint": "e8e7",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconDistDiamond",
+   "codepoint": "e8e8",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistDuration",
+   "codepoint": "efdf",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistGallery",
+   "codepoint": "efe2",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconDistLanguage",
+   "codepoint": "efe4",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistMobileSlash",
+   "codepoint": "e8ea",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistParking",
+   "codepoint": "e8ed",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistQrCode",
+   "codepoint": "e981",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconDistMetro",
+   "codepoint": "efea",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistSmoking",
+   "codepoint": "efeb",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconDistTaxi",
+   "codepoint": "efec",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconDistTicketCancel",
+   "codepoint": "efed",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconDistThumbsUpFilled",
+   "codepoint": "efee",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconDistSoundOn",
+   "codepoint": "efef",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistTicketReturn",
+   "codepoint": "eff0",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconDistSparkle",
+   "codepoint": "eff1",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconDistTicketTransfer",
+   "codepoint": "e983",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconDistThumbsDownFilled",
+   "codepoint": "e985",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconDistTnc",
+   "codepoint": "eff8",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistWaterGlass",
+   "codepoint": "eff9",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconDistShare",
+   "codepoint": "effb",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconDistThumbsDownLine",
+   "codepoint": "eff4",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconDistThumbsUpLine",
+   "codepoint": "eff5",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconDistWashroom",
+   "codepoint": "eff6",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistTicket",
+   "codepoint": "eff7",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconDistCalendar",
+   "codepoint": "efd9",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconChatReplyMx",
+   "codepoint": "f012",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconFilterTuneMx",
+   "codepoint": "f013",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMoneyNote",
+   "codepoint": "f014",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconReloadMx",
+   "codepoint": "f016",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconRepeatMx",
+   "codepoint": "f017",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMLiveHelpFilled",
+   "codepoint": "eb82",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMDogline",
+   "codepoint": "eead",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMBluemedal",
+   "codepoint": "ec1d",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconMComplaint",
+   "codepoint": "ec1f",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMDiamondmedal",
+   "codepoint": "ec20",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconMFoodSpilled",
+   "codepoint": "ec21",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconMLowbattery",
+   "codepoint": "ec22",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMNonetwork",
+   "codepoint": "ec23",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMLownetwork",
+   "codepoint": "ec24",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMOrderdelay",
+   "codepoint": "ec25",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMSilvermedal",
+   "codepoint": "ec26",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconMSupermedal",
+   "codepoint": "ec27",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMSpeech01",
+   "codepoint": "ec28",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMPregnant",
+   "codepoint": "ec29",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMOrdercanceled",
+   "codepoint": "ec2a",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMNolocation",
+   "codepoint": "ec2b",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMOrderDenial",
+   "codepoint": "ec2e",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMFastfoodFilled",
+   "codepoint": "f04a",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconMFastfoodOutline",
+   "codepoint": "f049",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconFoodVeg",
+   "codepoint": "f05e",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconFoodNonveg",
+   "codepoint": "f05f",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconGate",
+   "codepoint": "f062",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconRobot",
+   "codepoint": "f063",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconAirindia",
+   "codepoint": "f493",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconFoodpacket",
+   "codepoint": "f060",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconCashmachine",
+   "codepoint": "ec35",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconDoubleArrowRight02",
+   "codepoint": "ec36",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconDoubleArrowRight01",
+   "codepoint": "ec37",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconDistHotlist",
+   "codepoint": "ec38",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconAmbulanceFill",
+   "codepoint": "f071",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconHealthyFilled",
+   "codepoint": "f06d",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconHealthyLine",
+   "codepoint": "f06e",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconDistDirham",
+   "codepoint": "f054",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistEvents",
+   "codepoint": "f055",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistMovies",
+   "codepoint": "f057",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistStores",
+   "codepoint": "f058",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistTrophy",
+   "codepoint": "f059",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconDistActivity",
+   "codepoint": "f05a",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistDining",
+   "codepoint": "ec43",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconDistMusicAlbum",
+   "codepoint": "ec44",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconShareLocation",
+   "codepoint": "ec47",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconNoPin",
+   "codepoint": "ec46",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMChatcomplaint",
+   "codepoint": "f4ca",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMTimedelay",
+   "codepoint": "f4cb",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconMFoodReorder",
+   "codepoint": "f086",
+   "category_inferred": "food_and_dining"
+  },
+  {
+   "name": "IconMPopularLocationfilled",
+   "codepoint": "f095",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconAggregation",
+   "codepoint": "ec4c",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconScheduleSend",
+   "codepoint": "ec4d",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconCancelphoto",
+   "codepoint": "f09a",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconCancelorder",
+   "codepoint": "f09b",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconCancelgigs",
+   "codepoint": "f09c",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconOfferGigs",
+   "codepoint": "f09d",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconOfferOrder",
+   "codepoint": "f09e",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconOfferPhoto",
+   "codepoint": "f09f",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconSparkleStar",
+   "codepoint": "f0a3",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconWatchOutlineMx",
+   "codepoint": "f0a4",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconAiMx",
+   "codepoint": "f0a2",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconDistAirplane",
+   "codepoint": "ec45",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistForyou",
+   "codepoint": "f056",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistNewchat",
+   "codepoint": "ec57",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconDeaf",
+   "codepoint": "f0af",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconWheelchair",
+   "codepoint": "f0b0",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMBikeengine",
+   "codepoint": "e8e9",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMSpeedmeter",
+   "codepoint": "e9cb",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMOilbarrel",
+   "codepoint": "f0b1",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMFog",
+   "codepoint": "f0ae",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMEvPower",
+   "codepoint": "ec5e",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistStarNew",
+   "codepoint": "ec5f",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconDistKidsAllowed",
+   "codepoint": "ec60",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconDistKidsNotAllowed",
+   "codepoint": "ec61",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconDistPetsAllowed",
+   "codepoint": "ec62",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDistPetsNotAllowed",
+   "codepoint": "ec63",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDoorstepReturns",
+   "codepoint": "f0c9",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconToxic",
+   "codepoint": "f0ca",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconLeaveAtDoor1",
+   "codepoint": "f0cb",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconLeaveWithGuard",
+   "codepoint": "f0cc",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconDontRingTheBell",
+   "codepoint": "f0cd",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconPetAtHome",
+   "codepoint": "f0ce",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconArrowRightLeft",
+   "codepoint": "f0c4",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMAndroidShare",
+   "codepoint": "f0c5",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMDoctorVisit",
+   "codepoint": "f0d2",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMLongDistance",
+   "codepoint": "f0d3",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMStorefront",
+   "codepoint": "f0d4",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconHomeTabSelected",
+   "codepoint": "f0e8",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconHomeTab",
+   "codepoint": "f0e9",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconOffersTabSelected",
+   "codepoint": "f0ea",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconOffersTab",
+   "codepoint": "f0eb",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMBronzemedal",
+   "codepoint": "ec1e",
+   "category_inferred": "rating_and_emotion"
+  },
+  {
+   "name": "IconDiamondOutline",
+   "codepoint": "e9f2",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMxCashDeposit",
+   "codepoint": "f0ed",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMIdentity",
+   "codepoint": "f0e4",
+   "category_inferred": "user_and_account"
+  },
+  {
+   "name": "IconMHistory",
+   "codepoint": "f0e5",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMKeyboard",
+   "codepoint": "f0e6",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMAadhaar",
+   "codepoint": "e9fd",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMCard",
+   "codepoint": "ea19",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconMFrontscooter",
+   "codepoint": "e8ee",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMNovehicle",
+   "codepoint": "ea23",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconCalendarCross",
+   "codepoint": "ea45",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconCalendarTick",
+   "codepoint": "ea46",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconGasCylinderFilled",
+   "codepoint": "ea6b",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconGasCylinderOutline",
+   "codepoint": "ea6e",
+   "category_inferred": "layout_and_ui"
+  },
+  {
+   "name": "IconMForward",
+   "codepoint": "f100",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMRewind",
+   "codepoint": "f101",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMCertificate",
+   "codepoint": "f0ff",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconArrowBottomRight",
+   "codepoint": "f105",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconMicrophoneOff",
+   "codepoint": "f106",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconPersonCycle",
+   "codepoint": "f107",
+   "category_inferred": "delivery_and_logistics"
+  },
+  {
+   "name": "IconMPlayCircleFilled",
+   "codepoint": "ec88",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconSmartpromos1",
+   "codepoint": "ec89",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconCalendarRoundedMx1",
+   "codepoint": "ec8a",
+   "category_inferred": "status_and_feedback"
+  },
+  {
+   "name": "IconAiMx1",
+   "codepoint": "ec8b",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconLinkMx1",
+   "codepoint": "ec8c",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconFlagSharpOutlineMx101",
+   "codepoint": "ec8d",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMLockopen",
+   "codepoint": "ec8e",
+   "category_inferred": "navigation_and_chevrons"
+  },
+  {
+   "name": "IconFlagSharpOutlineMx102",
+   "codepoint": "ec8f",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconEditOffMx1",
+   "codepoint": "ec90",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconMEmergencyM",
+   "codepoint": "ea70",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMMobilecharge",
+   "codepoint": "ec91",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMNightShelter",
+   "codepoint": "ec92",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMOilchange",
+   "codepoint": "ec93",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMShelterplace",
+   "codepoint": "ec94",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMSofaM",
+   "codepoint": "ec95",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconMWrench",
+   "codepoint": "ec96",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconAiChat",
+   "codepoint": "f130",
+   "category_inferred": "social_and_communication"
+  },
+  {
+   "name": "IconCartBag",
+   "codepoint": "f131",
+   "category_inferred": "commerce_and_payments"
+  },
+  {
+   "name": "IconGoogle",
+   "codepoint": "f4d4",
+   "category_inferred": "uncategorised"
+  },
+  {
+   "name": "IconStopIcon",
+   "codepoint": "f132",
+   "category_inferred": "media_and_files"
+  },
+  {
+   "name": "IconShuffle",
+   "codepoint": "f4cc",
+   "category_inferred": "uncategorised"
+  }
+ ]
+}

@@ -1,0 +1,1994 @@
+{
+ "$schema_version": "1.0",
+ "design_system": "Sushi (Zomato) \u2014 Compose Multiplatform",
+ "evidence_default": "SOURCE",
+ "conventions": {
+  "props_object": "Every component takes a single immutable *Props data class in which EVERY field is nullable. null means 'use the default', which is resolved inside the component against a *Defaults object or SushiTheme. There is no 'unset vs default' ambiguity and no builder.",
+  "defaults_object": "Per-component object named Sushi<Name>Defaults holding the resolution rules. Internal `xOrDefault` extension properties live there.",
+  "composable_signature": "Sushi<Name>(props: Sushi<Name>Props, modifier: Modifier = Modifier, onClick/onEvent: \u2026 , content: (@Composable \u2026)? = null)",
+  "slot_override": "Most components accept an optional trailing `content` lambda that fully replaces the default internal layout while keeping the container, shape, colours and interaction.",
+  "test_tag": "Public components apply Modifier.testTag(\"Sushi<Name>\").",
+  "base_wrapper": "Atoms wrap their content in SushiComponentBase -> PassThroughBox, a Box that forwards parent constraints unchanged instead of loosening minWidth/minHeight to 0."
+ },
+ "components": [
+  {
+   "name": "SushiText",
+   "category": "content",
+   "layer": "atom",
+   "purpose": "Render all text in the system, with optional inline icons, markdown, decorations and read-more truncation.",
+   "source": {
+    "files": [
+     "atoms/text/SushiText.kt",
+     "atoms/text/SushiTextProps.kt",
+     "atoms/text/SushiTextDefaults.kt",
+     "atoms/text/SushiTextType.kt"
+    ],
+    "root": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/"
+   },
+   "anatomy": [
+    "prefixIcon (leading, gap = prefixSpacing)",
+    "continuousPrefixIcon (icon rendered inline with the text flow)",
+    "text body",
+    "continuousSuffixIcon",
+    "suffixIcon (trailing, gap = suffixSpacing)",
+    "overflowText affordance appended after an ellipsis on the last visible line"
+   ],
+   "variants": [
+    "plain",
+    "markdown (markdown = true)",
+    "with prefix/suffix icon",
+    "with continuous inline icon",
+    "underline decoration",
+    "line-through decoration",
+    "expandable / read-more (overflowText set)",
+    "auto-sizing (autoSize)"
+   ],
+   "sizes": "60 combinations via TextTypeSpec (SushiTextType.<Weight><Size>) \u2014 see typography.json",
+   "states": [
+    "default",
+    "truncated",
+    "expanded (read-more toggled)"
+   ],
+   "tokens": {
+    "typography_default": "SushiTextType.Regular100 (12sp / w400)",
+    "color_default": "SushiTheme.colors.text.default",
+    "icon_gap_default": "SushiTheme.dimens.spacing.micro (4dp) both sides",
+    "maxLines_default": "Int.MAX_VALUE",
+    "overflow_default": "TextOverflow.Ellipsis",
+    "minLines_default": 1,
+    "softWrap_default": true
+   },
+   "behavior": {
+    "read_more": "When overflowText is non-empty, the component measures the layout, finds the last visible line, and lays the affordance out as ' \u2026<overflowText>' inside that line; tapping toggles maxLines to Int.MAX_VALUE.",
+    "markdown": "Parsed by MarkdownParser.Default; result is memoised on (text + props + processor cache keys).",
+    "decoration": "Underline/LineThrough are drawn by SushiTextDecorationImpl, not by Compose's TextDecoration \u2014 this is why dotSize/gapSize/strokeWidth/colour are configurable.",
+    "font_scaling": "SushiTheme.fontSizeMultiplier is applied unless disableLinearFontScaling == true."
+   },
+   "accessibility": {
+    "semantics": "Inherits Compose Text semantics. No custom role.",
+    "notes": "overflowText is a tappable region without an explicit onClickLabel \u2014 a port should add one."
+   },
+   "composition": "The text primitive that Button, Tag, Checkbox, Radio, Switch, TextField, Snackbar, Tooltip, Dialog and Stepper all delegate to. Never render raw platform text inside a Sushi surface.",
+   "flutter_mapping": {
+    "widget": "SushiText wrapping RichText/Text.rich",
+    "type": "SushiTextStyleToken enum -> TextStyle from a ThemeExtension",
+    "read_more": "TextPainter measurement + a TextSpan with a TapGestureRecognizer",
+    "decoration": "CustomPainter or a custom TextDecoration is required for dotted underlines \u2014 Flutter's TextDecoration.underline has no dash control"
+   }
+  },
+  {
+   "name": "SushiIcon",
+   "category": "content",
+   "layer": "atom",
+   "purpose": "Render a Wasabi icon-font glyph as coloured, scalable text.",
+   "source": {
+    "files": [
+     "atoms/icon/SushiIcon.kt",
+     "atoms/icon/SushiIconProps.kt",
+     "atoms/icon/SushiIconSize.kt",
+     "atoms/icon/SushiIconCode.kt",
+     "atoms/icon/SushiIconCodes.kt",
+     "atoms/icon/SushiDefaultIconSet.kt"
+    ]
+   },
+   "anatomy": [
+    "single glyph",
+    "optional BorderSpec drawn around it"
+   ],
+   "variants": [
+    "static",
+    "clickable (onClick)",
+    "bordered (border)"
+   ],
+   "sizes": [
+    "Size50 10sp",
+    "Size100 12sp (default)",
+    "Size200 13",
+    "Size300 14",
+    "Size400 16",
+    "Size500 18",
+    "Size600 20",
+    "Size700 22",
+    "Size800 25",
+    "Size900 28"
+   ],
+   "states": [
+    "default",
+    "pressed (only when onClick is supplied; Modifier.atomClickable, indication off by default)"
+   ],
+   "tokens": {
+    "color_default": "SushiTheme.colors.icon.primary",
+    "font": "SushiTheme.iconTypography (WasabiFontFamily)",
+    "size_default": "SushiIconSize.Size100"
+   },
+   "behavior": {
+    "no_op_when_unparsable": "SushiIcon renders NOTHING if props.parsedIcon is null \u2014 i.e. if code is empty or already starts with '&#x'.",
+    "codepoint_parsing": "SushiIconCode.value is a hex string like \"e800\"; parsedValue = value.toIntOrNull(16).toChar().toString()",
+    "line_height_trim": "LineHeightStyle(alignment = Center, trim = Both) is forced so the glyph box has no extra leading and aligns optically with adjacent text.",
+    "font_scaling": "fontSizeMultiplier is ALWAYS applied \u2014 icons grow with the user's text-size preference."
+   },
+   "accessibility": {
+    "semantics": "None by default \u2014 a bare SushiIcon is an unlabelled glyph. Callers must add Modifier.contentDescription(...) or wrap in a labelled parent.",
+    "note": "Because icons are text, they inherit font scaling, which is good for low-vision users."
+   },
+   "composition": "Consumed as SushiIconProps by Button, Tag, TextField, Text, Stepper, Tooltip. Those parents inherit their own content colour into the icon unless the icon specifies one.",
+   "flutter_mapping": {
+    "widget": "Text(String.fromCharCode(int.parse(code,radix:16)), style: TextStyle(fontFamily: 'Wasabicons'))",
+    "alternative": "Generate an IconData catalogue from knowledge/data/icons.json and use Icon(); note Flutter's Icon sizes in logical px, not sp \u2014 to preserve Sushi behaviour scale the size by MediaQuery.textScaler",
+    "indirection": "Port SushiDefaultIconSet as a theme-level map so internal component icons can be re-pointed when swapping icon fonts"
+   }
+  },
+  {
+   "name": "SushiButton",
+   "category": "action",
+   "layer": "atom",
+   "purpose": "Primary interactive affordance; the system's only button.",
+   "source": {
+    "files": [
+     "atoms/button/SushiButton.kt",
+     "atoms/button/SushiButtonProps.kt",
+     "atoms/button/SushiButtonDefaults.kt",
+     "atoms/button/SushiButtonType.kt",
+     "atoms/button/SushiButtonSize.kt",
+     "atoms/button/SushiSolidButton.kt",
+     "atoms/button/SushiOutlineButton.kt",
+     "atoms/button/SushiTextButton.kt",
+     "atoms/button/SushiSurfaceButtonImpl.kt",
+     "atoms/button/ButtonImpl.kt",
+     "atoms/button/SushiButtonContentImpl.kt"
+    ]
+   },
+   "anatomy": [
+    "container (surface + shape + optional border)",
+    "prefixIcon",
+    "label (text)",
+    "subText (below label, 0.75x font size)",
+    "suffixIcon"
+   ],
+   "variants": [
+    {
+     "name": "Solid",
+     "role": "primary",
+     "background": "button.primaryBackground (theme v500)",
+     "border_width": 0
+    },
+    {
+     "name": "Outline",
+     "role": "secondary",
+     "background": "button.secondaryBackground (Transparent)",
+     "border_width": 1,
+     "border": "button.secondaryBorder (theme v500)"
+    },
+    {
+     "name": "Text",
+     "role": "tertiary/ghost",
+     "background": "button.ghostBackground (Transparent)",
+     "border_width": 0,
+     "indication": "none"
+    },
+    {
+     "name": "Underline",
+     "role": "link",
+     "renders_as": "SushiTextButton with SushiTextDecoration.Underline applied to the label; the variant carries dotSize/gapSize/strokeWidth/color"
+    }
+   ],
+   "sizes": [
+    {
+     "name": "Small",
+     "min_height_dp": 25,
+     "text": "regular200 (13sp)",
+     "icon_sp": 13,
+     "icon_gap_dp": 1,
+     "padding": "16 x 6"
+    },
+    {
+     "name": "Medium",
+     "min_height_dp": 32,
+     "text": "regular300 (14sp)",
+     "icon_sp": 14,
+     "icon_gap_dp": 2,
+     "padding": "16 x 8",
+     "default": true
+    },
+    {
+     "name": "Large",
+     "min_height_dp": 48,
+     "text": "regular400 (16sp)",
+     "icon_sp": 18,
+     "icon_gap_dp": 4,
+     "padding": "16 x 8"
+    }
+   ],
+   "states": {
+    "default": "colour tokens *Background / *Label / *Icon",
+    "pressed": "*BackgroundPressed / *LabelPressed / *IconPressed \u2014 an instant swap, tracked by a local isTapped state from pointerInput",
+    "disabled": "enabled == false -> *BackgroundDisabled / *LabelDisabled / *IconDisabled; clickable is also disabled",
+    "not_supported": [
+     "hover",
+     "focused",
+     "loading",
+     "selected",
+     "error"
+    ],
+    "loading_note": "There is NO loading state. A loading button must be composed by passing a SushiLoader through the `content` slot."
+   },
+   "tokens": {
+    "shape": "RoundedCornerShape(8.dp) \u2014 SushiButtonDefaults.shape",
+    "colors_group": "SushiTheme.colors.button.*",
+    "typography": "SushiTheme.typography.regular200/300/400 by size",
+    "subtext_ratio": 0.75,
+    "arrangement_default": "Arrangement.Center horizontally, Alignment.CenterVertically"
+   },
+   "behavior": {
+    "intrinsic_sizing": "SushiButton wraps itself in width(IntrinsicSize.Max).height(IntrinsicSize.Max) \u2014 the button hugs its content unless the caller constrains it.",
+    "min_interactive_disabled": "ButtonImpl provides LocalMinimumInteractiveComponentSize = 0.dp, deliberately removing Material's 48dp floor.",
+    "ripple": "Solid and Outline clip to the shape and use ripple(); Text/Underline use indication = null.",
+    "gradient": "If props.color is a BrushSpec, the container colour becomes Transparent and the brush is drawn as a background \u2014 gradient buttons are supported.",
+    "content_slot": "content: @Composable SushiButtonContentScope.() -> Unit exposes `isTapped: State<Boolean>` so custom content can react to press."
+   },
+   "accessibility": {
+    "semantics": "Modifier.semantics { role = Role.Button } on all four variants.",
+    "gaps": [
+     "No 48dp minimum target (Small = 25dp, Medium = 32dp)",
+     "No disabled-state announcement beyond Compose's clickable(enabled=false)",
+     "No onClickLabel plumbed through props"
+    ]
+   },
+   "composition": "Used as positiveButton/negativeButton/neutralButton in SushiAlertDialog and as the action in bottom-sheet footers.",
+   "flutter_mapping": {
+    "widget": "One SushiButton widget with a `SushiButtonType` enum, not four Flutter button classes",
+    "state": "StatefulWidget + Listener/GestureDetector tracking pressed, mirroring the isTapped pattern; do NOT use MaterialStateProperty colour resolution \u2014 Sushi's tokens are discrete, not interpolated",
+    "ink": "InkWell with customBorder for Solid/Outline; GestureDetector (no splash) for Text/Underline",
+    "sizing": "IntrinsicWidth/IntrinsicHeight equivalents: let the Row hug content and apply ConstrainedBox(minHeight:)",
+    "touch_target": "Wrap in a 48dp-minimum hit area even though Sushi does not"
+   }
+  },
+  {
+   "name": "SushiTag",
+   "category": "content",
+   "layer": "atom",
+   "purpose": "Compact non-interactive-by-default label for categories, attributes, status and offers.",
+   "source": {
+    "files": [
+     "atoms/tag/SushiTag.kt",
+     "atoms/tag/SushiTagProps.kt",
+     "atoms/tag/SushiTagDefaults.kt",
+     "atoms/tag/SushiTagType.kt",
+     "atoms/tag/SushiTagSize.kt",
+     "atoms/tag/SushiTagUtils.kt"
+    ]
+   },
+   "anatomy": [
+    "container surface",
+    "prefixIcon",
+    "text (SushiTextProps)",
+    "suffixIcon"
+   ],
+   "variants": [
+    "Rounded (default)",
+    "Capsule",
+    "RoundedOutline",
+    "CapsuleOutline",
+    "RoundedDashed",
+    "CapsuleDashed"
+   ],
+   "sizes": [
+    {
+     "name": "Nano",
+     "text": "semiBold050 (10sp)",
+     "icon_sp": 10,
+     "padding": "0 v / 2 h",
+     "radius_dp": 4
+    },
+    {
+     "name": "Tiny",
+     "text": "semiBold100 (12sp)",
+     "icon_sp": 12,
+     "padding": "0 v / 2 h",
+     "radius_dp": 3
+    },
+    {
+     "name": "Small",
+     "text": "semiBold200 (13sp)",
+     "icon_sp": 13,
+     "padding": "4 all",
+     "radius_dp": 3
+    },
+    {
+     "name": "Medium",
+     "text": "semiBold300 (14sp)",
+     "icon_sp": 14,
+     "padding": "6 all",
+     "radius_dp": 3,
+     "default": true
+    },
+    {
+     "name": "Large",
+     "text": "semiBold400 (16sp)",
+     "icon_sp": 16,
+     "padding": "8 all",
+     "radius_dp": 3
+    },
+    {
+     "name": "ExtraLarge",
+     "text": "semiBold400 (16sp)",
+     "icon_sp": 16,
+     "padding": "12 v / 16 h",
+     "radius_dp": 3
+    }
+   ],
+   "states": [
+    "default",
+    "pressed (ripple, only when onClick is supplied)"
+   ],
+   "tokens": {
+    "background_default": "SushiTheme.colors.theme.accentColor",
+    "label_default": "SushiTheme.colors.button.primaryLabel (White in both schemes)",
+    "palette": "SushiTheme.colors.tag.* provides 9 primary (solid) and 8 secondary (tint) hues: black, grey, green, purple, teal, pink, yellow, orange, blue",
+    "capsule_padding_multiplier": 1.5,
+    "dashed_pattern": "dashWidth = dashGap = spacing.micro (4dp) when the type is *Dashed and no explicit borderType is given"
+   },
+   "behavior": {
+    "icon_colour_inheritance": "prefix/suffix icons inherit the resolved text colour unless they set their own.",
+    "icon_gap": "iconSpacing ?: the tag's own left content padding.",
+    "intrinsic_sizing": "width(IntrinsicSize.Max).height(IntrinsicSize.Max)"
+   },
+   "accessibility": {
+    "semantics": "None. A clickable tag gets no Role.Button. A port should add it."
+   },
+   "composition": "Overlaid on media (offer badges), inline in list rows (dietary/veg markers), grouped in a horizontally scrolling row (filter chips).",
+   "flutter_mapping": {
+    "widget": "SushiTag with SushiTagType + SushiTagSize enums driving a lookup table",
+    "shape": "BorderRadius.circular(3/4) or circular(30) for capsule",
+    "dashed": "CustomPainter with a dashed path \u2014 Flutter has no dashed Border"
+   }
+  },
+  {
+   "name": "SushiCard",
+   "category": "structure",
+   "layer": "atom",
+   "purpose": "Contained surface for grouping related content.",
+   "source": {
+    "files": [
+     "atoms/card/SushiCard.kt"
+    ]
+   },
+   "anatomy": [
+    "container (shape + containerColor + elevation)",
+    "optional BorderSpec",
+    "ColumnScope content slot"
+   ],
+   "variants": [
+    "filled (default)",
+    "outlined (border)",
+    "elevated (elevation > 0)",
+    "dashed-border",
+    "ticket-shaped (TicketShape)"
+   ],
+   "sizes": "none \u2014 the card is sized entirely by its modifier and content",
+   "states": [
+    "default"
+   ],
+   "tokens": {
+    "shape_default": "RoundedCornerShape(spacing.base = 12dp)",
+    "container_default": "surface.primary (White light / Slate800 dark)",
+    "elevation_default": "spacing.femto = 0.dp"
+   },
+   "behavior": {
+    "api_note": "SushiCard is a thin wrapper over Material3 Card. It has NO Props object \u2014 it takes named parameters directly, which makes it the only inconsistent public API in the library.",
+    "border": "Applied via Modifier.border(BorderSpec) so it supports gradients, dashes and per-side rendering, unlike Material's BorderStroke."
+   },
+   "accessibility": {
+    "semantics": "None added."
+   },
+   "composition": "Container for restaurant/dish rows, offer cards, order summaries.",
+   "flutter_mapping": {
+    "widget": "Container with BoxDecoration (color, borderRadius, boxShadow, border) \u2014 do NOT use Material Card, whose default elevation and margin are not Sushi's",
+    "elevation": "Only emit boxShadow in light mode (see elevation.md)"
+   }
+  },
+  {
+   "name": "SushiCheckBox",
+   "category": "selection",
+   "layer": "atom",
+   "purpose": "Independent boolean selection with a label.",
+   "source": {
+    "files": [
+     "atoms/checkbox/SushiCheckBox.kt",
+     "atoms/checkbox/SushiCheckBoxProps.kt",
+     "atoms/checkbox/SushiCheckBoxDefaults.kt",
+     "atoms/checkbox/SushiCheckboxSize.kt",
+     "atoms/checkbox/CheckBoxDirection.kt"
+    ]
+   },
+   "anatomy": [
+    "box",
+    "text (primary)",
+    "subText (secondary, below)",
+    "gap = boxPadding on the label-facing side"
+   ],
+   "variants": [
+    "direction = Start (default)",
+    "direction = End"
+   ],
+   "sizes": [
+    {
+     "name": "Default",
+     "scale": 0.9,
+     "drawn_dp": 18.9,
+     "text": "Regular300"
+    },
+    {
+     "name": "Mini",
+     "scale": 0.75,
+     "drawn_dp": 15.75,
+     "text": "Regular100"
+    }
+   ],
+   "states": [
+    "unchecked (default)",
+    "checked",
+    "disabled-checked",
+    "disabled-unchecked"
+   ],
+   "state_not_supported": [
+    "indeterminate \u2014 SushiCheckBox exposes only a Boolean `checked`, not a TriStateCheckbox"
+   ],
+   "tokens": {
+    "checked_box": "props.color ?: SushiTheme.colors.base.theme.v600  (NOTE: base.theme, i.e. the RAW brand ramp, not the theme-aware one)",
+    "checkmark": "SushiTheme.colors.white",
+    "unchecked_box_fill": "SushiTheme.colors.surface.primary",
+    "disabled": "SushiTheme.colors.grey.v500",
+    "base_size_dp": 21,
+    "gap": "SushiTheme.dimens.spacing.macro (8dp)",
+    "text_padding": "primary 6dp top+bottom, subText 2dp top / 6dp bottom",
+    "vertical_alignment_default": "Alignment.Top"
+   },
+   "behavior": {
+    "min_interactive_disabled": "LocalMinimumInteractiveComponentSize = 0.dp",
+    "double_scale": "Modifier.scale(scale).size(21.dp * scale) \u2014 the scale factor is applied to both the draw and the layout size"
+   },
+   "accessibility": {
+    "semantics": "The whole Row is `Modifier.clickable(role = Role.Checkbox)`; the inner Material3 Checkbox has `onCheckedChange = null` so it contributes no semantics of its own.",
+    "critical_gap": "Because it uses `clickable`, not `toggleable`, the CHECKED STATE IS NOT ANNOUNCED. A screen reader says 'checkbox' but never 'checked'/'not checked'. Fix in a port by using a toggleable/Semantics(checked:) wrapper.",
+    "positive": "The entire row (control + label + subText) is the tap target, not just the box.",
+    "gap": "Mini at ~15.75dp drawn is far below any minimum-target guideline; LocalMinimumInteractiveComponentSize is set to 0."
+   },
+   "composition": "Used as SushiDropDownProps.DropDownItem.CheckBoxItem for multi-select menus and filters.",
+   "flutter_mapping": {
+    "widget": "Row(children:[box, Column(label, subLabel)]) with a Semantics(checked:) wrapper",
+    "tri_state": "Do not add tri-state unless the product needs it \u2014 Sushi has none",
+    "colour": "Resolve from a token class, not MaterialStateProperty"
+   }
+  },
+  {
+   "name": "SushiRadioButton",
+   "category": "selection",
+   "layer": "atom",
+   "purpose": "Mutually exclusive selection within a group.",
+   "source": {
+    "files": [
+     "atoms/radio/SushiRadioButton.kt",
+     "atoms/radio/SushiRadioButtonProps.kt",
+     "atoms/radio/SushiRadioButtonDefaults.kt",
+     "atoms/radio/RadioButtonDirection.kt"
+    ]
+   },
+   "anatomy": [
+    "radio circle",
+    "text",
+    "subText",
+    "gap = padding on the label-facing side"
+   ],
+   "variants": [
+    "direction = Start (default)",
+    "direction = End"
+   ],
+   "sizes": [
+    {
+     "name": "single",
+     "dp": 21
+    }
+   ],
+   "states": [
+    "unselected (default)",
+    "selected",
+    "disabled"
+   ],
+   "tokens": {
+    "size_dp": 21,
+    "gap": "spacing.macro (8dp)",
+    "text": "SushiTextType.Regular300",
+    "colors": "props.selectedColor / props.unselectedColor, else Material RadioButton defaults resolved against the theme",
+    "vertical_alignment_default": "Alignment.Top"
+   },
+   "behavior": {
+    "grouping": "Sushi does NOT ship a RadioGroup. Exclusivity is the caller's responsibility; props.id exists to identify the option."
+   },
+   "accessibility": {
+    "semantics": "The whole Row is `Modifier.selectable(selected = isSelected, role = Role.RadioButton)`; the inner Material3 RadioButton has `onClick = null`.",
+    "positive": "`selectable(selected = \u2026)` DOES carry the selected state, so radio buttons announce correctly \u2014 unlike SushiCheckBox and SushiSwitch. The whole row is the tap target.",
+    "gap": "No `Modifier.selectableGroup()` wrapper is provided and Sushi ships no RadioGroup, so screen readers do not announce 'x of n'."
+   },
+   "composition": "Used as SushiDropDownProps.DropDownItem.RadioButtonItem.",
+   "flutter_mapping": {
+    "widget": "Radio-like custom widget; wrap the set in Semantics(inMutuallyExclusiveGroup: true) \u2014 this is an improvement over Sushi, and worth making"
+   }
+  },
+  {
+   "name": "SushiSwitch",
+   "category": "selection",
+   "layer": "atom",
+   "purpose": "Immediate on/off toggle for a setting.",
+   "source": {
+    "files": [
+     "atoms/switch/SushiSwitch.kt",
+     "atoms/switch/SwitchImpl.kt",
+     "atoms/switch/SushiSwitchProps.kt",
+     "atoms/switch/SushiSwitchDefaults.kt",
+     "atoms/switch/SwitchDirection.kt"
+    ]
+   },
+   "anatomy": [
+    "track (34dp wide, 14dp stroke, round caps)",
+    "thumb (20dp circle)",
+    "text",
+    "subText"
+   ],
+   "variants": [
+    "direction = Start (default)",
+    "direction = End"
+   ],
+   "sizes": [
+    {
+     "name": "single",
+     "track_w": 34,
+     "thumb": 20,
+     "thumb_travel": 14
+    }
+   ],
+   "states": [
+    "unchecked (default)",
+    "checked",
+    "disabled-checked",
+    "disabled-unchecked",
+    "dragging"
+   ],
+   "tokens": {
+    "checked_thumb": "props.color ?: colors.base.theme.v500",
+    "checked_track": "colors.base.theme.v300",
+    "unchecked_thumb": "colors.grey.v200",
+    "unchecked_track": "colors.grey.v500",
+    "disabled_checked_thumb": "colors.grey.v400",
+    "disabled_checked_track": "colors.grey.v200",
+    "disabled_unchecked_thumb": "colors.grey.v400",
+    "disabled_unchecked_track": "colors.grey.v200",
+    "gap": "spacing.extra (16dp)",
+    "text": "SushiTextType.Regular300"
+   },
+   "behavior": {
+    "drag": "AnchoredDraggableState \u2014 the thumb can be dragged, not just tapped. Positional threshold 0.7, velocity threshold 125dp.",
+    "animation": "TweenSpec 100ms for offset; animateColorAsState for the thumb colour",
+    "custom_impl": "SwitchImpl is a fork of Material's Switch, not a wrapper \u2014 the track is drawn with drawLine(StrokeCap.Round)"
+   },
+   "accessibility": {
+    "semantics": "The whole Row is `Modifier.clickable(role = Role.Checkbox)`. The inner SwitchImpl receives `onCheckedChange = null`, so its own `Role.Switch` toggleable branch is never taken.",
+    "critical_gap_1": "The announced role is CHECKBOX, not SWITCH. Almost certainly a bug \u2014 SwitchImpl itself uses Role.Switch when it owns the callback.",
+    "critical_gap_2": "State is not announced (clickable, not toggleable).",
+    "gap": "The declared SushiSwitchDefaults.switchSize (21dp) is unused by the drawing code; the real geometry is 34x20dp."
+   },
+   "composition": "Settings rows, filter toggles ('Veg only', 'Offers only').",
+   "flutter_mapping": {
+    "widget": "Custom widget \u2014 Flutter's Switch/CupertinoSwitch geometry does not match 34x20 with a 14dp track stroke",
+    "gesture": "Draggable + AnimationController; keep the 0.7 positional threshold"
+   }
+  },
+  {
+   "name": "SushiTextField",
+   "category": "input",
+   "layer": "atom",
+   "purpose": "Single- or multi-line text entry with label, support text, icons and error state.",
+   "source": {
+    "files": [
+     "atoms/textfield/SushiTextField.kt",
+     "atoms/textfield/SushiTextFieldProps.kt",
+     "atoms/textfield/SushiTextFieldDefaults.kt",
+     "atoms/textfield/SushiTextFieldColors.kt"
+    ]
+   },
+   "anatomy": [
+    "container (outlined)",
+    "label (floating)",
+    "leadingIcon (always visible)",
+    "prefixIcon / prefixText (visible only when focused or non-empty)",
+    "input text",
+    "placeholder",
+    "suffixIcon / suffixText (visible only when focused or non-empty)",
+    "reset button (auto)",
+    "trailingIcon (always visible)",
+    "supportText / error text below"
+   ],
+   "variants": [
+    "outlined (the only shipped variant \u2014 SushiTextFieldDefaults.outlinedColors())"
+   ],
+   "sizes": "none \u2014 height follows minLines/maxLines",
+   "states": [
+    "unfocused (default)",
+    "focused",
+    "disabled",
+    "readOnly",
+    "error (isError)"
+   ],
+   "state_not_supported": [
+    "hover",
+    "success/valid styling"
+   ],
+   "tokens": {
+    "shape": "RoundedCornerShape(12.dp)",
+    "input_text": "regular300 (14sp)",
+    "label_text": "regular100 (12sp)",
+    "support_text": "regular100 (12sp)",
+    "indicator_unfocused": "border.moderate",
+    "indicator_focused": "border.inverse",
+    "indicator_error": "border.error",
+    "indicator_disabled": "surface.disabled",
+    "container_focused_unfocused": "surface.primary",
+    "container_disabled": "surface.disabled",
+    "label_unfocused": "text.quaternary",
+    "label_focused": "text.primary",
+    "label_error": "text.error",
+    "placeholder_unfocused": "text.quaternary",
+    "placeholder_focused": "text.tertiary",
+    "support_error": "text.error",
+    "colors_type": "SushiTextFieldColors \u2014 42 explicit colour slots across text/container/cursor/indicator/leading/trailing/label/placeholder/support/prefix/suffix x unfocused/focused/disabled/error"
+   },
+   "behavior": {
+    "reset_button": "Rendered automatically when text is non-empty, showResetButton != false and !readOnly. Uses SushiTheme.defaultIconSet.clearField (IconCrossCircleFill) so a custom icon font can remap it.",
+    "prefix_visibility": "prefixIcon/suffixIcon/prefixText/suffixText appear only when focused or non-empty; leadingIcon/trailingIcon are always visible. This is a deliberate two-tier affordance model.",
+    "focus_error_precedence": "error > focused > disabled > unfocused in every colour resolver.",
+    "underlying": "Wraps Material3 OutlinedTextField."
+   },
+   "accessibility": {
+    "semantics": "Inherits Material3 text-field semantics.",
+    "gap": "The error message is rendered as supportingText but there is no explicit liveRegion or error semantics \u2014 screen readers get the text but not an error announcement."
+   },
+   "composition": "Search bars, address forms, promo-code entry.",
+   "flutter_mapping": {
+    "widget": "TextField with InputDecoration + a SushiTextFieldColors-equivalent token class",
+    "state": "FocusNode listener + controller listener to drive the two-tier prefix visibility",
+    "error": "Use Semantics(liveRegion: true) on the error text \u2014 an improvement over Sushi"
+   }
+  },
+  {
+   "name": "SushiOTPTextField",
+   "category": "input",
+   "layer": "component",
+   "purpose": "Fixed-length code entry rendered as discrete cells.",
+   "source": {
+    "files": [
+     "components/otptextfield/SushiOTPTextField.kt",
+     "components/otptextfield/SushiOTPTextFieldDefaults.kt",
+     "components/otptextfield/SushiOTPTextFieldType.kt",
+     "components/otptextfield/SushiOTPTextFieldColors.kt",
+     "components/otptextfield/SushiOTPState.kt"
+    ]
+   },
+   "anatomy": [
+    "row of N cells",
+    "per-cell container + outline/underline",
+    "digit glyph",
+    "cursor in the active cell"
+   ],
+   "variants": [
+    "Outlined (full border)",
+    "Filled (background, transparent outline)",
+    "Underlined (bottom line only)"
+   ],
+   "sizes": [
+    {
+     "cell_w": 48,
+     "cell_h": 48,
+     "gap": 8,
+     "length_default": 6,
+     "radius": 8
+    }
+   ],
+   "states": [
+    "unfocused",
+    "focused (active cell)",
+    "disabled",
+    "error"
+   ],
+   "tokens": {
+    "outlined": "outline unfocused = text.secondary, focused = text.primary, error = text.error, container = transparent",
+    "filled": "container = surface.primary, outline = transparent in all states",
+    "underlined": "see SushiOTPTextFieldDefaults.underlinedColors()",
+    "outline_thickness_dp": 2,
+    "text_unfocused": "text.secondary",
+    "text_focused": "text.primary",
+    "text_disabled": "text.disabled",
+    "text_error": "text.error"
+   },
+   "behavior": {
+    "state_holder": "SushiOTPState manages the value and active index."
+   },
+   "accessibility": {
+    "positive": "Each cell sets `contentDescription = \"OTP Digit ${position + 1} of ${state.length}\"` \u2014 one of only two places in the library where a component generates its own accessibility label.",
+    "gap": "No error announcement; the error state is colour-only."
+   },
+   "composition": "Login / order-verification flows.",
+   "flutter_mapping": {
+    "widget": "A single hidden TextField driving N painted cells (the same trick Sushi uses) rather than N real TextFields \u2014 keeps paste and autofill working"
+   }
+  },
+  {
+   "name": "SushiStepper",
+   "category": "action",
+   "layer": "component",
+   "purpose": "Quantity control: add an item, then increment/decrement it. The single most commerce-specific component in Sushi.",
+   "source": {
+    "files": [
+     "components/stepper/SushiStepper.kt",
+     "components/stepper/SushiStepperProps.kt",
+     "components/stepper/StepperDefaults.kt",
+     "components/stepper/SushiStepperSize.kt",
+     "components/stepper/SushiStepperColorConfig.kt"
+    ]
+   },
+   "anatomy": [
+    "container (fixed w x h, bordered, filled)",
+    "decrement icon (IconRemove)",
+    "animated count / 'ADD' label",
+    "increment icon"
+   ],
+   "variants": [
+    "enabledZero (count == 0 \u2014 tinted background, brand text, reads as 'ADD')",
+    "enabledNonZero (count > 0 \u2014 brand background, white text)",
+    "disabled (grey)",
+    "maxCount reached (increment tinted with maxCountPositiveActionButtonColor)"
+   ],
+   "sizes": [
+    {
+     "name": "Small",
+     "w": 72,
+     "h": 26,
+     "text": "SemiBold300",
+     "text_dp": 13,
+     "icon": "Size100",
+     "radius_dp": 6
+    },
+    {
+     "name": "SmallV2",
+     "w": 82,
+     "h": 30,
+     "text": "SemiBold400",
+     "text_dp": 15,
+     "icon": "Size100",
+     "radius_dp": 8
+    },
+    {
+     "name": "Medium",
+     "w": 90,
+     "h": 32,
+     "text": "SemiBold400",
+     "text_dp": 15,
+     "icon": "Size100",
+     "radius_dp": 8
+    },
+    {
+     "name": "Normal",
+     "w": 120,
+     "h": 40,
+     "text": "Bold600",
+     "text_dp": 19,
+     "icon": "Size300",
+     "radius_dp": 8,
+     "default": true
+    },
+    {
+     "name": "Large",
+     "w": 104,
+     "h": 48,
+     "text": "SemiBold600",
+     "text_dp": 19,
+     "icon": "Size500",
+     "radius_dp": 8
+    }
+   ],
+   "states": [
+    "zero/ADD",
+    "counting",
+    "at maxCount",
+    "disabled (with optional disabledMessage)"
+   ],
+   "tokens": {
+    "colors_group": "SushiTheme.colors.stepper.*",
+    "zero": "bg = stepper.secondaryBackground (theme v050), text/icons = stepper.primaryBackground (theme v500), border = stepper.primaryBackground",
+    "non_zero": "bg = border = stepper.primaryBackground, text/icons = white",
+    "disabled": "text = grey.v500, icons = grey.v400, border = grey.v300, bg = grey.v100",
+    "border_width_dp": 0.7,
+    "default_label": "\"ADD\"",
+    "content_padding": "horizontal spacing.micro (4dp)"
+   },
+   "behavior": {
+    "zero_tap_increments": "When count == 0, tapping the DECREMENT slot also calls onIncrement \u2014 the whole control acts as an 'ADD' button until the count is non-zero.",
+    "max_count": "onIncrementFail is invoked when incrementing past maxCount.",
+    "disabled_tap": "onDisabledClick fires only when count != 0.",
+    "animation": "AnimatedContent slide+fade keyed on increment vs decrement direction, plus Modifier.animateContentSize on the container."
+   },
+   "accessibility": {
+    "gap": "No semantics, no role, no value announcement. Small (26dp) is well below any target guideline. A port should add Semantics(value:, increasedValue:, decreasedValue:, onIncrease:, onDecrease:)."
+   },
+   "composition": "Placed at the trailing edge of a dish row or overlaid on a dish image.",
+   "flutter_mapping": {
+    "widget": "Custom widget with a fixed Size from a lookup map",
+    "animation": "AnimatedSwitcher with a SlideTransition+FadeTransition whose direction is chosen by comparing old and new counts; AnimatedSize on the container",
+    "semantics": "Add SemanticsProperties for increase/decrease \u2014 a genuine improvement over Sushi"
+   }
+  },
+  {
+   "name": "SushiDivider",
+   "category": "structure",
+   "layer": "atom",
+   "purpose": "Visual separation between sections and list rows, with decorative variants.",
+   "source": {
+    "files": [
+     "atoms/separator/SushiDivider.kt",
+     "atoms/separator/SushiDividerProps.kt",
+     "atoms/separator/SushiDividerDefaults.kt",
+     "atoms/separator/SushiDividerType.kt"
+    ]
+   },
+   "anatomy": [
+    "a single drawn line/path"
+   ],
+   "variants": [
+    {
+     "name": "Straight",
+     "thickness_dp": 1,
+     "default": true
+    },
+    {
+     "name": "StraightThick",
+     "thickness_dp": 8,
+     "use": "section break, reads as a spacer band"
+    },
+    {
+     "name": "Dashed",
+     "thickness_dp": 1,
+     "pattern_dp": "3 on / 2.5 off"
+    },
+    {
+     "name": "DashedMedium",
+     "thickness_dp": 1
+    },
+    {
+     "name": "Dotted",
+     "thickness_dp": 3,
+     "pattern_dp": "0.2 on / 4.5 off, round cap"
+    },
+    {
+     "name": "DottedSpaced",
+     "thickness_dp": 0.8,
+     "pattern_dp": "0.4 on / 4 off"
+    },
+    {
+     "name": "Vertical",
+     "thickness_dp": 1
+    },
+    {
+     "name": "VerticalDotted",
+     "thickness_dp": 3,
+     "pattern_dp": "0.2 on / 4.5 off"
+    },
+    {
+     "name": "ZigZag",
+     "params": "direction Top|Bottom, radius (4dp), width (12dp), height (24dp)",
+     "note": "KDoc says this style 'should be moved to a project-specific implementation' \u2014 treat as non-core"
+    }
+   ],
+   "sizes": "thickness is per-type; overridable via props.height",
+   "states": [
+    "default"
+   ],
+   "tokens": {
+    "color_default": "SushiTheme.colors.grey.v300"
+   },
+   "behavior": {
+    "drawing": "Canvas + drawLine with PathEffect.dashPathEffect; the ZigZag is a generated Path with rounded joins."
+   },
+   "accessibility": {
+    "semantics": "None \u2014 decorative."
+   },
+   "composition": "Between list rows, between bottom-sheet sections (there rendered as a 0.5dp border.moderate Material HorizontalDivider rather than SushiDivider).",
+   "flutter_mapping": {
+    "widget": "CustomPaint with a dashed path; Flutter's Divider cannot do dashes/dots/zigzag",
+    "colour": "grey.v300 token"
+   }
+  },
+  {
+   "name": "SushiImage",
+   "category": "media",
+   "layer": "atom",
+   "purpose": "Display a Painter-backed image with design-system shape, border, filter and scaling.",
+   "source": {
+    "files": [
+     "atoms/image/SushiImage.kt",
+     "atoms/image/SushiImageProps.kt",
+     "atoms/image/SushiImageDefaults.kt",
+     "atoms/image/ColorFilters.kt"
+    ]
+   },
+   "anatomy": [
+    "background (bgColor)",
+    "image",
+    "optional BorderSpec",
+    "clipped to shape"
+   ],
+   "variants": [
+    "plain",
+    "shaped",
+    "bordered",
+    "colour-filtered (e.g. ColorFilter.grayscale(percentage))",
+    "rotated"
+   ],
+   "sizes": "caller-driven: width, height, aspectRatio, scaleFactor",
+   "states": [
+    "default"
+   ],
+   "state_not_supported": [
+    "loading",
+    "error/fallback \u2014 Sushi does NOT ship image loading. props.painter is supplied by the caller (e.g. Coil), so placeholder/error states are the caller's job, typically via SushiShimmer."
+   ],
+   "tokens": {
+    "contentScale_default": "ContentScale.Fit",
+    "alignment_default": "Alignment.Center",
+    "alpha_default": 1.0
+   },
+   "behavior": {
+    "grayscale_helper": "ColorFilter.grayscale(percentage: Int = 100) blends saturation from full colour (0) to fully grey (100) \u2014 used for out-of-stock / unavailable media."
+   },
+   "accessibility": {
+    "semantics": "props.contentDescription is passed through to Compose Image."
+   },
+   "composition": "Wrapped by SushiMedia; used as SushiAlertDialogProps.image and SushiTooltipProps.prefixImage/suffixImage.",
+   "flutter_mapping": {
+    "widget": "ClipRRect + Image + optional ColorFiltered",
+    "grayscale": "ColorFilter.matrix with the same saturation matrix",
+    "loading": "Keep loading out of the design-system widget, exactly as Sushi does; compose with a shimmer placeholder"
+   }
+  },
+  {
+   "name": "SushiAnimation",
+   "category": "media",
+   "layer": "atom",
+   "purpose": "Render a Lottie animation with design-system framing and playback control.",
+   "source": {
+    "files": [
+     "atoms/animation/SushiAnimation.kt",
+     "atoms/animation/SushiAnimationProps.kt",
+     "atoms/animation/SushiAnimationPlayback.kt",
+     "atoms/animation/SushiAnimationSource.kt",
+     "atoms/animation/SushiAnimationConstants.kt",
+     "atoms/animation/SushiAnimationDefaults.kt"
+    ]
+   },
+   "anatomy": [
+    "container (bgColor, shape, width/height/aspectRatio)",
+    "Lottie surface"
+   ],
+   "variants_by_source": [
+    "LottieAssetSource",
+    "LottieFileSource",
+    "LottieJsonSource",
+    "LottieResourceIdSource",
+    "LottieUrlSource",
+    "LottieCompositionSource"
+   ],
+   "sizes": "caller-driven",
+   "states": [
+    "playing",
+    "paused (AutoPlay.isPlaying = false)",
+    "externally scrubbed (Playback.Progress)"
+   ],
+   "tokens": {
+    "playback_default": "AutoPlay(isPlaying = true, restartOnPlay = true, reverseOnRepeat = false, speed = 1f, iterations = 1)",
+    "infinite": "SushiAnimationConstants.IterateForever = Int.MAX_VALUE"
+   },
+   "behavior": {
+    "platform": "expect/actual per target (android/ios/desktop/js/wasmJs) behind PlatformLottieComposition."
+   },
+   "accessibility": {
+    "semantics": "props.contentDescription."
+   },
+   "composition": "Wrapped by SushiMedia; used for empty states, success confirmations and order-tracking illustrations.",
+   "flutter_mapping": {
+    "widget": "lottie package; map AutoPlay/Progress onto an AnimationController (repeat/forward vs .value)",
+    "reduced_motion": "Gate on MediaQuery.disableAnimations"
+   }
+  },
+  {
+   "name": "SushiMedia",
+   "category": "media",
+   "layer": "component",
+   "purpose": "One call site that renders either an image or an animation, so product code does not branch on media type.",
+   "source": {
+    "files": [
+     "components/media/SushiMedia.kt",
+     "components/media/SushiMediaProps.kt"
+    ]
+   },
+   "anatomy": [
+    "delegates entirely to SushiImage or SushiAnimation"
+   ],
+   "variants": [
+    "SushiMediaProps.Image(props)",
+    "SushiMediaProps.Animation(props)"
+   ],
+   "sizes": "inherited from the wrapped props",
+   "states": "inherited",
+   "tokens": "inherited",
+   "behavior": {
+    "why": "Backend-driven UI can send either an image URL or a Lottie URL for the same slot; SushiMedia makes that a data decision rather than a layout decision."
+   },
+   "accessibility": {
+    "semantics": "inherited"
+   },
+   "composition": "The recommended media slot for any server-driven card.",
+   "flutter_mapping": {
+    "widget": "A sealed class (Dart sealed class + switch) mirroring SushiMediaProps"
+   }
+  },
+  {
+   "name": "SushiLoader",
+   "category": "feedback",
+   "layer": "atom",
+   "purpose": "Indeterminate progress spinner.",
+   "source": {
+    "files": [
+     "atoms/loader/SushiLoader.kt",
+     "atoms/loader/SushiLoaderProps.kt",
+     "atoms/loader/SushiLoaderDefaults.kt"
+    ]
+   },
+   "anatomy": [
+    "outer arc (310 degrees sweep)",
+    "inner arc (90 degrees sweep, counter-rotating)"
+   ],
+   "variants": [
+    "single visual variant; colours and speed configurable"
+   ],
+   "sizes": [
+    {
+     "min_dp": 50,
+     "note": "SushiLoaderDefaults.minSize; the drawing scales to min(width,height), stroke = size/13, inner radius = 0.71 x outer"
+    }
+   ],
+   "states": [
+    "animating (always)"
+   ],
+   "state_not_supported": [
+    "determinate progress \u2014 there is no progress value input anywhere in Sushi"
+   ],
+   "tokens": {
+    "inner_color": "theme.v500",
+    "outer_color": "theme.v500",
+    "duration_ms": 1000,
+    "easing": "LinearEasing",
+    "speed": "animationSpeedMultiplier divides the duration"
+   },
+   "behavior": {
+    "counter_rotation": "innerStartAngle = 360 - outerStartAngle - innerAngleOffset, so the two arcs sweep in opposite directions."
+   },
+   "accessibility": {
+    "gap": "No semantics, no liveRegion, no reduced-motion opt-out."
+   },
+   "composition": "Full-screen blocking states, and inside a SushiButton `content` slot for a loading button.",
+   "flutter_mapping": {
+    "widget": "CustomPaint + AnimationController(1s, repeat, linear) drawing two arcs; do not substitute CircularProgressIndicator \u2014 the two-arc counter-rotation is the brand signature"
+   }
+  },
+  {
+   "name": "SushiShimmer",
+   "category": "feedback",
+   "layer": "atom",
+   "purpose": "Skeleton/placeholder loading treatment.",
+   "source": {
+    "files": [
+     "atoms/shimmer/SushiShimmer.kt",
+     "atoms/shimmer/SushiShimmerProps.kt",
+     "atoms/shimmer/SushiShimmerDefaults.kt",
+     "atoms/shimmer/SushiShimmerScope.kt",
+     "modifiers/shimmer/Shimmer.kt"
+    ]
+   },
+   "anatomy": [
+    "base fill",
+    "translating highlight gradient"
+   ],
+   "variants": [
+    {
+     "name": "component SushiShimmer",
+     "what": "a standalone shimmering block"
+    },
+    {
+     "name": "Modifier.shimmer(enabled, \u2026)",
+     "what": "overlays shimmer on ANY composable, with an optional cross-fade to the real content"
+    },
+    {
+     "name": "SushiShimmerType.Overlay(color, shape)",
+     "what": "shimmer painted over existing content"
+    },
+    {
+     "name": "SushiShimmerType.Shape(shape = RoundedCornerShape(20.dp), shapeColor, color)",
+     "what": "shimmer fills a shape, hiding content"
+    },
+    {
+     "name": "SushiShimmerProgress.Auto(duration)",
+     "what": "self-animating"
+    },
+    {
+     "name": "SushiShimmerProgress (manual)",
+     "what": "externally driven progress"
+    }
+   ],
+   "sizes": "caller-driven",
+   "states": [
+    "enabled (shimmering)",
+    "disabled (real content)",
+    "transitioning (alpha cross-fade)"
+   ],
+   "tokens": {
+    "bg": "SushiTheme.colors.surface.shimmer (Grey200 light / Slate700 dark)",
+    "highlight": "SushiTheme.colors.surface.primary",
+    "gradient_width_px": 500,
+    "angle_offset_deg": 270,
+    "duration_ms": 1000,
+    "delay_ms": 50
+   },
+   "behavior": {
+    "cross_fade": "enableTransition animates shimmerAlpha; fade-in draws the real content underneath at (1 - alpha), fade-out animates alpha to 0 and only then cancels the progress animation \u2014 so the skeleton never snaps away.",
+    "placeholder_warning": "SushiTheme.colors.shimmer.start/end exist but are placeholder White values. The component correctly uses surface.shimmer / surface.primary instead."
+   },
+   "accessibility": {
+    "gap": "No semantics; content behind the shimmer is still in the tree during a cross-fade."
+   },
+   "composition": "The canonical loading state for lists and cards \u2014 Sushi has no spinner-in-a-list pattern.",
+   "flutter_mapping": {
+    "widget": "ShaderMask with a LinearGradient whose stops animate, plus an AnimatedOpacity cross-fade",
+    "note": "Reproduce the fade-out-then-cancel ordering; a naive implementation flickers"
+   }
+  },
+  {
+   "name": "SushiIndicator",
+   "category": "navigation",
+   "layer": "atom",
+   "purpose": "Page-position indicator for pagers and carousels.",
+   "source": {
+    "files": [
+     "atoms/indicators/SushiIndicator.kt",
+     "atoms/indicators/Dot.kt",
+     "atoms/indicators/model/DotGraphic.kt",
+     "atoms/indicators/type/*.kt"
+    ]
+   },
+   "anatomy": [
+    "a row of dots",
+    "an active treatment that varies by type"
+   ],
+   "variants": [
+    {
+     "name": "Balloon",
+     "detail": "active dot scales up; default dot 12dp, balloonSizeFactor 1.5"
+    },
+    {
+     "name": "Shift",
+     "detail": "active dot widens into a pill; shiftSizeFactor 3.0; optional currentFillProgressProvider + fillProgressColor turns it into a story-style progress pill"
+    },
+    {
+     "name": "Spring",
+     "detail": "a separate selector dot travels between fixed background dots"
+    },
+    {
+     "name": "Colored",
+     "detail": "active dot changes colour only (selectedColor); default dot 12dp"
+    }
+   ],
+   "sizes": [
+    {
+     "dot_default_dp": 16,
+     "balloon_and_colored_default_dp": 12,
+     "spacing_default": "SushiTheme.dimens.spacing.base (12dp)"
+    }
+   ],
+   "states": [
+    "active",
+    "inactive",
+    "transitioning (scroll-linked)"
+   ],
+   "tokens": {
+    "dot": "DotGraphic(size, color, shape = CircleShape, borderWidth, borderColor = White)"
+   },
+   "behavior": {
+    "driver": "Either a PagerState (currentPage + currentPageOffsetFraction) or manual values; the animation is scroll-linked, not time-based.",
+    "interaction": "Tapping a dot animates the pager to that page (onDotClicked)."
+   },
+   "accessibility": {
+    "gap": "No semantics; dots are not announced as a page position."
+   },
+   "composition": "Below SushiHorizontalPager for banner carousels.",
+   "flutter_mapping": {
+    "widget": "AnimatedBuilder on a PageController; read page + fraction and interpolate exactly as Sushi does \u2014 do not use a discrete page listener, or the Shift/Balloon variants lose their scrub feel"
+   }
+  },
+  {
+   "name": "SushiSnackbar",
+   "category": "feedback",
+   "layer": "atom",
+   "purpose": "Transient, non-blocking confirmation or error message with an optional action.",
+   "source": {
+    "files": [
+     "atoms/snackbar/SushiSnackbar.kt",
+     "atoms/snackbar/SushiSnackbarProps.kt",
+     "atoms/snackbar/host/SushiSnackbarHostState.kt",
+     "atoms/snackbar/host/SushiBaseSnackbarHostState.kt"
+    ]
+   },
+   "anatomy": [
+    "container (inverse surface)",
+    "message",
+    "optional action text"
+   ],
+   "variants": [
+    "message only",
+    "message + action"
+   ],
+   "sizes": "content-driven",
+   "states": [
+    "visible",
+    "dismissed"
+   ],
+   "durations": {
+    "Short": 1500,
+    "Long": 3500,
+    "Indefinite": "until dismissed"
+   },
+   "tokens": {
+    "container": "surface.inverse (Black light / Slate050 dark)",
+    "content": "text.inverse",
+    "action": "colors.base.theme.v600",
+    "shape": "RoundedCornerShape(spacing.large = 10dp)",
+    "content_padding": "spacing.mini (6dp)"
+   },
+   "behavior": {
+    "host": "SushiSnackbarHostState.showSnackbar(data, defaultDuration) suspends for the duration then hides. Generic over SnackbarHostData so a product can define its own payload type."
+   },
+   "accessibility": {
+    "gap": "No liveRegion semantics \u2014 a screen reader will not announce the message. This is the most impactful accessibility gap in the library and MUST be fixed in a port."
+   },
+   "composition": "Anchored by a host at the bottom of a SushiScaffold.",
+   "flutter_mapping": {
+    "widget": "A custom overlay + controller mirroring SushiSnackbarHostState (do NOT use ScaffoldMessenger's Material styling)",
+    "a11y": "Wrap in Semantics(liveRegion: true) and call SemanticsService.announce"
+   }
+  },
+  {
+   "name": "SushiTooltip",
+   "category": "overlay",
+   "layer": "component",
+   "purpose": "Contextual hint anchored to a target, with a pointer caret.",
+   "source": {
+    "files": [
+     "components/tooltip/SushiTooltip.kt",
+     "components/tooltip/SushiTooltipProps.kt",
+     "components/tooltip/SushiTooltipDefaults.kt",
+     "components/tooltip/base/BaseSushiTooltip.kt",
+     "shapes/tooltip/TooltipShape.kt"
+    ]
+   },
+   "anatomy": [
+    "container",
+    "caret (16x8dp triangle)",
+    "prefixImage",
+    "text",
+    "suffixImage"
+   ],
+   "variants": [
+    "with caret (default)",
+    "caret-less (SushiTooltipDefaults.noCaretShape)",
+    "bordered (BorderSpec draws around container AND caret as one path)"
+   ],
+   "sizes": [
+    {
+     "max_width": "0.8 x container width",
+     "anchor_gap_dp": 4,
+     "content_padding_dp": 4
+    }
+   ],
+   "states": [
+    "hidden",
+    "shown"
+   ],
+   "tokens": {
+    "container": "surface.inverse",
+    "shape": "RoundedCornerShape(12.dp)",
+    "elevation_dp": 3,
+    "caret": "16x8dp"
+   },
+   "behavior": {
+    "positioning": "TooltipPositionProviderImpl + Material3 TooltipAnchorPosition; the caret follows the chosen side.",
+    "one_path": "TooltipShape emits container + pointer as a single Path so a border stroke wraps both."
+   },
+   "accessibility": {
+    "gap": "No semantics; tooltips are not announced and there is no long-press-to-reveal contract documented."
+   },
+   "composition": "Anchored to an info icon next to a price, a rating or a fee line.",
+   "flutter_mapping": {
+    "widget": "CompositedTransformTarget/Follower + OverlayEntry, or a custom Tooltip; the caret must be part of the ShapeBorder path"
+   }
+  },
+  {
+   "name": "SushiAlertDialog",
+   "category": "overlay",
+   "layer": "component",
+   "purpose": "Modal decision point.",
+   "source": {
+    "files": [
+     "components/dialogs/SushiAlertDialog.kt",
+     "components/dialogs/SushiAlertDialogProps.kt"
+    ]
+   },
+   "anatomy": [
+    "scrim",
+    "container",
+    "image (optional, top)",
+    "title",
+    "subtitle",
+    "positiveButton",
+    "negativeButton",
+    "neutralButton"
+   ],
+   "variants": [
+    {
+     "alignment": "Vertical \u2014 buttons stacked, each full width"
+    },
+    {
+     "alignment": "Horizontal \u2014 buttons side by side"
+    }
+   ],
+   "sizes": "content-driven",
+   "states": [
+    "shown",
+    "dismissed"
+   ],
+   "tokens": {
+    "container": "surface.primary",
+    "shape": "RoundedCornerShape(spacing.base = 12dp)",
+    "buttons": "rendered as SushiButtonType.Text by default",
+    "internal_dividers": "0.5dp border.moderate"
+   },
+   "behavior": {
+    "dismissal": "dismissOnBackPress and dismissOnClickOutside are independent booleans.",
+    "button_separation": "Buttons are separated by hairline dividers rather than spacing \u2014 a deliberately list-like, iOS-flavoured treatment."
+   },
+   "accessibility": {
+    "semantics": "Inherits Compose Dialog focus trapping.",
+    "gap": "No explicit title/description semantics wiring."
+   },
+   "composition": "Destructive confirmations, address-change prompts, cancellation flows.",
+   "flutter_mapping": {
+    "widget": "showDialog + a custom Dialog body; use barrierDismissible for dismissOnClickOutside and PopScope for dismissOnBackPress"
+   }
+  },
+  {
+   "name": "SushiBottomSheet",
+   "category": "overlay",
+   "layer": "component",
+   "purpose": "Modal sheet rising from the bottom edge for secondary flows and option lists.",
+   "source": {
+    "files": [
+     "components/bottomsheet/SushiBottomSheet.kt",
+     "components/bottomsheet/SushiBottomSheetProps.kt"
+    ]
+   },
+   "anatomy": [
+    "scrim",
+    "drag handle (BottomSheetDefaults.DragHandle by default, overridable/removable)",
+    "content",
+    "optional grabber/sections separated by 0.5dp dividers"
+   ],
+   "variants": [
+    "with drag handle (default)",
+    "without drag handle (dragHandle = null)"
+   ],
+   "sizes": "content-driven; behaviour from ModalBottomSheetProperties",
+   "states": [
+    "hidden",
+    "partially expanded",
+    "expanded"
+   ],
+   "tokens": {
+    "shape": "RoundedCornerShape(topStart = 28dp, topEnd = 28dp)",
+    "container": "surface.primary",
+    "content": "text.primary",
+    "tonalElevation_dp": 0,
+    "internal_section_gap": "spacing.base (12dp)",
+    "internal_divider": "0.5dp border.moderate"
+   },
+   "behavior": {
+    "underlying": "Material3 ModalBottomSheet; Sushi overrides shape and colours but not the animation or the sheet state machine."
+   },
+   "accessibility": {
+    "semantics": "Inherits Material3 sheet semantics."
+   },
+   "composition": "Filter panels, item customisation, address pickers.",
+   "flutter_mapping": {
+    "widget": "showModalBottomSheet(isScrollControlled: true, shape: RoundedRectangleBorder(vertical top 28))",
+    "handle": "Custom drag handle widget; make it an optional slot as Sushi does"
+   }
+  },
+  {
+   "name": "SushiDropDown",
+   "category": "overlay",
+   "layer": "component",
+   "purpose": "Anchored menu of text / checkbox / radio options.",
+   "source": {
+    "files": [
+     "components/dropdown/SushiDropDown.kt",
+     "components/dropdown/SushiDropDownProps.kt"
+    ]
+   },
+   "anatomy": [
+    "popup surface",
+    "list of DropDownItem"
+   ],
+   "variants_by_item": [
+    "TextItem(SushiTextProps)",
+    "CheckBoxItem(SushiCheckBoxProps)",
+    "RadioButtonItem(SushiRadioButtonProps)"
+   ],
+   "sizes": "content-driven; offset via DpOffset",
+   "states": [
+    "collapsed (expanded = false)",
+    "expanded"
+   ],
+   "tokens": {
+    "shape": "RoundedCornerShape(4.dp)",
+    "container": "surface.primary",
+    "shadowElevation_dp": 3,
+    "tonalElevation_dp": 0,
+    "item_horizontal_padding_dp": 10
+   },
+   "behavior": {
+    "events": "A single DropDownEvent stream: OnTextItemClicked, OnCheckChanged, OnRadioButtonCheckChanged \u2014 the caller owns selection state.",
+    "bug_note": "shadowElevation is resolved as `props.tonalElevation ?: 3.dp` (reads tonalElevation, not shadowElevation) in SushiDropDown.kt \u2014 passing props.shadowElevation has no effect. Do not replicate."
+   },
+   "accessibility": {
+    "gap": "No menu/menuitem semantics."
+   },
+   "composition": "Sort menus, per-row overflow actions, single/multi-select filters.",
+   "flutter_mapping": {
+    "widget": "PopupMenuButton-like custom overlay, or showMenu with a themed shape; model items as a sealed class and emit a single event, mirroring Sushi"
+   }
+  },
+  {
+   "name": "SushiHorizontalPager",
+   "category": "navigation",
+   "layer": "component",
+   "purpose": "Horizontally swipeable pages / carousel.",
+   "source": {
+    "files": [
+     "components/pager/SushiHorizontalPager.kt",
+     "components/pager/SushiPagerScope.kt",
+     "components/pager/Extensions.kt"
+    ]
+   },
+   "anatomy": [
+    "viewport",
+    "pages",
+    "contentPadding for peeking neighbours"
+   ],
+   "variants": [
+    "full-bleed (PageSize.Fill)",
+    "peeking (contentPadding + PageSize.Fixed)"
+   ],
+   "sizes": "PageSize strategy",
+   "states": [
+    "settled",
+    "dragging",
+    "settling"
+   ],
+   "tokens": {
+    "contentPadding_default": "0dp",
+    "pageSpacing_default": "0dp",
+    "verticalAlignment_default": "CenterVertically",
+    "snapPosition_default": "SnapPosition.Start"
+   },
+   "behavior": {
+    "scope": "Provides SushiPagerScope via a CompositionLocal so page content can read its own offset/position for parallax or scale effects.",
+    "note": "SnapPosition.Start (not Center) is the Sushi default \u2014 pages align to the leading edge, which is what a peeking carousel needs."
+   },
+   "accessibility": {
+    "semantics": "Inherits Compose Pager semantics."
+   },
+   "composition": "Pair with SushiIndicator.",
+   "flutter_mapping": {
+    "widget": "PageView with a PageController; viewportFraction < 1.0 reproduces peeking; expose the page offset to children via an InheritedWidget to mirror SushiPagerScope"
+   }
+  },
+  {
+   "name": "SushiVerticalPager",
+   "category": "navigation",
+   "layer": "component",
+   "purpose": "Vertically swipeable pages (reels/stories-style).",
+   "source": {
+    "files": [
+     "components/pager/SushiVerticalPager.kt"
+    ]
+   },
+   "anatomy": "as SushiHorizontalPager, vertical axis",
+   "variants": [
+    "full-bleed",
+    "peeking"
+   ],
+   "sizes": "PageSize strategy",
+   "states": [
+    "settled",
+    "dragging",
+    "settling"
+   ],
+   "tokens": {
+    "horizontalAlignment_default": "CenterHorizontally"
+   },
+   "behavior": {
+    "scope": "Same SushiPagerScope contract."
+   },
+   "accessibility": {
+    "semantics": "Inherits Compose Pager semantics."
+   },
+   "composition": "Full-screen feed experiences.",
+   "flutter_mapping": {
+    "widget": "PageView(scrollDirection: Axis.vertical)"
+   }
+  },
+  {
+   "name": "SushiViewFlipper",
+   "category": "content",
+   "layer": "component",
+   "purpose": "Auto-cycling single-slot content rotator (announcements, rotating search hints, offer strips).",
+   "source": {
+    "files": [
+     "components/viewflipper/SushiViewFlipper.kt",
+     "components/viewflipper/SushiViewFlipperProps.kt",
+     "components/viewflipper/SushiViewFlipperDefaults.kt"
+    ]
+   },
+   "anatomy": [
+    "one visible slot",
+    "the incoming and outgoing items during a flip"
+   ],
+   "variants": [
+    "FlipToTop (new enters from bottom)",
+    "FlipToBottom (new enters from top)"
+   ],
+   "sizes": "content-driven",
+   "states": [
+    "playing",
+    "paused (isPlaying = false)"
+   ],
+   "tokens": {
+    "flipInterval_ms": 3000,
+    "animationDuration_ms": 600,
+    "count_default": 1,
+    "isPlaying_default": true
+   },
+   "behavior": {
+    "cycle": "Advances automatically every flipInterval; the transition is a vertical slide combined with a fade."
+   },
+   "accessibility": {
+    "gap": "Auto-advancing content with no pause affordance and no reduced-motion handling. A port should pause on a11y focus and honour disableAnimations."
+   },
+   "composition": "Inside a search bar (rotating placeholder), in a home-screen announcement strip.",
+   "flutter_mapping": {
+    "widget": "AnimatedSwitcher + a Timer.periodic; expose isPlaying and cancel the timer when the route is not current"
+   }
+  },
+  {
+   "name": "SushiRatingBar",
+   "category": "content",
+   "layer": "component",
+   "purpose": "Star rating input / display.",
+   "source": {
+    "files": [
+     "components/ratingbar/SushiRatingBar.kt",
+     "components/ratingbar/SushiRatingBarProps.kt",
+     "components/ratingbar/SushiRatingBarDefaults.kt"
+    ]
+   },
+   "anatomy": [
+    "a row of N star glyphs (vector drawables, NOT icon-font glyphs)",
+    "each star is an outline layer with a filled layer clipped to the fill fraction"
+   ],
+   "variants": [
+    "interactive",
+    "display-only (no callback)"
+   ],
+   "sizes": [
+    {
+     "star_dp": 20,
+     "gap_dp": 10,
+     "star_count_default": 5
+    }
+   ],
+   "states": [
+    "empty",
+    "partially filled",
+    "filled",
+    "pressed (a scale animation is applied on press)"
+   ],
+   "tokens": {
+    "star_size_dp": 20,
+    "gap_dp": 10,
+    "star_count_default": 5,
+    "tint": "props.tintColor (optional); with no tint the drawable's own #F9CB2F is used",
+    "rating_palette_available_but_unused": "SushiTheme.colors.rating.one..five + unchecked exist as a 1-5 colour ramp but SushiRatingBar does NOT consume them"
+   },
+   "behavior": {
+    "fractional": "props.rating is a Float, so half-stars render.",
+    "description": "props.ratingDescription: ((Float) -> String)? supplies an accessibility/label string.",
+    "fill_math": "For star index i: fill = 1f when i < floor(rating), (rating - floor(rating)) when i == floor(rating), else 0f. Partial fill is achieved by width-clipping the filled drawable.",
+    "spacing": "Half the gap is applied on each side of a star, with the leading gap suppressed on the first star and the trailing gap on the last."
+   },
+   "accessibility": {
+    "positive": "Each star sets contentDescription = props.ratingDescription?.invoke(i + 1f) ?: \"\" \u2014 the only per-element accessibility label generated inside a Sushi component.",
+    "gap": "ratingDescription is optional; without it the stars are unlabelled. There is no single aggregate value announcement for the whole bar."
+   },
+   "composition": "Restaurant/dish cards, review submission.",
+   "flutter_mapping": {
+    "widget": "Row of stars with a ShaderMask or ClipRect for the fractional star",
+    "semantics": "Semantics(value: ratingDescription(rating))"
+   },
+   "commerce_note": "The rating COLOUR RAMP (colors.rating.*) and the restaurant-rating badge ramp (colors.res.background50..background00) are separate systems \u2014 see patterns/food-commerce.md.",
+   "assets": {
+    "filled": "sushi/sushi-compose/src/commonMain/composeResources/drawable/sushi_rating_star.xml",
+    "outline": "sushi/sushi-compose/src/commonMain/composeResources/drawable/sushi_rating_star_outline.xml",
+    "intrinsic_size": "20 x 19.13 dp (viewport 23 x 22)",
+    "hard_coded_fill": "#F9CB2F \u2014 baked into the vector's fillColor/strokeColor. It is NOT a Sushi colour token and is not in SushiRawColorTokens. Overriding requires props.tintColor."
+   }
+  },
+  {
+   "name": "SushiScaffold",
+   "category": "structure",
+   "layer": "component",
+   "purpose": "Screen skeleton: top bar, bottom bar, content with insets.",
+   "source": {
+    "files": [
+     "components/scaffold/SushiScaffold.kt"
+    ]
+   },
+   "anatomy": [
+    "topBar slot",
+    "content(PaddingValues) slot",
+    "bottomBar slot"
+   ],
+   "variants": [
+    "single"
+   ],
+   "sizes": "full screen",
+   "states": [
+    "default"
+   ],
+   "tokens": {
+    "containerColor_default": "surface.backgroundPrimary (White light / Slate900 dark)",
+    "contentColor": "contentColorFor(containerColor)",
+    "windowInsets": "ScaffoldDefaults.contentWindowInsets"
+   },
+   "behavior": {
+    "underlying": "Thin wrapper over Material3 Scaffold with a Sushi background colour. Sushi ships NO top app bar, bottom navigation bar or FAB \u2014 those slots are the product's responsibility."
+   },
+   "accessibility": {
+    "semantics": "Inherits Material3 Scaffold."
+   },
+   "composition": "The root of every screen.",
+   "flutter_mapping": {
+    "widget": "Scaffold with backgroundColor from the token; note Sushi's key choice \u2014 backgroundPrimary is distinct from surface.primary, so the page ground and the card ground are different tokens even when both are White in light mode"
+   }
+  },
+  {
+   "name": "Calendar (HorizontalCalendar / VerticalCalendar / WeekCalendar / HeatMapCalendar / YearCalendar)",
+   "category": "input",
+   "layer": "component",
+   "maturity": "undocumented \u2014 present in source, absent from mkdocs nav, the blog and the sample app",
+   "purpose": "Date selection and date-based visualisation.",
+   "source": {
+    "files": [
+     "components/calender/Calendar.kt",
+     "components/calender/CalendarState.kt",
+     "components/calender/weekcalendar/*",
+     "components/calender/heatmapcalendar/*",
+     "components/calender/yearcalendar/*",
+     "components/calender/core/*"
+    ]
+   },
+   "anatomy": [
+    "monthHeader slot",
+    "monthBody slot",
+    "dayContent slot",
+    "monthFooter slot",
+    "monthContainer slot"
+   ],
+   "variants": [
+    "HorizontalCalendar",
+    "VerticalCalendar",
+    "WeekCalendar",
+    "HeatMapCalendar",
+    "YearCalendar"
+   ],
+   "sizes": "ContentHeightMode (Wrap / Fill)",
+   "states": [
+    "day positions: MonthDate / InDate / OutDate (DayPosition); OutDateStyle controls trailing-day padding"
+   ],
+   "tokens": {
+    "note": "The calendar is fully UNSTYLED \u2014 every visual is supplied through slots. It contributes NO colour, type or spacing tokens."
+   },
+   "behavior": {
+    "fling": "Paged snapping to SnapPosition.Start (not centre) so the first visible month aligns to the top/leading edge.",
+    "provenance_inferred": "The API shape (dayContent/monthHeader/OutDateStyle/DayPosition) closely matches the open-source kizitonwose/Calendar library; treat it as a vendored dependency rather than a Sushi design decision."
+   },
+   "accessibility": {
+    "gap": "Entirely caller-dependent."
+   },
+   "composition": "Scheduled-delivery pickers, booking flows.",
+   "flutter_mapping": {
+    "widget": "Do not port this. Use table_calendar or a similar Flutter package and style it with Sushi tokens \u2014 the calendar carries no Sushi design language."
+   }
+  },
+  {
+   "name": "ToastController",
+   "category": "feedback",
+   "layer": "utility",
+   "purpose": "Platform-native transient message.",
+   "source": {
+    "files": [
+     "toast/LocalToast.kt",
+     "toast/LocalToast.android.kt",
+     "toast/LocalToast.ios.kt",
+     "toast/LocalToast.desktop.kt",
+     "toast/LocalToast.js.kt",
+     "toast/LocalToast.wasmJs.kt"
+    ]
+   },
+   "variants": [
+    "ToastDuration.Short",
+    "ToastDuration.Long"
+   ],
+   "states": [
+    "shown"
+   ],
+   "tokens": {
+    "note": "None \u2014 rendering is delegated to the platform. Toast is explicitly NOT part of Sushi's visual language; SushiSnackbar is."
+   },
+   "behavior": {
+    "api": "rememberToastController().show(message, duration)"
+   },
+   "accessibility": {
+    "note": "Platform-native, so platform a11y applies \u2014 ironically better than SushiSnackbar on Android."
+   },
+   "flutter_mapping": {
+    "widget": "Prefer the Sushi snackbar; use a platform channel/fluttertoast only where a genuinely OS-level toast is wanted"
+   }
+  },
+  {
+   "name": "MarkdownParser",
+   "category": "utility",
+   "layer": "text engine",
+   "purpose": "Convert a lightweight inline markup dialect into styled text, so backend-driven copy can carry emphasis and colour.",
+   "source": {
+    "files": [
+     "markdown/MarkdownParser.kt",
+     "markdown/Processor.kt",
+     "markdown/*Processor.kt",
+     "markdown/MarkdownUtil.kt"
+    ]
+   },
+   "processor_pipeline_in_order": [
+    "GradientTextColorProcessor",
+    "BoldProcessor",
+    "ItalicProcessor",
+    "StrikethroughProcessor",
+    "FontWeightProcessor",
+    "TextColorProcessor",
+    "BackgroundColorProcessor",
+    "LinkProcessor",
+    "UnderlineAnnotaterProcessor"
+   ],
+   "syntax": [
+    {
+     "processor": "Bold",
+     "pattern": "**text**"
+    },
+    {
+     "processor": "Italic",
+     "pattern": "_text_"
+    },
+    {
+     "processor": "Strikethrough",
+     "pattern": "~~text~~"
+    },
+    {
+     "processor": "Underline",
+     "pattern": "<u>text<u>",
+     "note": "note the CLOSING tag is <u>, not </u>"
+    },
+    {
+     "processor": "Link",
+     "pattern": "[label](url)"
+    },
+    {
+     "processor": "TextColor",
+     "pattern": "{red-500|text}",
+     "resolution": "ColorName-ColorVariation resolved against SushiTheme.colors"
+    },
+    {
+     "processor": "BackgroundColor",
+     "pattern": "==red-500|text=="
+    },
+    {
+     "processor": "FontWeight",
+     "pattern": "<bold-300|text>",
+     "resolution": "SushiFontWeight label + size step"
+    },
+    {
+     "processor": "GradientText",
+     "pattern": "{gradient(<spec>)|text}"
+    }
+   ],
+   "behavior": {
+    "memoisation": "Results are cached on (text, props, processor cache keys).",
+    "extensible": "MarkdownParser.Builder().processor(MyProcessor()).build()",
+    "enabling": "Set SushiTextProps.markdown = true (SushiButtonProps.markdown too)."
+   },
+   "why_it_matters": "This is the mechanism that lets a SERVER control emphasis and semantic colour inside a single text string \u2014 critical for a backend-driven commerce app where offers, prices and badges are data.",
+   "flutter_mapping": {
+    "widget": "A parser producing List<InlineSpan> for Text.rich; keep the same pipeline ordering, since gradient must run before bold to avoid nested-delimiter conflicts"
+   }
+  }
+ ],
+ "modifiers_and_utilities": [
+  {
+   "name": "Modifier.shimmer(...)",
+   "purpose": "Apply the loading skeleton to any composable",
+   "source": "modifiers/shimmer/Shimmer.kt"
+  },
+  {
+   "name": "Modifier.scaleOnPress(enabled, delayMs)",
+   "purpose": "0.95 press scale with a critically-damped spring",
+   "source": "modifiers/scaleonpress/ScaleOnPress.kt"
+  },
+  {
+   "name": "Modifier.atomClickable(enabled, onClickLabel, role, showIndication, debounced, onClick)",
+   "purpose": "Clickable with opt-in indication and opt-in 1000ms debounce",
+   "source": "modifiers/ModifierUtils.kt"
+  },
+  {
+   "name": "Modifier.sushiShadow(elevation, shape, clip, ambientColor, spotColor)",
+   "purpose": "Shadow in light mode, NO-OP in dark mode",
+   "source": "modifiers/ModifierUtils.kt"
+  },
+  {
+   "name": "Modifier.border(BorderSpec?)",
+   "purpose": "Solid/dashed, per-side, gradient-capable border",
+   "source": "atoms/border/BorderSpec.kt"
+  },
+  {
+   "name": "Modifier.dashedBorder(strokeWidth, color, cornerRadiusDp, dashOnWidth, dashOffWidth)",
+   "purpose": "Simple dashed rounded-rect border",
+   "source": "modifiers/ModifierUtils.kt"
+  },
+  {
+   "name": "Modifier.foreground(brush, shape, alpha)",
+   "purpose": "Gradient scrim over content (e.g. text over an image)",
+   "source": "modifiers/foreground/Foreground.kt"
+  },
+  {
+   "name": "Modifier.clip(percentage, ClipDirection)",
+   "purpose": "Partial reveal from Start/End/Top/Bottom",
+   "source": "modifiers/clip/Clip.kt"
+  },
+  {
+   "name": "Modifier.visibilityGone(enabled)",
+   "purpose": "Collapse to zero size, Android View GONE semantics",
+   "source": "modifiers/visibility/VisibilityGone.kt"
+  },
+  {
+   "name": "Modifier.invisible() / invisibleIf(b)",
+   "purpose": "Keep layout space, skip drawing (View INVISIBLE)",
+   "source": "modifiers/ModifierUtils.kt"
+  },
+  {
+   "name": "Modifier.ifTrue / ifNonNull",
+   "purpose": "Conditional modifier chaining",
+   "source": "modifiers/ModifierUtils.kt"
+  },
+  {
+   "name": "Modifier.drawVerticalScrollbar / drawHorizontalScrollbar",
+   "purpose": "Overlay scrollbar; 4dp thick, 250ms fade",
+   "source": "modifiers/scrollbar/ScrollBar.kt"
+  },
+  {
+   "name": "rememberShakeController() + ShakeConfig",
+   "purpose": "Imperative shake for attention/error",
+   "source": "modifiers/shake/ShakeController.kt",
+   "config_defaults": {
+    "intensity": 100000.0,
+    "rotate": 0,
+    "scaleX": 0,
+    "scaleY": 0,
+    "translateX": 0,
+    "translateY": 0
+   }
+  },
+  {
+   "name": "PassThroughBox",
+   "purpose": "Box that forwards parent constraints unchanged (does not loosen min constraints)",
+   "source": "layout/PassThroughBox.kt"
+  },
+  {
+   "name": "Modifier.contentDescription(String)",
+   "purpose": "Sushi's own semantics key, usable as a test/E2E identifier",
+   "source": "accessibility/AccessibilityModifier.kt"
+  },
+  {
+   "name": "noIndication()",
+   "purpose": "IndicationNodeFactory that draws nothing; installed globally by SushiTheme",
+   "source": "foundation/Indication.kt"
+  }
+ ],
+ "not_provided": {
+  "evidence": "SOURCE \u2014 verified absent from the repository",
+  "components": [
+   "Top app bar / navigation bar",
+   "Bottom navigation bar",
+   "Floating action button",
+   "Tabs / TabRow",
+   "Slider (a SliderColorScheme exists but is stubbed to White and no Slider composable exists)",
+   "Filter chip (a FilterColorScheme exists but is stubbed and no Filter composable exists)",
+   "Aerobar (an AerobarColorScheme exists with real values but no Aerobar composable exists)",
+   "Avatar",
+   "Badge (numeric overlay)",
+   "Breadcrumbs",
+   "Banner / inline alert",
+   "Progress bar (determinate)",
+   "Accordion / expander",
+   "Search bar (a composed pattern, not a component)",
+   "Empty-state component",
+   "List / ListItem",
+   "Grid",
+   "Skeleton presets",
+   "Carousel (compose Pager + Indicator yourself)",
+   "Image loading (no Coil/network layer)",
+   "Navigation / routing"
+  ],
+  "interpretation": "INFERRED \u2014 the presence of SliderColorScheme, FilterColorScheme and AerobarColorScheme with no matching composables means the colour layer was ported from Zomato's older View-based Sushi ahead of the Compose components. Those roles are a roadmap, not an API."
+ }
+}

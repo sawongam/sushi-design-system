@@ -1,0 +1,155 @@
+{
+ "$schema_version": "1.0",
+ "design_system": "Sushi (Zomato) — Compose Multiplatform",
+ "evidence": "SOURCE unless a field says otherwise",
+
+ "font_families": {
+  "text": {
+   "name": "Okra",
+   "symbol": "OkraFontFamily",
+   "declaration": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/Type.kt", "symbol": "expect val OkraFontFamily"},
+   "assets": [
+    "font/okra_thin.ttf", "font/okra_extralight.ttf", "font/okra_light.ttf",
+    "font/okra_regular.ttf", "font/okra_medium.ttf", "font/okra_semibold.ttf", "font/okra_bold.ttf"
+   ],
+   "asset_dir": "sushi/sushi-compose/src/commonMain/composeResources/font/",
+   "licence_note": "Okra is Zomato's proprietary brand typeface. It is BRAND identity, not reusable design-system mechanics. A port should substitute its own typeface and keep the scale."
+  },
+  "icon": {
+   "name": "Wasabicons",
+   "symbol": "WasabiFontFamily",
+   "assets": ["font/wasabicons.ttf"],
+   "note": "Icon font; glyphs are rendered as text so they inherit colour and font-size scaling."
+  }
+ },
+
+ "weights": {
+  "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/SushiFontWeight.kt", "symbol": "SushiFontWeight"},
+  "scale": [
+   {"name": "Light",     "label": "light",     "weight": 300},
+   {"name": "Regular",   "label": "regular",   "weight": 400},
+   {"name": "Medium",    "label": "medium",    "weight": 500},
+   {"name": "SemiBold",  "label": "semibold",  "weight": 600},
+   {"name": "Bold",      "label": "bold",      "weight": 700},
+   {"name": "ExtraBold", "label": "extrabold", "weight": 800}
+  ],
+  "font_file_binding": {
+   "source": {"file": "sushi/sushi-compose/src/androidMain/kotlin/com/zomato/sushi/compose/foundation/Type.android.kt", "symbol": "OkraFontFamily"},
+   "map": {
+    "W50": "okra_thin", "W100": "okra_thin", "W200": "okra_extralight", "W300": "okra_light",
+    "W400": "okra_regular", "W500": "okra_regular", "W600": "okra_medium",
+    "W700": "okra_semibold", "W800": "okra_bold", "W900": "okra_bold"
+   },
+   "IMPORTANT_offset": "The FontFamily binding is shifted one step relative to the SushiFontWeight names. SushiFontWeight.Medium (500) renders okra_regular; SemiBold (600) renders okra_medium; Bold (700) renders okra_semibold; ExtraBold (800) renders okra_bold. A port that maps SushiFontWeight numerically onto a variable font will look one step heavier than Sushi does on Android.",
+   "consistency": "The same shifted binding is repeated in Type.desktop.kt, Type.ios.kt, Type.js.kt and Type.wasmJs.kt, so it is deliberate, not an Android-only bug."
+  }
+ },
+
+ "size_scale": {
+  "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/Dimen.kt", "symbol": "SushiTextSize050..SushiTextSize900"},
+  "unit": "sp",
+  "steps": [
+   {"step": "050", "symbol": "SushiTextSize050", "sp": 10},
+   {"step": "100", "symbol": "SushiTextSize100", "sp": 12},
+   {"step": "200", "symbol": "SushiTextSize200", "sp": 13},
+   {"step": "300", "symbol": "SushiTextSize300", "sp": 14},
+   {"step": "400", "symbol": "SushiTextSize400", "sp": 16},
+   {"step": "500", "symbol": "SushiTextSize500", "sp": 18},
+   {"step": "600", "symbol": "SushiTextSize600", "sp": 20},
+   {"step": "700", "symbol": "SushiTextSize700", "sp": 22},
+   {"step": "800", "symbol": "SushiTextSize800", "sp": 25},
+   {"step": "900", "symbol": "SushiTextSize900", "sp": 28}
+  ],
+  "progression_note": "Not a constant ratio. Deltas are +2,+1,+1,+2,+2,+2,+2,+3,+3 sp — dense and finely graded at the small end (10/12/13/14) where list and metadata text lives, coarser at the display end.",
+  "shared_with_icons": "SushiIconSize.Size50..Size900 map 1:1 onto these same sp values."
+ },
+
+ "line_height": {
+  "value": "1.2em",
+  "applies_to": "every one of the 60 generated styles, without exception",
+  "unit_note": "Expressed as a relative em multiplier, not an absolute sp, so it scales with the font size and with SushiTheme.fontSizeMultiplier.",
+  "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/SushiTypographyTokens.kt", "symbol": "SushiTypographyTokens"}
+ },
+
+ "letter_spacing": {
+  "value": "0.00em",
+  "applies_to": "every one of the 60 generated styles",
+  "note": "Sushi ships no tracking. Per-call override is available via SushiTextProps.letterSpacing."
+ },
+
+ "style_matrix": {
+  "shape": "6 weights x 10 sizes = 60 TextStyle tokens",
+  "token_naming": "<Weight><Size>  e.g. SushiTypographyTokens.Bold300",
+  "theme_property_naming": "<weight><size3>  e.g. SushiTheme.typography.bold300, .semiBold050",
+  "public_enum_naming": "SushiTextType.<Weight><Size>  e.g. SushiTextType.Bold300 — NOTE the smallest step is written 'Regular50' in the enum but 'regular050' on the theme property",
+  "every_style_is": {"fontFamily": "OkraFontFamily (overridable per-theme)", "lineHeight": "1.2em", "letterSpacing": "0.00em"},
+  "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/SushiTypographyTokens.kt"}
+ },
+
+ "semantic_roles": {
+  "evidence": "INFERRED — Sushi ships NO named display/heading/body/label roles. These are the *observed* bindings from component defaults; use them as the semantic layer when porting.",
+  "roles": [
+   {"role": "body_default",       "style": "SushiTextType.Regular100 (12sp/400)", "binding": "SushiTextDefaults.textType — the default for any SushiText with no type",
+    "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/atoms/text/SushiTextDefaults.kt", "symbol": "SushiTextDefaults.textType"}},
+   {"role": "control_label_small","style": "regular200 (13sp/400)", "binding": "SushiButton size=Small"},
+   {"role": "control_label_medium","style": "regular300 (14sp/400)","binding": "SushiButton size=Medium; SushiCheckBox/SushiRadioButton/SushiSwitch label; SushiTextField input text"},
+   {"role": "control_label_large","style": "regular400 (16sp/400)", "binding": "SushiButton size=Large"},
+   {"role": "control_label_compact","style": "regular100 (12sp/400)","binding": "SushiCheckBox size=Mini"},
+   {"role": "field_label",        "style": "regular100 (12sp/400)", "binding": "SushiTextFieldDefaults.labelTextStyle"},
+   {"role": "support_text",       "style": "regular100 (12sp/400)", "binding": "SushiTextFieldDefaults.supportTextStyle — also used for error text"},
+   {"role": "tag_nano",           "style": "semiBold050 (10sp/600)","binding": "SushiTag size=Nano"},
+   {"role": "tag_tiny",           "style": "semiBold100 (12sp/600)","binding": "SushiTag size=Tiny"},
+   {"role": "tag_small",          "style": "semiBold200 (13sp/600)","binding": "SushiTag size=Small"},
+   {"role": "tag_medium",         "style": "semiBold300 (14sp/600)","binding": "SushiTag size=Medium (default)"},
+   {"role": "tag_large",          "style": "semiBold400 (16sp/600)","binding": "SushiTag size=Large and ExtraLarge (both, deliberately)"},
+   {"role": "stepper_small",      "style": "semiBold300 (14sp/600)","binding": "SushiStepper size=Small"},
+   {"role": "stepper_medium",     "style": "semiBold400 (16sp/600)","binding": "SushiStepper size=SmallV2 and Medium"},
+   {"role": "stepper_large",      "style": "semiBold600 (20sp/600)","binding": "SushiStepper size=Large"},
+   {"role": "stepper_default",    "style": "bold600 (20sp/700)",    "binding": "SushiStepper size=Normal"},
+   {"role": "button_subtext",     "style": "0.75 x the button's own fontSize, same weight", "binding": "SushiButtonDefaults.getSubtextTextStyle — the only *ratio-derived* style in the system"}
+  ]
+ },
+
+ "emphasis_model": {
+  "evidence": "INFERRED",
+  "rule_1": "Hierarchy is expressed by SIZE + COLOUR far more than by weight. text.primary / secondary / tertiary / quaternary is a four-level greyscale ramp reused across every surface.",
+  "rule_2": "Regular (400) is the default weight for prose and controls; SemiBold (600) is the default weight for compact labelled chrome (tags, steppers). Bold/ExtraBold appear only where the caller opts in.",
+  "rule_3": "Because line-height is a fixed 1.2em, vertical rhythm is a pure function of font size — a port must not substitute a fixed sp line height."
+ },
+
+ "accessibility_scaling": {
+  "mechanism": "SushiTheme.fontSizeMultiplier: (TextUnit) -> TextUnit",
+  "default": "identity { it }",
+  "applied_to": "SushiIcon always applies it to the glyph size; SushiText applies it unless props.disableLinearFontScaling == true",
+  "layering": "The KDoc states it is applied ON TOP of the platform's own font scaling, i.e. it is an app-level multiplier, not a replacement.",
+  "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/Theme.kt", "symbol": "SushiFontSizeMultiplier"}
+ },
+
+ "material_bridge": {
+  "symbol": "SushiTypography.materialTypography",
+  "behaviour": "Material3's default Typography with fontFamily replaced by Okra on all 15 Material roles. Sushi does NOT remap Material's sizes onto the Sushi scale.",
+  "consequence": "Any raw Material component inside SushiTheme keeps Material's type scale and only inherits the typeface.",
+  "source": {"file": "sushi/sushi-compose/src/androidMain/kotlin/com/zomato/sushi/compose/foundation/Type.android.kt", "symbol": "MaterialTypography"}
+ },
+
+ "customisation": {
+  "factory": "sushiTypography(materialTypography, fontFamily, light050 … extraBold900)",
+  "cheapest_override": "pass `fontFamily = MyFont` — every one of the 60 styles is rebuilt with .with(fontFamily) and nothing else changes",
+  "finest_override": "pass any individual style, e.g. sushiTypography(bold900 = myDisplayStyle)",
+  "runtime_wrapping": "TextTypeSpec.transform { it.copy(...) } adapts a style at the call site without touching the theme",
+  "source": {"file": "sushi/sushi-compose/src/commonMain/kotlin/com/zomato/sushi/compose/foundation/SushiTypography.kt", "symbol": "sushiTypography()"}
+ },
+
+ "discrepancies": [
+  {
+   "claim": "foundations/typography.md shows `SushiTypography(materialTypography = …, bold400 = …)` as the customisation entry point and says 'fill every required style'.",
+   "reality": "SushiTypography is a plain data class with 61 required parameters; the intended entry point is the sushiTypography() factory, which defaults all 60 styles.",
+   "prefer": "implementation"
+  },
+  {
+   "claim": "foundations/typography.md says weights are 'light, regular, medium, semiBold, bold, extraBold' — correct — but does not mention that the underlying font-file binding is shifted one step.",
+   "reality": "See weights.font_file_binding.IMPORTANT_offset.",
+   "prefer": "implementation"
+  }
+ ]
+}
