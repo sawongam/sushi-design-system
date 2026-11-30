@@ -57,6 +57,7 @@ Where a value could not be verified, this knowledge base says **"not defined"** 
 | [`architecture.md`](architecture.md) | How Sushi is put together, and why it works. |
 | [`NOTICE`](NOTICE) | Attribution, the independence statement, and what is deliberately not redistributed. |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to submit a correction, and the citation each evidence label requires. |
+| [`tools/gen_flutter.py`](tools/gen_flutter.py) | Generates Flutter token files (colours, schemes, typography, spacing, icons) from `data/*.json`. |
 
 ### Foundations
 
@@ -156,13 +157,41 @@ Read [`AI_DESIGN_SYSTEM_GUIDE.md`](AI_DESIGN_SYSTEM_GUIDE.md) in full, then load
 
 ## 6. How a Flutter implementation should use this
 
-1. **Generate, do not transcribe.** `data/colors.json`, `data/typography.json`, `data/spacing.json` and `data/icons.json` are shaped for code generation. Emit `raw_colors.dart`, `light_scheme.dart`, `dark_scheme.dart`, `sushi_typography.dart` and `icon_codes.dart` from them, and mark the output `// GENERATED — DO NOT EDIT`.
+1. **Generate, do not transcribe.** `data/colors.json`, `data/typography.json`, `data/spacing.json` and `data/icons.json` are shaped for code generation. Emit `raw_colors.dart`, `light_scheme.dart`, `dark_scheme.dart`, `sushi_typography.dart` and `icon_codes.dart` from them, and mark the output `// GENERATED — DO NOT EDIT`. [`tools/gen_flutter.py`](tools/gen_flutter.py) does this for you — see [Generating Flutter tokens](#generating-flutter-tokens).
 2. **Two complete colour maps.** Never derive dark from light; Sushi's dark scheme is not an inversion.
 3. **Build `SushiText` and `SushiIcon` first.** Everything composes them, and their text-scaling behaviour is the accessibility foundation.
 4. **Add the shared state resolver and the 48 dp touch-target wrapper before the first component**, so every component gets them for free.
 5. **Fix the accessibility gaps as you go** — [`foundations/accessibility.md §11`](foundations/accessibility.md) is a prioritised list, and none of the fixes conflicts with the design language.
 6. **Keep product compositions out of the design-system package.** A `RestaurantCard` belongs in your app.
 7. **Respect the brand boundary** — ship your own colour ramp in the single brandable slot, and your own typeface and icon set.
+
+### Generating Flutter tokens
+
+```bash
+python3 tools/gen_flutter.py                       # writes generated/flutter/*.dart
+python3 tools/gen_flutter.py --out lib/src/tokens  # straight into your package
+python3 tools/gen_flutter.py --out lib/src/tokens --check   # CI: fail if stale
+```
+
+Python 3.9+, standard library only. Output passes `dart analyze` with no issues:
+
+| File | Contents |
+|---|---|
+| `raw_colors.dart` | `SushiRawColors` — 220 family steps + neutrals and rating aliases |
+| `color_ramps.dart` | `SushiColorRamp`, plus `SushiLightRamps` / `SushiDarkRamps` for all 22 families (dark Red's `v500 → Red600` override included) |
+| `semantic_colors.dart` | One class per semantic group and the `SushiColorScheme` aggregate; Sushi's White stubs are marked `PLACEHOLDER` |
+| `light_scheme.dart` / `dark_scheme.dart` | `sushiLightColorScheme({brand})` / `sushiDarkColorScheme({brand})` — two independent maps, rebrandable via any ramp |
+| `sushi_typography.dart` | The 60 `TextStyle` primitives (no font family — bring your own) |
+| `spacing_scale.dart` | `SushiSpacing` — the 11-step ramp and its 4 aliases |
+| `icon_codes.dart` | `SushiIconCodes` — all 1,179 codepoints (no glyphs — bring your own icon font) |
+| `sushi_tokens.dart` | Barrel export |
+
+```dart
+import 'tokens/sushi_tokens.dart';
+
+final colors = sushiDarkColorScheme(brand: SushiDarkRamps.teal);
+Text('Order now', style: SushiTypography.semiBold300.copyWith(color: colors.text.primary));
+```
 
 ---
 

@@ -369,7 +369,7 @@ Text(name, style: TextStyle(fontSize: 14, color: Color(0xFF293142)))
 
 ## 13. Code generation
 
-Generate, do not hand-write:
+Generate, do not hand-write. [`tools/gen_flutter.py`](../tools/gen_flutter.py) implements this table (`--out` to target your package, `--check` for CI):
 
 | Output | Input |
 |---|---|

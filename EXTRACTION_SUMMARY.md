@@ -27,10 +27,10 @@
 | **Modifiers/utilities analysed** | **16** |
 | **Token categories extracted** | **9** — raw colours, semantic colours, typography, spacing, dimensions, shapes, borders, elevation, motion |
 | **JSON datasets created** | **9** — 8 domain datasets + 1 master summary |
-| **Markdown documents** | **31** (8,535 lines, ~441 KB) — plus this repository’s `README.md` |
-| **Total knowledge base** | ~817 KB |
+| **Markdown documents** | **31** (8,535 lines, ~441 KB) — plus this repository’s `README.md` and `CONTRIBUTING.md` |
+| **Total knowledge base** | ~833 KB (docs + datasets, excluding licence files and tooling) |
 | **Values verified against source** | **143 automated assertions, 0 failures** |
-| **Relative cross-links verified** | 194, all resolve |
+| **Relative cross-links verified** | 208, all resolve |
 | **JSON files validated** | 9/9 |
 
 ### Extracted token counts
@@ -142,7 +142,7 @@
 
 **Start with token generation, not with components.**
 
-1. **Generate `sushi_tokens`** (pure Dart, no Flutter dependency) from `data/colors.json`, `data/typography.json`, `data/spacing.json` and `data/icons.json`. Mark the output `// GENERATED — DO NOT EDIT`. This alone gives you 230 colours, 280 semantic roles ×2 schemes, 60 type tokens and 1,179 icons with zero transcription risk.
+1. **Generate `sushi_tokens`** (pure Dart, no Flutter dependency) from `data/colors.json`, `data/typography.json`, `data/spacing.json` and `data/icons.json`. Mark the output `// GENERATED — DO NOT EDIT`. [`tools/gen_flutter.py`](tools/gen_flutter.py) does exactly this. This alone gives you 230 colours, 280 semantic roles ×2 schemes, 60 type tokens and 1,179 icons with zero transcription risk.
 2. **Build the theme layer** — one `ThemeExtension` per concern, a `SushiTheme.of` facade, and the Material neutralisation (`NoSplash`, `surfaceTintColor: transparent`, card elevation 0).
 3. **Build `SushiText` and `SushiIcon`** — everything composes them, and this is where you decide the text-scaling behaviour that everything else inherits. Verify at 2.0× text scale before going further.
 4. **Add the shared state resolver and a `SushiTouchTarget` wrapper** *before* the first real component, so every component gets correct state precedence and a 48 dp target for free.
